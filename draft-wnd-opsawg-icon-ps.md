@@ -166,6 +166,13 @@ However, no protocol solution choices will be made until the functional requirem
 agreed, and then this will require an analysis of the capabilities of existing protocols and
 identify gaps that need to be filled.
 
+To avoid duplication of effort across the IETF, ICON adopts a modular, layered scoping model. Specifically, ICON consumes
+foundational capabilities defined by other IETF Working Groups and emerging initiatives—namely workload and agent identity from WIMSE,
+tamper-evident cross-domain audit evidence from AUDIT, agent-to-agent communication semantics from agentproto, and agent discovery
+from DAWN. ICON does not re-specify these underlying mechanisms; instead, it standardizes only the missing runtime observability,
+policy-driven control, and out-of-band intervention layers required to safely operate and govern autonomous agents in network
+environments.
+
 # Conventions and Definitions
 
 {::boilerplate bcp14-tagged}
@@ -763,6 +770,36 @@ automation moving toward AI Driven Network Operation.
   (logs, metrics, traces, etc.)
 
 - Human and Agent Interaction protocol for Human Escalation/Intervention, Agent Intervention and Control
+
+
+## Relationship and Scoping with Other IETF Efforts
+
+Autonomous agent ecosystems span multiple functional layers, several of which are already being addressed by dedicated IETF Working Groups
+and proposed efforts. Rather than developing a monolithic stack, ICON strictly scopes its standardization work to the missing runtime
+governance layers while consuming external capabilities as foundational building blocks:
+
+- Identity and Authentication (WIMSE):
+  ICON relies on the Workload Identity in Multi System Environments (WIMSE) working group for cryptographic workload/agent identities,
+  credential provisioning, and token exchange across trust domains. ICON consumes these identities to bind runtime behavioral policies,
+  risk tiers, and separation-of-duties constraints to specific agent instances without defining new identity formats.
+
+- Audit Evidence and Provenance (AUDIT): ICON leverages the AUDIT architecture {{?I-D.kuehlewind-audit-architecture}} for cryptographic
+  evidence collection, cross-domain correlation identifiers, and post-mortem verification of delegation chains. While AUDIT focuses on
+  tamper-evident historical accountability, ICON standardizes the agent operational observability semantics and real-time evaluation hooks needed to
+  detect drift and trigger proactive intervention before damage occurs.
+
+- Communication Semantics (agentproto): ICON assumes underlying agent-to-agent and agent-to-tool message framing, transport, and interaction
+  semantics are provided by protocols developed in agentproto (or existing transport frameworks such as MCP and A2A). ICON standardizes only
+  the supervisory control plane—such as out-of-band pause, redirect, checkpoint, rollback, and human-escalation signaling—that operates
+  alongside or preempts those communication channels.
+
+- Agent Discovery (DAWN): ICON consumes capability advertisement, endpoint resolution, and metadata discovery mechanisms from Discovery of
+  Autonomous Workload/Agent Networks (DAWN). ICON uses discovered capability profiles as baseline inputs for pre-execution control boundaries
+  and does not define new discovery protocols.
+
+By delegating identity, discovery, baseline messaging, and cryptographic audit logging to these respective groups, ICON narrows its
+standardization scope exclusively to: (1) continuous behavioral observability and drift evaluation models, (2) dynamic runtime control boundaries
+and risk-gating mechanisms, and (3) standardized, state-aware intervention and recovery protocols.
 
 # Security Considerations
 
