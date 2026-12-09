@@ -1601,36 +1601,44 @@ multi-step execution risks:<a href="#section-3.2.1-1" class="pilcrow">¶</a></p>
           <h4 id="name-static-identity-management-">
 <a href="#section-3.2.2" class="section-number selfRef">3.2.2. </a><a href="#name-static-identity-management-" class="section-name selfRef">Static Identity Management and Access Control</a>
           </h4>
-<p id="section-3.2.2-1">Traditional Identity and Access Management (IAM) frameworks were designed exclusively
-for human operators or static, deterministic software processes. These frameworks cannot
-securely tackle emerging dynamic agent attributes such as autonomous entity identities
-and behavioral profiles which are frequently created and modified at runtime rather than
-being pre-provisioned with metadata information to describe functional capabilities.<a href="#section-3.2.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.2.2-1">Modern network environments rely on established identity and access-control mechanisms—such as
+OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>, WIMSE, and the NETCONF Access Control Model (NACM) <span>[<a href="#RFC8341" class="cite xref">RFC8341</a>]</span> — to
+authenticate entities and evaluate resource permissions. However, these mechanisms were designed
+around human operators or deterministic software processes, and when autonomous AI agents operate
+across multi-step workflows, existing operational frameworks lack a standardized way to bind
+runtime agent actions to external authorization decisions.<a href="#section-3.2.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.2.2-2">Specifically, current management interfaces treat access decisions as binary (permit or deny) at
+the point of execution. They do not natively convey intermediate authorization states—such as
+holding an agent's proposed network change for human-in-the-loop approval—nor do they preserve
+the granular policy-check context across an agent's multi-step reasoning and tool-invocation
+trajectory. Without a consistent supervision interface to consume and bind external authorization
+outcomes to agent execution steps, deployments face four operational challenges:<a href="#section-3.2.2-2" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-3.2.2-2.1">
-              <p id="section-3.2.2-2.1.1"><strong>Absence of Role Separation:</strong> Existing agent frameworks lack the mechanisms to enforce
- strict, credential Separation of Duties across distinct operational roles (Read-Only,
- Propose, Validate, Approve, Execute). This frequently allows a single agent to plan,
- approve, and execute a network configuration changes end-to-end without supervisory
- intervention.<a href="#section-3.2.2-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-3.2.2-3.1">
+              <p id="section-3.2.2-3.1.1"><strong>Unenforced Role Separation at Runtime:</strong> Even when distinct credentials and roles (Read-Only, Propose,
+Validate, Approve, Execute) exist in the external identity layer, agent frameworks lack a standardized
+way to consume and enforce credential-bound Separation of Duties across execution steps. As a result,
+a single agent may plan, validate, and execute network configuration changes end-to-end without
+pausing for supervisory or human approval.<a href="#section-3.2.2-3.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-3.2.2-2.2">
-              <p id="section-3.2.2-2.2.1"><strong>Coarse Permission Demarcation:</strong> Security policies cannot dynamically bind/constrain
-  an agent's permissions to a specific agent in the network domain based on task context,
-  nor can they safely manage downstream sub-agent permission delegation or context-dependent
-  privilege escalation.<a href="#section-3.2.2-2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-3.2.2-3.2">
+              <p id="section-3.2.2-3.2.1"><strong>Static Binding of Dynamic Context:</strong> While external policy engines can evaluate dynamic attributes,
+management interfaces lack a mechanism to ingest updated authorization scopes or dynamically constrain
+an agent's runtime privileges when task context, sub-agent delegation chains, or risk scores change
+mid-workflow.<a href="#section-3.2.2-3.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-3.2.2-2.3">
-              <p id="section-3.2.2-2.3.1"><strong>Concurrency and Policy Conflicts:</strong> In federated multi-vendor topologies, multi-agent
-  operations lack distributed resource locking. When an action spans multiple network
-  domains (e.g., routing vs. security), there is no deterministic framework to resolve
-  cross-domain policy conflicts or enforce authority precedence (e.g., ensuring a Human
-  Operator or Supervisor Agent explicitly preempts a lower-level autonomous agent).<a href="#section-3.2.2-2.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-3.2.2-3.3">
+              <p id="section-3.2.2-3.3.1"><strong>Concurrency and Authority Precedence Conflicts:</strong> In federated multi-vendor topologies, multi-agent
+operations lack distributed resource locking and standardized authority-precedence consumption.
+When an action spans multiple network domains (e.g., routing vs. security), runtime environments
+lack a deterministic way to reconcile conflicting external policy outcomes or ensure a Human Operator
+or Supervisor Agent explicitly preempts a lower-level autonomous agent.<a href="#section-3.2.2-3.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-3.2.2-2.4">
-              <p id="section-3.2.2-2.4.1"><strong>Control Unreachability Vulnerability:</strong> There is no standardized "fail-safe" or
-  "fail-hold" expectation when an agent loses connectivity to its management plane,
-  meaning a disconnected agent may continue altering network state entirely unconstrained.<a href="#section-3.2.2-2.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-3.2.2-3.4">
+              <p id="section-3.2.2-3.4.1"><strong>Control Unreachability Vulnerability:</strong> Existing management interfaces do not define a standardized
+"fail-safe" or "fail-hold" state when an agent loses connectivity to its supervision plane or external
+authorization decision point, meaning a disconnected agent may continue altering network state
+unconstrained.<a href="#section-3.2.2-3.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
@@ -2280,8 +2288,12 @@ detecting, evaluating, interrupting, correcting, and recovering from agent behav
 <span class="refTitle">"OpenTelemetry (OTel)"</span>, <span>n.d.</span>, <span>&lt;<a href="https://opentelemetry.io/">https://opentelemetry.io/</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC6749">[RFC6749]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Hardt, D., Ed.</span>, <span class="refTitle">"The OAuth 2.0 Authorization Framework"</span>, <span class="seriesInfo">RFC 6749</span>, <span class="seriesInfo">DOI 10.17487/RFC6749</span>, <time datetime="2012-10" class="refDate">October 2012</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6749">https://www.rfc-editor.org/rfc/rfc6749</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8341">[RFC8341]</dt>
+      <dd>
+<span class="refAuthor">Bierman, A.</span> and <span class="refAuthor">M. Bjorklund</span>, <span class="refTitle">"Network Configuration Access Control Model"</span>, <span class="seriesInfo">STD 91</span>, <span class="seriesInfo">RFC 8341</span>, <span class="seriesInfo">DOI 10.17487/RFC8341</span>, <time datetime="2018-03" class="refDate">March 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8341">https://www.rfc-editor.org/rfc/rfc8341</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
