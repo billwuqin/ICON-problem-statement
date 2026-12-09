@@ -168,7 +168,7 @@ identify gaps that need to be filled.
 
 To avoid duplication of effort across the IETF, ICON adopts a modular, layered scoping model. Specifically, ICON consumes foundational
 capabilities defined by other IETF Working Groups and emerging initiatives—namely workload and agent identity from WIMSE, authorization
-delegation via OAuth 2.0 {{RFC6749}}, fine-grained authorization and access-control decisions from external Policy Decision Points (PDPs)
+delegation via OAuth 2.0 {{?RFC6749}}, fine-grained authorization and access-control decisions from external Policy Decision Points (PDPs)
 or established frameworks, tamper-evident cross-domain audit evidence from AUDIT, agent-to-agent communication semantics from agentproto,
 and agent discovery from DAWN.
 
@@ -784,7 +784,7 @@ governance layers while consuming external capabilities as foundational building
 
 - Identity, Authentication, and Authorization (WIMSE, OAuth):
   ICON relies on existing identity and authorization mechanisms—such as the Workload Identity in Multi-System Environments (WIMSE)
-  working group, OAuth 2.0 {{RFC6749}} and MUST NOT define new authentication or authorization protocols or extend existing ones.
+  working group, OAuth 2.0 {{?RFC6749}} and MUST NOT define new authentication or authorization protocols or extend existing ones.
   Cryptographic agent identities and tokens are established via WIMSE and OAuth, while fine-grained access-control decisions originate
   from external Policy Decision Points (PDPs) or established management-plane access-control frameworks. ICON's scope is limited to
   consuming those external authorization decisions, enforcing runtime execution states (including holding actions pending human
