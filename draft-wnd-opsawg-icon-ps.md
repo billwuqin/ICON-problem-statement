@@ -703,23 +703,14 @@ As highlighted above intervention mechanisms exist in primitive and framework-sp
 
 ## Gap in the existing Identity and Access Management Approaches
 
-From the I&C perspective following are some of the key limitations in incorporating identity and access management in the agents.
+Existing IETF protocols provide mature foundations for workload authentication (WIMSE), authorization delegation (OAuth 2.0 {{?RFC6749}}).
+Accordingly, the gap addressed by ICON is not the absence of authentication or authorization protocols.
+Rather, the gap lies in the lack of a standardized supervision-plane interface that integrates these external authorization systems with
+autonomous agent execution lifecycles. Specifically, existing mechanisms do not standardize:
 
-- Security control mechanisms primarily govern inputs and outputs, but have limited ability to fully interpret or validate the
-  internal reasoning process of the agent. As a result, reasoning errors or misalignment may go undetected until they take effect
-  through actions.
+- How an agent supervision plane consumes external authorization outcomes—including a distinct state for actions held pending a human decision—and enforces execution pauses or dynamic scope downgrades.
 
-- In federated or multi-agent environments, enforcing consistent security and I&C policies across domains is complex. Differences
-  in trust models, policies, and enforcement mechanisms can lead to gaps in control.
-
-- Security standardization for agents is still evolving (e.g. OWASP Top 10 for Agentic Applications provide an emerging taxonomy
-  of agent-related security risks) but they remain primarily focused on risk identification rather than operational control. At
-  present, most control mechanisms are tightly coupled to specific frameworks or vendor implementations, leading to fragmented and
-  non-interoperable approaches.
-- Current frameworks do not provide a consistent approach to handle of delegated trust which is the trust relationship that arises
-  when an orchestrating agent delegates authority to a sub-agent. For example, when a highly trusted orchestrator assigns a task to
-  a sub-agent, it is unclear what level of trust the sub-agent should inherit, or what constraints should govern the delegated
-  authority.
+- How granular authorization check results, policy references, and human approval outcomes are bound to the agent's execution record to support deterministic reverse tracing from a network change to its authorizing entities.
 
 ##  Gap in the AUDIT Architecture Approach
 
