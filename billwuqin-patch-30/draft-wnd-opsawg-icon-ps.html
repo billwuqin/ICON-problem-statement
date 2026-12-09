@@ -1065,7 +1065,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Wu, et al.</td>
-<td class="center">Expires 10 June 2027</td>
+<td class="center">Expires 12 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1078,12 +1078,12 @@ svg {
 <dd class="internet-draft">draft-wnd-opsawg-icon-ps-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-07" class="published">7 December 2026</time>
+<time datetime="2026-12-09" class="published">9 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-10">10 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-12">12 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1147,7 +1147,7 @@ architectural and protocol work and associated documents.<a href="#section-abstr
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 10 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 12 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1391,12 +1391,15 @@ human and agent interaction for agent intervention and control at the service le
 However, no protocol solution choices will be made until the functional requirements have been
 agreed, and then this will require an analysis of the capabilities of existing protocols and
 identify gaps that need to be filled.<a href="#section-1-8" class="pilcrow">¶</a></p>
-<p id="section-1-9">To avoid duplication of effort across the IETF, ICON adopts a modular, layered scoping model. Specifically, ICON consumes
-foundational capabilities defined by other IETF Working Groups and emerging initiatives—namely workload and agent identity from WIMSE,
-tamper-evident cross-domain audit evidence from AUDIT, agent-to-agent communication semantics from agentproto, and agent discovery
-from DAWN. ICON does not re-specify these underlying mechanisms; instead, it standardizes only the missing runtime observability,
-policy-driven control, and out-of-band intervention layers required to safely operate and govern autonomous agents in network
-environments.<a href="#section-1-9" class="pilcrow">¶</a></p>
+<p id="section-1-9">To avoid duplication of effort across the IETF, ICON adopts a modular, layered scoping model. Specifically, ICON consumes foundational
+capabilities defined by other IETF Working Groups and emerging initiatives—namely workload and agent identity from WIMSE, authorization
+delegation via OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>, fine-grained authorization and access-control decisions from external Policy Decision Points (PDPs)
+or established frameworks, tamper-evident cross-domain audit evidence from AUDIT, agent-to-agent communication semantics from agentproto,
+and agent discovery from DAWN.<a href="#section-1-9" class="pilcrow">¶</a></p>
+<p id="section-1-10">ICON <span class="bcp14">MUST NOT</span> define new authentication or authorization protocols, extend existing authorization protocols, or re-specify these underlying
+mechanisms; instead, its standardization scope is strictly limited to the missing runtime observability, supervision-plane control interface
+(consuming external authorization decisions, holding actions pending human approval, and recording granular decision outcomes), and
+out-of-band intervention layers required to safely operate and govern autonomous agents in the managed environments.<a href="#section-1-10" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="conventions-and-definitions">
@@ -2233,10 +2236,13 @@ and proposed efforts. Rather than developing a monolithic stack, ICON strictly s
 governance layers while consuming external capabilities as foundational building blocks:<a href="#section-6.1-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-6.1-2.1">
-            <p id="section-6.1-2.1.1">Identity and Authentication (WIMSE):
-ICON relies on the Workload Identity in Multi System Environments (WIMSE) working group for cryptographic workload/agent identities,
-credential provisioning, and token exchange across trust domains. ICON consumes these identities to bind runtime behavioral policies,
-risk tiers, and separation-of-duties constraints to specific agent instances without defining new identity formats.<a href="#section-6.1-2.1.1" class="pilcrow">¶</a></p>
+            <p id="section-6.1-2.1.1">Identity, Authentication, and Authorization (WIMSE, OAuth):
+ICON relies on existing identity and authorization mechanisms—such as the Workload Identity in Multi-System Environments (WIMSE)
+working group, OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span> and <span class="bcp14">MUST NOT</span> define new authentication or authorization protocols or extend existing ones.
+Cryptographic agent identities and tokens are established via WIMSE and OAuth, while fine-grained access-control decisions originate
+from external Policy Decision Points (PDPs) or established management-plane access-control frameworks. ICON's scope is limited to
+consuming those external authorization decisions, enforcing runtime execution states (including holding actions pending human
+approval), and recording granular check outcomes for accountability.<a href="#section-6.1-2.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.1-2.2">
             <p id="section-6.1-2.2.1">Audit Evidence and Provenance (AUDIT): ICON leverages the AUDIT architecture <span>[<a href="#I-D.kuehlewind-audit-architecture" class="cite xref">I-D.kuehlewind-audit-architecture</a>]</span> for cryptographic
@@ -2333,8 +2339,12 @@ and risk-gating mechanisms, and (3) standardized, state-aware intervention and r
 <span class="refTitle">"Model Context Protocol"</span>, <time datetime="2024-11" class="refDate">November 2024</time>, <span>&lt;<a href="https://modelcontextprotocol.io/">https://modelcontextprotocol.io/</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="OpenTelemetry">[OpenTelemetry]</dt>
-      <dd>
+        <dd>
 <span class="refTitle">"OpenTelemetry (OTel)"</span>, <span>n.d.</span>, <span>&lt;<a href="https://opentelemetry.io/">https://opentelemetry.io/</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC6749">[RFC6749]</dt>
+      <dd>
+<span class="refAuthor">Hardt, D., Ed.</span>, <span class="refTitle">"The OAuth 2.0 Authorization Framework"</span>, <span class="seriesInfo">RFC 6749</span>, <span class="seriesInfo">DOI 10.17487/RFC6749</span>, <time datetime="2012-10" class="refDate">October 2012</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6749">https://www.rfc-editor.org/rfc/rfc6749</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
