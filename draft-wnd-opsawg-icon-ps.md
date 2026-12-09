@@ -313,32 +313,41 @@ multi-step execution risks:
 
 ### Static Identity Management and Access Control
 
-Traditional Identity and Access Management (IAM) frameworks were designed exclusively
-for human operators or static, deterministic software processes. These frameworks cannot
-securely tackle emerging dynamic agent attributes such as autonomous entity identities
-and behavioral profiles which are frequently created and modified at runtime rather than
-being pre-provisioned with metadata information to describe functional capabilities.
+Modern network environments rely on established identity and access-control mechanisms—such as
+OAuth 2.0 {{?RFC6749}}, WIMSE, and the NETCONF Access Control Model (NACM) {{?RFC8341}} — to
+authenticate entities and evaluate resource permissions. However, these mechanisms were designed
+around human operators or deterministic software processes, and when autonomous AI agents operate
+across multi-step workflows, existing operational frameworks lack a standardized way to bind
+runtime agent actions to external authorization decisions.
 
-* **Absence of Role Separation:** Existing agent frameworks lack the mechanisms to enforce
-   strict, credential Separation of Duties across distinct operational roles (Read-Only,
-   Propose, Validate, Approve, Execute). This frequently allows a single agent to plan,
-   approve, and execute a network configuration changes end-to-end without supervisory
-   intervention.
+Specifically, current management interfaces treat access decisions as binary (permit or deny) at
+the point of execution. They do not natively convey intermediate authorization states—such as
+holding an agent's proposed network change for human-in-the-loop approval—nor do they preserve
+the granular policy-check context across an agent's multi-step reasoning and tool-invocation
+trajectory. Without a consistent supervision interface to consume and bind external authorization
+outcomes to agent execution steps, deployments face four operational challenges:
 
-* **Coarse Permission Demarcation:** Security policies cannot dynamically bind/constrain
-    an agent's permissions to a specific agent in the network domain based on task context,
-    nor can they safely manage downstream sub-agent permission delegation or context-dependent
-    privilege escalation.
+- **Unenforced Role Separation at Runtime:** Even when distinct credentials and roles (Read-Only, Propose,
+  Validate, Approve, Execute) exist in the external identity layer, agent frameworks lack a standardized
+  way to consume and enforce credential-bound Separation of Duties across execution steps. As a result,
+  a single agent may plan, validate, and execute network configuration changes end-to-end without
+  pausing for supervisory or human approval.
 
-* **Concurrency and Policy Conflicts:** In federated multi-vendor topologies, multi-agent
-    operations lack distributed resource locking. When an action spans multiple network
-    domains (e.g., routing vs. security), there is no deterministic framework to resolve
-    cross-domain policy conflicts or enforce authority precedence (e.g., ensuring a Human
-    Operator or Supervisor Agent explicitly preempts a lower-level autonomous agent).
+- **Static Binding of Dynamic Context:** While external policy engines can evaluate dynamic attributes,
+  management interfaces lack a mechanism to ingest updated authorization scopes or dynamically constrain
+  an agent's runtime privileges when task context, sub-agent delegation chains, or risk scores change
+  mid-workflow.
 
-* **Control Unreachability Vulnerability:** There is no standardized "fail-safe" or
-    "fail-hold" expectation when an agent loses connectivity to its management plane,
-    meaning a disconnected agent may continue altering network state entirely unconstrained.
+- **Concurrency and Authority Precedence Conflicts:** In federated multi-vendor topologies, multi-agent
+  operations lack distributed resource locking and standardized authority-precedence consumption.
+  When an action spans multiple network domains (e.g., routing vs. security), runtime environments
+  lack a deterministic way to reconcile conflicting external policy outcomes or ensure a Human Operator
+  or Supervisor Agent explicitly preempts a lower-level autonomous agent.
+
+- **Control Unreachability Vulnerability:** Existing management interfaces do not define a standardized
+  "fail-safe" or "fail-hold" state when an agent loses connectivity to its supervision plane or external
+  authorization decision point, meaning a disconnected agent may continue altering network state
+  unconstrained.
 
 ### Fragmentation Across Heterogeneous Integration Layers
 
