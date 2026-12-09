@@ -710,42 +710,52 @@ Table of Contents
    Modern network agents operate with high degrees of dynamic autonomy,
    executing complex cross-domain workflows that alter live network
    states based on evolving context.  Traditional Identity and Access
-   Management (IAM) frameworks cannot securely map to these systems, as
-   they assume deterministic software processes or static human
-   identities with pre-provisioned metadata.  Existing identity and
-   access mechanisms address this mismatch by introducing sandboxed
-   runtime environments, short-lived tokens, and behavior-driven trust
-   tracking to defend against malicious input manipulation and
-   unauthorized tool execution boundaries.
+   Management (IAM) frameworks cannot securely map to these systems on
+   their own, as they assume deterministic software processes or static
+   human identities with pre-provisioned metadata.  Existing identity
+   and authorization mechanisms address these challenges at the identity
+   and policy-decision layers through sandboxed runtime environments,
+   short-lived tokens, and behavior-driven trust tracking:
 
-   Implementing Identity & Access Management for Autonomous Agents
-   focuses heavily on sandboxing, adaptive credentialing, and runtime
-   trust metrics to establish security boundaries and mitigate execution
-   risks early as follows:
+   *  Sandboxed Environment Isolation: A prominent approach to managing
+      agent risk is isolating the agent's runtime execution loop into
+      secure sandboxes.  Operators run the agent in a restricted
+      environment so that it cannot cross structural trust boundaries or
+      compromise critical infrastructure, even if the underlying model
+      is actively manipulated.
 
-   *  Sandboxed Environment Isolation: A prominent current approach to
-      manage agent risk is isolating the agent's runtime execution loop
-      into secure sandboxes.  Operators run the agent in a highly
-      restricted environment so that it cannot cross structural trust
-      boundaries or compromise broader critical infrastructure, even if
-      the underlying model is actively manipulated.
+   *  Static Privilege Control & Short-Lived Tokens: Baseline
+      deployments apply least-privilege principles using standard IAM
+      constructs such as workload identities (e.g., WIMSE), service
+      accounts, and OAuth 2.0 [RFC6749] scopes.  To counter credential
+      leakage risks, systems utilize short-lived, limited-access JSON
+      Web Tokens (JWTs) with narrow scopes and rapid expirations,
+      restricting tool access to a compressed temporal window.
 
-   *  Static Privilege Control & Short-Lived Tokens: The most widely
-      deployed baseline strategy applies static least-privilege
-      principles expressed through standard IAM constructs like service
-      accounts and OAuth scopes.  To counter long-term credential
-      leakage risks, best practices utilize short-lived, limited-access
-      Json Web Tokens (JWTs) with narrow scopes and rapid expirations,
-      restricting tool access to a highly compressed temporal window.
+   *  Context-Aware and Dynamic Trust Level Assignment: Advanced policy
+      engines move past static configurations by computing dynamic,
+      behavior-driven trust scores in real time.  Rather than treating
+      an agent as permanently trusted, external Policy Decision Points
+      (PDPs) dynamically track operational compliance and lower trust
+      scores upon policy violations, narrowing active permission
+      profiles accordingly.
 
-   *  Context-Aware and Dynamic Trust Level Assignment: Advanced
-      emerging mechanisms move past static configurations by computing
-      dynamic, behavior-driven trust scores in real time.  Instead of
-      labeling an agent as permanently trusted, frameworks (such as the
-      Microsoft Agent Control Toolkit) dynamically track operational
-      compliance; the score drops instantly upon policy violations,
-      automatically shrinking permission profiles or restricting the
-      agent's active trust zone.
+   Rather than embedding custom authentication or access-control logic
+   inside the agent framework, Advanced emerging mechanisms relies on
+   these external mechanisms to establish workload identity and evaluate
+   policy.  In operational deployments, an AI agent proposing a network
+   action invokes an external authorization layer (such as an enterprise
+   PDP) using its WIMSE or OAuth credentials, and the supervision plane
+   consumes the resulting decision.
+
+   When the external authorization layer determines that a high-impact
+   action requires human oversight, it returns an explicit deferral
+   outcome ("held for human decision") rather than a hard denial.  The
+   ICON supervision plane pauses execution, routes the proposed action
+   and its supporting context to an authorized human operator, and
+   records both the individual authorization checks and the subsequent
+   human decision so that any resulting network change can be traced
+   back to its exact approval chain.
 
 4.6.  An AUDIT Architecture for Cross-Domain Interaction Traceability
       and Verification
