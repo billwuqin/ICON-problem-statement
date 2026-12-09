@@ -166,12 +166,16 @@ However, no protocol solution choices will be made until the functional requirem
 agreed, and then this will require an analysis of the capabilities of existing protocols and
 identify gaps that need to be filled.
 
-To avoid duplication of effort across the IETF, ICON adopts a modular, layered scoping model. Specifically, ICON consumes
-foundational capabilities defined by other IETF Working Groups and emerging initiatives—namely workload and agent identity from WIMSE,
-tamper-evident cross-domain audit evidence from AUDIT, agent-to-agent communication semantics from agentproto, and agent discovery
-from DAWN. ICON does not re-specify these underlying mechanisms; instead, it standardizes only the missing runtime observability,
-policy-driven control, and out-of-band intervention layers required to safely operate and govern autonomous agents in network
-environments.
+To avoid duplication of effort across the IETF, ICON adopts a modular, layered scoping model. Specifically, ICON consumes foundational
+capabilities defined by other IETF Working Groups and emerging initiatives—namely workload and agent identity from WIMSE, authorization
+delegation via OAuth 2.0 {{RFC6749}}, fine-grained authorization and access-control decisions from external Policy Decision Points (PDPs)
+or established frameworks, tamper-evident cross-domain audit evidence from AUDIT, agent-to-agent communication semantics from agentproto,
+and agent discovery from DAWN.
+
+ICON MUST NOT define new authentication or authorization protocols, extend existing authorization protocols, or re-specify these underlying
+mechanisms; instead, its standardization scope is strictly limited to the missing runtime observability, supervision-plane control interface
+(consuming external authorization decisions, holding actions pending human approval, and recording granular decision outcomes), and
+out-of-band intervention layers required to safely operate and govern autonomous agents in the managed environments.
 
 # Conventions and Definitions
 
@@ -778,10 +782,13 @@ Autonomous agent ecosystems span multiple functional layers, several of which ar
 and proposed efforts. Rather than developing a monolithic stack, ICON strictly scopes its standardization work to the missing runtime
 governance layers while consuming external capabilities as foundational building blocks:
 
-- Identity and Authentication (WIMSE):
-  ICON relies on the Workload Identity in Multi System Environments (WIMSE) working group for cryptographic workload/agent identities,
-  credential provisioning, and token exchange across trust domains. ICON consumes these identities to bind runtime behavioral policies,
-  risk tiers, and separation-of-duties constraints to specific agent instances without defining new identity formats.
+- Identity, Authentication, and Authorization (WIMSE, OAuth):
+  ICON relies on existing identity and authorization mechanisms—such as the Workload Identity in Multi-System Environments (WIMSE)
+  working group, OAuth 2.0 {{RFC6749}} and MUST NOT define new authentication or authorization protocols or extend existing ones.
+  Cryptographic agent identities and tokens are established via WIMSE and OAuth, while fine-grained access-control decisions originate
+  from external Policy Decision Points (PDPs) or established management-plane access-control frameworks. ICON's scope is limited to
+  consuming those external authorization decisions, enforcing runtime execution states (including holding actions pending human
+  approval), and recording granular check outcomes for accountability.
 
 - Audit Evidence and Provenance (AUDIT): ICON leverages the AUDIT architecture {{?I-D.kuehlewind-audit-architecture}} for cryptographic
   evidence collection, cross-domain correlation identifiers, and post-mortem verification of delegation chains. While AUDIT focuses on
