@@ -40,9 +40,9 @@ author:
 
 contributor:
 -
-    fullname: Swamynathan Balasundaram
+    fullname: Shailesh Prabhu
     organization: Nokia
-    email: swamynathan.b@nokia.com
+    email: shailesh.prabhu@nokia.com
 -
     fullname: Qiufang Ma
     organization: Huawei
