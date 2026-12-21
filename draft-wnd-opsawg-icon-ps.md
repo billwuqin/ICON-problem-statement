@@ -84,6 +84,19 @@ informative:
     title: OpenTelemetry (OTel)
     target: https://opentelemetry.io/
 
+  AgentControl:
+    title: Agent Control (Open-Source Runtime Guardrail Layer)
+    target: https://github.com/agentcontrol/agent-control
+
+  A2H:
+    title: Agent-to-Human (A2H) Protocol Specification
+    target: https://github.com/twilio-labs/Agent2Human
+
+  Freehand:
+    title: "Freehand: The Bitter Lesson Comes to Agent Harnesses"
+    target: https://arxiv.org/abs/2612.02442
+    date: December 2026
+
 --- abstract
 
 This document provides an overview of the issues associated with the
@@ -769,6 +782,22 @@ operational control or real-time risk mitigation within autonomous network envir
   reasoning process. Consequently, structural reasoning loops related to planning, self-optimization, chain of thoughts,memory retrieval
   remain completely invisible within the logged trajectory record.
 
+## Gap in Open-Source Tooling, Control Semantics, and Self-Managed Harnesses
+
+Open-source projects and adjacent protocols each cover one slice of agent operation, but none provide an interoperable, cross-vendor supervisory control interface spanning observation, enforcement, and outcome confirmation. In-band guardrail servers such as Agent Control {{AgentControl}} wrap model or tool calls through an SDK decorator to evaluate inputs and outputs against pluggable rules (for example, prompt injection or PII checks), leaving out-of-band preemption of unresponsive agents and standardized intervention receipts outside their contract. Likewise, the Agent-to-Human (A2H) protocol {{A2H}} standardizes multi-channel approval messaging (such as AUTHORIZE and ESCALATE intents) for reaching a human reviewer, rather than supervisor-initiated pause, constraint, or termination semantics on an independent enforcement plane. Cooperative transport protocols ({{MCP}}, {{A2A}}, and agentproto) carry agent-to-tool and agent-to-agent tasks rather than preemptive external supervision, while identity and policy engines (WIMSE, OAuth 2.0 {{?RFC6749}}, NACM {{?RFC8341}}, OPA, and Cedar) supply credentials or allow/deny verdicts that ICON consumes rather than replacing.
+
+Recent self-managed harness designs such as Freehand {{Freehand}} further sharpen the record-integrity gap by allowing capable agents to manage their own shell, memory, and transcript. When the supervised agent can edit its own transcript, working memory and operational record collapse into the same artifact, preventing an external reviewer from distinguishing routine context compaction from altered evidence. Similarly, across heterogeneous domains (data center, mobile, or operational technology), bare command labels such as "pause" or "stop" lack shared meaning unless domain-agnostic supervisory state transitions (request accepted versus applied, plus partial, failed, or unknown outcomes) are separated from domain-specific actuation payloads. The table below summarizes these gaps across the four capabilities motivating ICON:
+
+| Ecosystem / Class | Role Relative to ICON | Independent (Non-Agent-Editable) Record | Receipt-vs-Effect Confirmation | Cross-Vendor Intervention Semantics | Async / Non-Real-Time Enforcement |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| OpenTelemetry {{OpenTelemetry}} / AAIF | Reused telemetry substrate | Partial (depends on external collector) | No | No | N/A (passive) |
+| MCP {{MCP}} / A2A {{A2A}} / agentproto | Underlying task transport | No | Partial (task status only) | No (cooperative) | Partial |
+| Agent Control {{AgentControl}} | In-band SDK guardrail layer | Partial (server logs wrapped calls) | No | No (wrapper/rule API) | No (inline call check) |
+| A2H {{A2H}} | Human approval channel | Partial (approval log only) | Partial (intent status only) | No (no enforcement plane) | Yes (human async) |
+| WIMSE / OAuth / NACM / OPA / Cedar | Consumed identity & PDP | Partial (PDP decision logs) | No | No (point-in-time verdict) | N/A (decision only) |
+| Self-managed harnesses {{Freehand}} | Supervised runtime class | No (agent-editable transcript) | No | No | No |
+| ICON Target Scope | Supervisory & enforcement seam | Required (out-of-band) | Required | Required (domain-agnostic) | Required (bounded async) |
+{: #tab-oss-gap title="Summary of Gaps Across Existing Ecosystems Relative to ICON"}
 
 # Standardization Area
 
