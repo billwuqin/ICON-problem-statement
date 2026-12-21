@@ -44,6 +44,10 @@ contributor:
     organization: Nokia
     email: parisa.foroughi@nokia.com
 -
+    fullname: Justin Kintzele
+    organization: J DIESEL NY
+    email: jkintzele@jdieselny.com
+-
     fullname: Shailesh Prabhu
     organization: Nokia
     email: shailesh.prabhu@nokia.com
