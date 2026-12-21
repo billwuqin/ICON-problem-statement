@@ -5,14 +5,14 @@
 Network Working Group                                              Q. Wu
 Internet-Draft                                                    Huawei
 Intended status: Informational                             D. Ceccarelli
-Expires: 23 June 2027                                              Cisco
+Expires: 24 June 2027                                              Cisco
                                                                    Z. Li
                                                                     CMCC
                                                          L. M. Contreras
                                                               Telefonica
                                                                  D. King
                                                     Lancaster University
-                                                        20 December 2026
+                                                        21 December 2026
 
 
  Problem Statement for Autonomous Agent Observability, Intervention and
@@ -56,7 +56,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 23 June 2027.
+   This Internet-Draft will expire on 24 June 2027.
 
 Copyright Notice
 
@@ -988,6 +988,15 @@ Table of Contents
       automatically triggers a proportionate intervention response when
       a deviation is detected
 
+   *  Existing intervention mechanisms operate on enforcement components
+      with different lifecycles and enforcement capabilities.  An
+      intervention successfully applied to one component may not affect
+      related execution activities managed by other components.  Without
+      consistent semantics for intervention scope and enforcement
+      outcomes, independent supervisory systems cannot reliably
+      determine whether the intended intervention has been fully or
+      partially enforced across heterogeneous implementations.
+
 5.6.  Gap in the existing Identity and Access Management Approaches
 
    Existing IETF protocols provide mature foundations for workload
@@ -1210,6 +1219,11 @@ Acknowledgments
    Daniele Ceccarelli for review and comments.
 
 Contributors
+
+   Parisa Foroughi
+   Nokia
+   Email: parisa.foroughi@nokia.com
+
 
    Shailesh Prabhu
    Nokia
