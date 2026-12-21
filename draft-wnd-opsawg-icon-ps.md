@@ -727,6 +727,11 @@ As highlighted above intervention mechanisms exist in primitive and framework-sp
   that continuously monitors agent behaviour against control policies and automatically triggers a proportionate intervention
   response when a deviation is detected
 
+- Existing intervention mechanisms operate on enforcement components with different lifecycles and enforcement capabilities. An
+  intervention successfully applied to one component may not affect related execution activities managed by other components.
+  Without consistent semantics for intervention scope and enforcement outcomes, independent supervisory systems cannot reliably
+  determine whether the intended intervention has been fully or partially enforced across heterogeneous implementations.
+
 ## Gap in the existing Identity and Access Management Approaches
 
 Existing IETF protocols provide mature foundations for workload authentication (WIMSE), authorization delegation (OAuth 2.0 {{?RFC6749}}).
