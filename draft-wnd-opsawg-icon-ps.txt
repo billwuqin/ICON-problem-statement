@@ -112,6 +112,8 @@ Table of Contents
      5.6.  Gap in the existing Identity and Access Management
            Approaches
      5.7.  Gap in the AUDIT Architecture Approach
+     5.8.  Gap in Open-Source Tooling, Control Semantics, and
+           Self-Managed Harnesses
    6.  Standardization Area
      6.1.  Relationship and Scoping with Other IETF Efforts
    7.  Security Considerations
@@ -1055,6 +1057,84 @@ Table of Contents
       thoughts,memory retrieval remain completely invisible within the
       logged trajectory record.
 
+5.8.  Gap in Open-Source Tooling, Control Semantics, and Self-Managed
+      Harnesses
+
+   Open-source projects and adjacent protocols each cover one slice of
+   agent operation, but none provide an interoperable, cross-vendor
+   supervisory control interface spanning observation, enforcement, and
+   outcome confirmation.  In-band guardrail servers such as Agent
+   Control [AgentControl] wrap model or tool calls through an SDK
+   decorator to evaluate inputs and outputs against pluggable rules (for
+   example, prompt injection or PII checks), leaving out-of-band
+   preemption of unresponsive agents and standardized intervention
+   receipts outside their contract.  Likewise, the Agent-to-Human (A2H)
+   protocol [A2H] standardizes multi-channel approval messaging (such as
+   AUTHORIZE and ESCALATE intents) for reaching a human reviewer, rather
+   than supervisor-initiated pause, constraint, or termination semantics
+   on an independent enforcement plane.  Cooperative transport protocols
+   ([MCP], [A2A], and agentproto) carry agent-to-tool and agent-to-agent
+   tasks rather than preemptive external supervision, while identity and
+   policy engines (WIMSE, OAuth 2.0 [RFC6749], NACM [RFC8341], OPA, and
+   Cedar) supply credentials or allow/deny verdicts that ICON consumes
+   rather than replacing.
+
+   Recent self-managed harness designs such as Freehand [Freehand]
+   further sharpen the record-integrity gap by allowing capable agents
+   to manage their own shell, memory, and transcript.  When the
+   supervised agent can edit its own transcript, working memory and
+   operational record collapse into the same artifact, preventing an
+   external reviewer from distinguishing routine context compaction from
+   altered evidence.  Similarly, across heterogeneous domains (data
+   center, mobile, or operational technology), bare command labels such
+   as "pause" or "stop" lack shared meaning unless domain-agnostic
+   supervisory state transitions (request accepted versus applied, plus
+   partial, failed, or unknown outcomes) are separated from domain-
+   specific actuation payloads.  The table below summarizes these gaps
+   across the four capabilities motivating ICON:
+
+   +===============+===========+===========+============+=============+===========+
+   |Ecosystem /    |Role       |Independent|Receipt-vs- | Cross-Vendor|  Async /  |
+   |Class          |Relative to|(Non-Agent-|   Effect   | Intervention| Non-Real- |
+   |               |ICON       | Editable) |Confirmation|  Semantics  |    Time   |
+   |               |           |   Record  |            |             |Enforcement|
+   +===============+===========+===========+============+=============+===========+
+   |OpenTelemetry  |Reused     |  Partial  |     No     |      No     |    N/A    |
+   |[OpenTelemetry]|telemetry  |(depends on|            |             | (passive) |
+   |/ AAIF         |substrate  |  external |            |             |           |
+   |               |           | collector)|            |             |           |
+   +---------------+-----------+-----------+------------+-------------+-----------+
+   |MCP [MCP] / A2A|Underlying |     No    |  Partial   |      No     |  Partial  |
+   |[A2A] /        |task       |           |(task status|(cooperative)|           |
+   |agentproto     |transport  |           |   only)    |             |           |
+   +---------------+-----------+-----------+------------+-------------+-----------+
+   |Agent Control  |In-band SDK|  Partial  |     No     | No (wrapper/| No (inline|
+   |[AgentControl] |guardrail  |  (server  |            |  rule API)  |call check)|
+   |               |layer      |    logs   |            |             |           |
+   |               |           |  wrapped  |            |             |           |
+   |               |           |   calls)  |            |             |           |
+   +---------------+-----------+-----------+------------+-------------+-----------+
+   |A2H [A2H]      |Human      |  Partial  |  Partial   |    No (no   | Yes (human|
+   |               |approval   | (approval |  (intent   | enforcement |   async)  |
+   |               |channel    | log only) |status only)|    plane)   |           |
+   +---------------+-----------+-----------+------------+-------------+-----------+
+   |WIMSE / OAuth /|Consumed   |  Partial  |     No     |No (point-in-|    N/A    |
+   |NACM / OPA /   |identity & |    (PDP   |            |time verdict)| (decision |
+   |Cedar          |PDP        |  decision |            |             |   only)   |
+   |               |           |   logs)   |            |             |           |
+   +---------------+-----------+-----------+------------+-------------+-----------+
+   |Self-managed   |Supervised | No (agent-|     No     |      No     |     No    |
+   |harnesses      |runtime    |  editable |            |             |           |
+   |[Freehand]     |class      |transcript)|            |             |           |
+   +---------------+-----------+-----------+------------+-------------+-----------+
+   |ICON Target    |Supervisory|  Required |  Required  |   Required  |  Required |
+   |Scope          |&          |  (out-of- |            |   (domain-  |  (bounded |
+   |               |enforcement|   band)   |            |  agnostic)  |   async)  |
+   |               |seam       |           |            |             |           |
+   +---------------+-----------+-----------+------------+-------------+-----------+
+
+    Table 1: Summary of Gaps Across Existing Ecosystems Relative to ICON
+
 6.  Standardization Area
 
    This section outlines key areas where standardization is required to
@@ -1171,6 +1251,16 @@ Table of Contents
    [A2A]      "Agent2Agent (A2A) protocol", April 2025, <https://google-
               a2a.github.io/A2A/#/documentation?id=agent2agent-protocol-
               a2a>.
+
+   [A2H]      "Agent-to-Human (A2H) Protocol Specification", n.d.,
+              <https://github.com/twilio-labs/Agent2Human>.
+
+   [AgentControl]
+              "Agent Control (Open-Source Runtime Guardrail Layer)",
+              n.d., <https://github.com/agentcontrol/agent-control>.
+
+   [Freehand] "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+              December 2026, <https://arxiv.org/abs/2612.02442>.
 
    [I-D.kuehlewind-audit-architecture]
               Kühlewind, M. and H. Birkholz, "An Architecture for
