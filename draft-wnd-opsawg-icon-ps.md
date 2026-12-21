@@ -40,6 +40,10 @@ author:
 
 contributor:
 -
+    fullname: Parisa Foroughi
+    organization: Nokia
+    email: parisa.foroughi@nokia.com
+-
     fullname: Shailesh Prabhu
     organization: Nokia
     email: shailesh.prabhu@nokia.com
