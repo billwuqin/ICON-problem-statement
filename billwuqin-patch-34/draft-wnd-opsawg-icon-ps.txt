@@ -1220,6 +1220,11 @@ Acknowledgments
 
 Contributors
 
+   Parisa Foroughi
+   Nokia
+   Email: parisa.foroughi@nokia.com
+
+
    Shailesh Prabhu
    Nokia
    Email: shailesh.prabhu@nokia.com
