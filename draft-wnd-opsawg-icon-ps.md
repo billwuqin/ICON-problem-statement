@@ -246,6 +246,12 @@ out-of-band intervention layers required to safely operate and govern autonomous
                      or reasoning sequence the agent followed to reach its conclusion using a structured Thought,Action,Observation
                      loop.
 
+- Accountability: The legal, operational, and regulatory responsibility retained by human operators and their organizations for managed
+          infrastructure and the outcomes of autonomous agent actions.
+
+- Attribution: The verifiable binding of specific runtime decisions, tool invocations, and infrastructure changes to the responsible
+          autonomous agent instance, its delegated authority scope, and the triggering workflow step.
+
 - OpenTelemetry: also known as OTel, is a vendor-neutral open source Observability framework for instrumenting, generating, collecting,
   and exporting telemetry data such as traces, metrics, and logs ({OpenTelemetry}).
 
@@ -282,17 +288,17 @@ or sub-task agents. This delegation creates an optimization barrier:
    scripts, and APIs are encapsulated within proprietary agent execution loops,
    preventing real-time validation of parameter bindings and performance evaluation.
 
-### Ambiguity of Accountability or Responsibility Determination
+### Ambiguity of Runtime Attribution and Operational Accountability
 
-In distributed agent interaction (e.g., agent to tools, human to agent, agent
-to agent) topologies, operational responsibility for an ultimate network
-outcome is scattered across an extended chain of coordinating agents,
-foundational models, and abstraction layers. When system failures, performance
-degradations, or unintended consequences occur, attributing accountability to
-a specific agent entity, localized model decision, or human-in-the-loop anchor
-becomes highly ambiguous. This lack of clear log, trace and performance metrics characterizing
-agent operational health such as action execution latency, error rates, creates severe
-complications for post-incident root-cause analysis and regulatory compliance reporting.
+While human operators and their organizations retain legal and operational accountability
+for managed infrastructure, complex agent-to-agent, human-to-agent, and agent-to-tool
+interactions scatter execution across coordinating sub-agents, foundational models, and
+abstraction layers. Without standardized attribution records — alongside clear logs, traces,
+and operational health metrics such as action execution latency and error rates — operators
+cannot reliably trace a network failure, performance degradation, or policy violation back
+to the specific agent instance, delegated authority scope, localized model decision, or
+human approval step that triggered it. This ambiguity creates severe complications for
+real-time containment, post-incident root-cause analysis, and regulatory compliance reporting.
 
 ### High-Velocity Telemetry Data Ingestion Inefficiency for Evaluation and Intervening
 
@@ -673,9 +679,8 @@ applied to Autonomous Agent observability.
   within a trace that a specific step constitutes a high-risk action, has been suspended, and is currently awaiting
   human approval.
 
-- Accountability Support: Without trajectory record information such as Who executed the network commands, when, based on
-  what prompts/reasoning, and when, it is difficult to trace responsibility in the event of a network incident, e.g., whether
-  it is the responsibility of Autonomous Agent or responsibility of Human operators.
+- Attribution and Accountability Support: Without structured trajectory and delegation records, operators cannot trace
+  whether a change was triggered by a specific autonomous agent instance under delegated authority or directly by a human operator.
 
 ## Gap in AI Guardrails
 
