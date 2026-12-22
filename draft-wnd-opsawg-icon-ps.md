@@ -292,7 +292,7 @@ or sub-task agents. This delegation creates an optimization barrier:
 
 While human operators and their organizations retain legal and operational accountability
 for managed infrastructure, complex agent-to-agent, human-to-agent, and agent-to-tool
-interactions scatter execution across coordinating sub-agents, foundational models, and 
+interactions scatter execution across coordinating sub-agents, foundational models, and
 abstraction layers. Without standardized attribution records — alongside clear logs, traces,
 and operational health metrics such as action execution latency and error rates — operators
 cannot reliably trace a network failure, performance degradation, or policy violation back
