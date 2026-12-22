@@ -549,6 +549,11 @@ as follows
 Quality gates are checkpoints that evaluate whether an operation should proceed or not, or should be conditionally
 allowed.
 
+Specifically, Quality Gates evaluate work products across two complementary dimensions: performance evaluation
+(assessing goal progress, resource efficiency, and behavioral drift to inform adaptive throttling or policy
+adjustments) and failure and safety evaluation (detecting policy breaches, invariant violations, or cascading
+faults that require immediate execution holds or human escalation).
+
 Unlike Guardrails which enforce policy constraints at defined boundaries of Agent implementation, Quality
 Gates assess whether the work product of one stage meets a defined quality standard before permitting progression to
 the next. The concept is borrowed from DevOps practice i.e. quality gates in CI/CD pipelines that prevent code from
@@ -736,9 +741,9 @@ Three limitations characterize current implementation of quality gate.
   incompatible with one implemented in CrewAI or AutoGen. They cannot be governed, observed, or audited through common
   infrastructure.
 
-- Absence of external observability. Quality gate evaluations are internal to the agent workflow. No current framework
-  provides a standardized mechanism for an external observability authority to observe what quality evaluation was performed, what
-  dimensions were assessed, what score was produced, and why a specific routing decision was made.
+- Absence of external observability: Quality gate evaluations remain internal to the agent workflow. No current framework
+  exposes standardized observable events showing which evaluation dimension was assessed (performance drift vs. failure/safety
+  violation), what criteria or score applied, or why a specific routing or hold decision occurred.
 
 - No central intervention and control. Quality gate outcomes particularly human review and/or rejection decisions
   are not connected to a central control infrastructure. A gate that routes to human review pauses execution within the agent
