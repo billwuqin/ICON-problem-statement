@@ -1886,22 +1886,26 @@ by fixing the issues with tool/API/agent interactions.<a href="#section-4.3-3.4.
         </h3>
 <p id="section-4.4-1">Quality gates are checkpoints that evaluate whether an operation should proceed or not, or should be conditionally
 allowed.<a href="#section-4.4-1" class="pilcrow">¶</a></p>
-<p id="section-4.4-2">Unlike Guardrails which enforce policy constraints at defined boundaries of Agent implementation, Quality
+<p id="section-4.4-2">Specifically, Quality Gates evaluate work products across two complementary dimensions: performance evaluation
+(assessing goal progress, resource efficiency, and behavioral drift to inform adaptive throttling or policy
+adjustments) and failure and safety evaluation (detecting policy breaches, invariant violations, or cascading
+faults that require immediate execution holds or human escalation).<a href="#section-4.4-2" class="pilcrow">¶</a></p>
+<p id="section-4.4-3">Unlike Guardrails which enforce policy constraints at defined boundaries of Agent implementation, Quality
 Gates assess whether the work product of one stage meets a defined quality standard before permitting progression to
 the next. The concept is borrowed from DevOps practice i.e. quality gates in CI/CD pipelines that prevent code from
 advancing through build, test, and deployment stages unless it meets defined quality criteria. While guardrails determine
 crossing points i.e. what enters and exits defined zones, quality gates determine progression points - whether work of
-sufficient quality advances to the next stage.<a href="#section-4.4-2" class="pilcrow">¶</a></p>
-<p id="section-4.4-3">Quality gates are the ideal mechanism to involve humans for agent tasks
+sufficient quality advances to the next stage.<a href="#section-4.4-3" class="pilcrow">¶</a></p>
+<p id="section-4.4-4">Quality gates are the ideal mechanism to involve humans for agent tasks
 execution quality assessment, i.e., at stage transitions where the accumulated work product of a whole reasoning
 stage is ready for assessment where the human is presented with a complete plan, a complete risk assessment, and a
-specific decision to make.<a href="#section-4.4-3" class="pilcrow">¶</a></p>
-<p id="section-4.4-4">Currently none of the available agent frameworks have a named capability called quality gate. However, some of the
+specific decision to make.<a href="#section-4.4-4" class="pilcrow">¶</a></p>
+<p id="section-4.4-5">Currently none of the available agent frameworks have a named capability called quality gate. However, some of the
 existing functionality can be leveraged for realizing this. For example LangGraph has concept of conditional edges that
 enable dynamic, non-linear workflows which allows routing execution to different nodes based on a state-evaluating
 function or if-else statements. Similarly, Google ADK (Agent Development Kit) provides callback that can be invoked
 before or after tool use and implement quality gate logic. So most of the techniques that exist today are agent
-framework specific.<a href="#section-4.4-4" class="pilcrow">¶</a></p>
+framework specific.<a href="#section-4.4-5" class="pilcrow">¶</a></p>
 <div id="existing-intervention-approaches-for-human-and-agent-interaction">
 <section id="section-4.4.1">
           <h4 id="name-existing-intervention-appro">
@@ -2127,9 +2131,9 @@ incompatible with one implemented in CrewAI or AutoGen. They cannot be governed,
 infrastructure.<a href="#section-5.4-2.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-5.4-2.2">
-            <p id="section-5.4-2.2.1">Absence of external observability. Quality gate evaluations are internal to the agent workflow. No current framework
-provides a standardized mechanism for an external observability authority to observe what quality evaluation was performed, what
-dimensions were assessed, what score was produced, and why a specific routing decision was made.<a href="#section-5.4-2.2.1" class="pilcrow">¶</a></p>
+            <p id="section-5.4-2.2.1">Absence of external observability: Quality gate evaluations remain internal to the agent workflow. No current framework
+exposes standardized observable events showing which evaluation dimension was assessed (performance drift vs. failure/safety
+violation), what criteria or score applied, or why a specific routing or hold decision occurred.<a href="#section-5.4-2.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-5.4-2.3">
             <p id="section-5.4-2.3.1">No central intervention and control. Quality gate outcomes particularly human review and/or rejection decisions
