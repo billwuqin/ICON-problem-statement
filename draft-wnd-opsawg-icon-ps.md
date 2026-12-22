@@ -778,8 +778,9 @@ As highlighted above intervention mechanisms exist in primitive and framework-sp
   does not. It lacks mechanisms that are flexible and applied across spectrum of scenarios - soft redirect, scope restriction,
   checkpoint, task suspension, rollback, hard termination
 
-- When current intervention mechanisms stop an agent , whether through process termination, task cancellation, or API revocation,
-  they do not systematically preserve the agent's execution state in a form that enables recovery.
+- State Preservation and Downstream Operation Separation: Current intervention tools stop an agent without preserving its execution
+  state for recovery or distinguishing the agent's halted state from in-flight network changes - offering no standard way to trigger
+  compensating workflows when direct rollback is unsafe or impossible.
 
 - Current intervention mechanism requires either a human decision or a pre-coded condition to trigger it. There is no mechanism
   that continuously monitors agent behavior against control policies and automatically triggers a proportionate intervention
