@@ -459,6 +459,15 @@ interoperability:
    state preservation, and allow no selective pausing or soft
    redirection.
 
+* **Agent Execution vs In-Flight Network Operation Mismatch:** Halting
+   or pausing an agent's reasoning loop does not automatically terminate
+   asynchronous or already-dispatched network changes, nor does it
+   distinguish whether underlying infrastructure operations remain in
+   progress, partially completed, or require recovery. Furthermore, when
+   direct configuration rollback is unsafe or impossible for non-reversible
+   operations, existing mechanisms lack standardized support for triggering
+   compensating workflows and verifying resulting network state.
+
 Without human oversight capabilities, the existing network operation
 can not ensure any disruptions or degradations are promptly addressed
 which lead to harmful outcome for high risk network configuration
