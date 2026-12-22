@@ -5,14 +5,14 @@
 Network Working Group                                              Q. Wu
 Internet-Draft                                                    Huawei
 Intended status: Informational                             D. Ceccarelli
-Expires: 24 June 2027                                              Cisco
+Expires: 25 June 2027                                              Cisco
                                                                    Z. Li
                                                                     CMCC
                                                          L. M. Contreras
                                                               Telefonica
                                                                  D. King
                                                     Lancaster University
-                                                        21 December 2026
+                                                        22 December 2026
 
 
  Problem Statement for Autonomous Agent Observability, Intervention and
@@ -56,7 +56,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 24 June 2027.
+   This Internet-Draft will expire on 25 June 2027.
 
 Copyright Notice
 
@@ -159,14 +159,14 @@ Table of Contents
    input and agent output and typically break down into input guardrail,
    action guardrail, output guardrail and operate at the input/output/
    pre-action filter level with static boundary parameters.  For
-   example, image you have an Autonomous Agent that uses network active
-   and reactive assurance component to identify and resolve network
-   issues, ensuring that any disruption or degradations are promptly
-   addressed.  You wouldn't expect operational anomalies or performannce
-   drifts of agent behavior produce harmful results, leading to high
-   risk network operation failure.  If the guardrail detects such
-   operational anomalies, it can immediately raise an error and prevent
-   harmful results of high risk network operators.
+   example, imagine you have an Autonomous Agent that uses network
+   active and reactive assurance component to identify and resolve
+   network issues, ensuring that any disruption or degradations are
+   promptly addressed.  You wouldn't expect operational anomalies or
+   performance drifts of agent behavior produce harmful results, leading
+   to high risk network operation failure.  If the guardrail detects
+   such operational anomalies, it can immediately raise an error and
+   prevent harmful results of high risk network operators.
 
    However, as Agentic AI systems are increasingly integrated into
    autonomous workflows and critical infrastructure, these static
@@ -281,10 +281,10 @@ Table of Contents
       with mathematical synthesis.
 
    *  Human Oversight/Human on the Loop: The practice of delegating
-      authority to autonomous agents with guardaril policies or
+      authority to autonomous agents with guardrail policies or
       constraints and keeping humans away from being actively involved
       in continuously monitoring of Autonomous agents and provide on
-      demand intervention or control on the Autonmous Agents if needed.
+      demand intervention or control on the Autonomous Agents if needed.
       This practice prevent Humans suffering from alert fatigue if
       forced to watch every routine step.  In the agent trajectory
       management, it ensures that Autonomous Agents do not go off the
@@ -300,7 +300,7 @@ Table of Contents
       Autonomous agent takes to achieve a specific goal such as
       reasoning sequence, the sequence and logic of execution paths.
 
-   *  Trajectory Record: Keep track of Agent behaviour and produce audit
+   *  Trajectory Record: Keep track of Agent behavior and produce audit
       log or trace information to Capture the entire "flight path" or
       reasoning sequence the agent followed to reach its conclusion
       using a structured Thought,Action,Observation loop.
@@ -332,7 +332,7 @@ Table of Contents
    Large Language Models (LLMs) or sub-task agents.  This delegation
    creates an optimization barrier:
 
-   *  *Lack of Trajectory Transparency:* Network operators cannot cannot
+   *  *Lack of Trajectory Transparency:* Network operators cannot
       validate the safety or intent of an agent's planned mutations and
       trace how an agent’s internal Chain-of-Thought (CoT) reasoning
       maps directly to mutating network configuration diffs (e.g., CLI
@@ -553,7 +553,7 @@ Table of Contents
    happened.  Traditional network monitoring such as gRPC, SNMP, YANG
    Push, IPFIX can't capture reasoning processes or decision context.
    OpenTelemetry {OpenTelemetry} addresses this by utilizing unified
-   GenAI and Agent Semantic Conventions to standardise how metrics,
+   GenAI and Agent Semantic Conventions to standardize how metrics,
    logs, and distributed traces are captured across multi-agent system.
 
    Implementing OpenTelemetry for Autonomous Agents focuses heavily on
@@ -567,7 +567,7 @@ Table of Contents
       This layout instantly reveals where latencies, bottlenecks, or
       errors occur.
 
-   *  GenAI Semantic Conventions: Standardised metadata tags provide
+   *  GenAI Semantic Conventions: Standardized metadata tags provide
       explicit context.  Spans automatically record critical variables
       across four critical domains: System Context, Token Economics,
       Vector Retrieval, and Agent Reasoning,like gen_ai.request.model,
@@ -590,14 +590,15 @@ Table of Contents
    restrictions on tool invocation boundary.  Currently, AI Guardrails
    are checks that run alongside your agents to catch bad input or bad
    output — without necessarily involving your selected large language
-   model(expensive or cheap).  For example, image you have an Autonomous
-   Agent that uses network active and reactive assurance component to
-   identify and resolve network issues, ensuring that any disruption or
-   degradations are promptly addressed.  You wouldn't expect operational
-   anomalies or performannce drifts produce harmful results, leading to
-   high risk network operation failure. if the guardrail detects such
-   operational anomalies, it can immediately raise an error and prevent
-   harmful results of high risk network operators.
+   model(expensive or cheap).  For example, imagine you have an
+   Autonomous Agent that uses network active and reactive assurance
+   component to identify and resolve network issues, ensuring that any
+   disruption or degradations are promptly addressed.  You wouldn't
+   expect operational anomalies or performannce drifts produce harmful
+   results, leading to high risk network operation failure. if the
+   guardrail detects such operational anomalies, it can immediately
+   raise an error and prevent harmful results of high risk network
+   operators.
 
    AI Guardrail are realized through 4 different mechanisms:
 
@@ -614,7 +615,7 @@ Table of Contents
       developers to express policy rules in a higher-level format, with
       the framework handling enforcement logic.
 
-   *  Prompt engineering constraints: shape model behaviour by
+   *  Prompt engineering constraints: shape model behavior by
       instruction rather than by interception.
 
    AI Guardrails enforce policy constraints at boundaries to prevent
@@ -681,7 +682,7 @@ Table of Contents
    quality advances to the next stage.
 
    Quality gates are the ideal mechanism to involve humans for agent
-   tasks execution quality asessment, i.e., at stage transitions where
+   tasks execution quality assessment, i.e., at stage transitions where
    the accumulated work product of a whole reasoning stage is ready for
    assessment where the human is presented with a complete plan, a
    complete risk assessment, and a specific decision to make.
@@ -864,7 +865,7 @@ Table of Contents
 
    *  Lack Evaluation Metrics: Furthermore, OpenTelemetry only captures
       the execution process, not objectives, constraints to drive the
-      agent to perform a task.  It lacks native support for bserving
+      agent to perform a task.  It lacks native support for observing
       metrics such as internal confidence levels associated with an
       agent's reasoning logic.
 
@@ -878,8 +879,8 @@ Table of Contents
    *  Accountability Support: Without trajectory record information such
       as Who executed the network commands, when, based on what prompts/
       reasoning, and when, it is difficult to trace responsibility in
-      the event of a network incident, e.g., whether it is ther
-      responsbility of Autonomous Agent or responsibility of Human
+      the event of a network incident, e.g., whether it is the
+      responsibility of Autonomous Agent or responsibility of Human
       operators.
 
 5.2.  Gap in AI Guardrails
@@ -926,7 +927,7 @@ Table of Contents
    Agent drift is hard to detect as it seldom produce a failure event,
    only the effect of the drift can be observed through continuous
    monitoring.  Current drift management techniques are retrospective
-   and does not intercept the degraded agent behaviour as it occurs or
+   and does not intercept the degraded agent behavior as it occurs or
    does not automatically adjust agent policy in response to detected
    drift, and does not coordinate drift signals with runtime
    intervention mechanisms.  Agent drift management has similarities to
@@ -939,9 +940,9 @@ Table of Contents
    gate.
 
    *  Implementation dependency on framework primitives.  Quality gate
-      behaviour is entirely developer-constructed from framework-
-      specific primitives.  There is no standard quality gate interface,
-      no standard evaluation schema, no standard routing decision
+      behavior is entirely developer-constructed from framework-specific
+      primitives.  There is no standard quality gate interface, no
+      standard evaluation schema, no standard routing decision
       vocabulary, and no standard AUDIT record format.  A quality gate
       implemented in LangGraph is architecturally incompatible with one
       implemented in CrewAI or AutoGen.  They cannot be governed,
@@ -949,7 +950,7 @@ Table of Contents
 
    *  Absence of external observability.  Quality gate evaluations are
       internal to the agent workflow.  No current framework provides a
-      standardised mechanism for an external observability authority to
+      standardized mechanism for an external observability authority to
       observe what quality evaluation was performed, what dimensions
       were assessed, what score was produced, and why a specific routing
       decision was made.
@@ -958,7 +959,7 @@ Table of Contents
       particularly human review and/or rejection decisions are not
       connected to a central control infrastructure.  A gate that routes
       to human review pauses execution within the agent framework, but
-      that pause is not expressed as a standardised intervention signal
+      that pause is not expressed as a standardized intervention signal
       that a central control authority can monitor, escalate, or
       resolve.  The gate operates in isolation from the broader
       management and control stack.
@@ -968,7 +969,7 @@ Table of Contents
    As highlighted above intervention mechanisms exist in primitive and
    framework-specific forms.  They have the following limitations.
 
-   *  Absence of a standardised external interface that allows an
+   *  Absence of a standardized external interface that allows an
       authorized authority outside the framework or outside the agent
       application to signal intervention and receive a guaranteed
       response
@@ -986,7 +987,7 @@ Table of Contents
 
    *  Current intervention mechanism requires either a human decision or
       a pre-coded condition to trigger it.  There is no mechanism that
-      continuously monitors agent behaviour against control policies and
+      continuously monitors agent behavior against control policies and
       automatically triggers a proportionate intervention response when
       a deviation is detected
 
@@ -1143,9 +1144,9 @@ Table of Contents
    Fabric networks.  In the Agent Fabric Network, - Two or multiple
    scenario specific Autonomous Agents such as network management agents
    can work together to support multi-scenario autonomy or close loop
-   management. - Two or muitiple scenario specific Autonomous Agents
+   management. - Two or multiple scenario specific Autonomous Agents
    such as network management agents can work together to support cross
-   domain collaboration. - Two or mutiple sceanrio specific Autonomous
+   domain collaboration. - Two or multiple scenario specific Autonomous
    Agents such as network management agents can work together to support
    collaboration between service layer and network layer. the agent
    gateway can be used to collect metric, log, audit information from
