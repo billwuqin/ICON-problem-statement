@@ -1520,10 +1520,12 @@ or sub-task agents. This delegation creates an optimization barrier:<a href="#se
  infrastructure.<a href="#section-3.1.1-2.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-3.1.1-2.2">
-              <p id="section-3.1.1-2.2.1"><strong>Ambiguity of Data Attribution:</strong> There is no standardized mechanism to observe
- where context or knowledge come from. Operators cannot verify which external
- knowledge base, version, or retrieval weight led an agent to make a
- high-risk operational decision.<a href="#section-3.1.1-2.2.1" class="pilcrow">¶</a></p>
+              <p id="section-3.1.1-2.2.1"><strong>Ambiguity of Data Attribution and Memory Mutations:</strong> There is no standardized
+mechanism to observe where context comes from or how shared knowledge stores are
+modified. Operators cannot verify which external knowledge base, version, or
+retrieval weight led an agent to make a high-risk operational decision, nor detect
+when an agent writes corrupted or poisoned state into persistent or cross-session
+memory stores (such as shared vector databases or context repositories).<a href="#section-3.1.1-2.2.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-3.1.1-2.3">
               <p id="section-3.1.1-2.3.1"><strong>Invisible Tool Parameter Bindings:</strong> Input and output states of invoked tools,
@@ -1617,6 +1619,14 @@ multi-step execution risks:<a href="#section-3.2.1-1" class="pilcrow">¶</a></p>
               <p id="section-3.2.1-2.3.1"><strong>Undefined Action Cancellation Semantics:</strong> Existing control frameworks do not
    natively support state-aware cancellation transitions,leading to partial,
    configurations or applied configuration without monitoring.<a href="#section-3.2.1-2.3.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-3.2.1-2.4">
+              <p id="section-3.2.1-2.4.1"><strong>Ungoverned Shared Memory Persistence:</strong> While internal model weights and transient
+  inference context remain internal to the agent runtime, persistent or shared memory
+  stores (e.g., external vector databases or cross-session context repositories) are
+  often accessed without policy enforcement or state-modification tracking - allowing
+  a drifting or compromised agent to poison shared state across subsequent workflows
+  and collaborating agents.<a href="#section-3.2.1-2.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
