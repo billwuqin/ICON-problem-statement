@@ -279,10 +279,12 @@ or sub-task agents. This delegation creates an optimization barrier:
  before or after execution. This may lead to unexpected consequence on the
  infrastructure.
 
-* **Ambiguity of Data Attribution:** There is no standardized mechanism to observe
-   where context or knowledge come from. Operators cannot verify which external
-   knowledge base, version, or retrieval weight led an agent to make a
-   high-risk operational decision.
+* **Ambiguity of Data Attribution and Memory Mutations:** There is no standardized
+  mechanism to observe where context comes from or how shared knowledge stores are
+  modified. Operators cannot verify which external knowledge base, version, or
+  retrieval weight led an agent to make a high-risk operational decision, nor detect
+  when an agent writes corrupted or poisoned state into persistent or cross-session
+  memory stores (such as shared vector databases or context repositories).
 
 * **Invisible Tool Parameter Bindings:** Input and output states of invoked tools,
    scripts, and APIs are encapsulated within proprietary agent execution loops,
@@ -348,6 +350,14 @@ multi-step execution risks:
 * **Undefined Action Cancellation Semantics:** Existing control frameworks do not
      natively support state-aware cancellation transitions,leading to partial,
      configurations or applied configuration without monitoring.
+
+* **Ungoverned Shared Memory Persistence:** While internal model weights and transient
+    inference context remain internal to the agent runtime, persistent or shared memory
+    stores (e.g., external vector databases or cross-session context repositories) are
+    often accessed without policy enforcement or state-modification tracking - allowing
+    a drifting or compromised agent to poison shared state across subsequent workflows
+    and collaborating agents.
+
 
 ### Static Identity Management and Access Control
 
