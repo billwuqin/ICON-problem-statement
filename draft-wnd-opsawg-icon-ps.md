@@ -333,6 +333,11 @@ of the data points involved in active agent pipelines:
  the leakage of PII, credentials, or topology details) or omitting data (ruining post-incident
  accountability and cryptographic audit trails).
 
+* **Absence of Measurable Supervision Verification Criteria:** Operators lack standardized metrics and
+ pass/fail acceptance criteria to empirically verify that observability, drift-detection, and intervention
+ mechanisms perform reliably in production - such as measuring trajectory capture completeness, drift detection
+ latency and precision, sensitive-data redaction accuracy, and bounded emergency intervention latency.
+
 ## The Control Aspect
 
 ### Inadequacy of Boundary Constraints and Risk Evaluation
@@ -867,12 +872,13 @@ The intent is to identify foundational areas that require align with network man
 automation moving toward AI Driven Network Operation.
 
 - Agent Observability, Intervention and Control Network Management Architecture: Developing or selecting a framework for enforcing boundaries,
-  detecting, evaluating, interrupting, correcting, and recovering from agent behavior within operational and compliance boundaries.
+  detecting, evaluating, interrupting, correcting, and recovering from agent behavior within operational and compliance boundaries;
 
-- Agent Observability Data Model: Enabling network behavioral assessment through analysis of observed operational network data
-  (logs, metrics, traces, etc.)
+- Agent Observability Data Model and Verification Metrics: Enabling network behavioral assessment through structured operational telemetry
+  (trajectories, logs, metrics, traces) paired with measurable verification criteria and benchmarking methodologies (in coordination with BMWG)
+   to validate capture completeness, drift detection accuracy, and bounded intervention latency;
 
-- Human and Agent Interaction protocol for Human Escalation/Intervention, Agent Intervention and Control
+- Human and Agent Interaction protocol for Human Escalation/Intervention, Agent Intervention and Control.
 
 
 ## Relationship and Scoping with Other IETF Efforts
