@@ -1589,6 +1589,12 @@ of the data points involved in active agent pipelines:<a href="#section-3.1.3-1"
  the leakage of PII, credentials, or topology details) or omitting data (ruining post-incident
  accountability and cryptographic audit trails).<a href="#section-3.1.3-2.3.1" class="pilcrow">¶</a></p>
 </li>
+            <li class="normal" id="section-3.1.3-2.4">
+              <p id="section-3.1.3-2.4.1"><strong>Absence of Measurable Supervision Verification Criteria:</strong> Operators lack standardized metrics and
+ pass/fail acceptance criteria to empirically verify that observability, drift-detection, and intervention
+ mechanisms perform reliably in production - such as measuring trajectory capture completeness, drift detection
+ latency and precision, sensitive-data redaction accuracy, and bounded emergency intervention latency.<a href="#section-3.1.3-2.4.1" class="pilcrow">¶</a></p>
+</li>
           </ul>
 </section>
 </div>
@@ -2375,14 +2381,15 @@ automation moving toward AI Driven Network Operation.<a href="#section-6-3" clas
 <ul class="normal">
 <li class="normal" id="section-6-4.1">
           <p id="section-6-4.1.1">Agent Observability, Intervention and Control Network Management Architecture: Developing or selecting a framework for enforcing boundaries,
-detecting, evaluating, interrupting, correcting, and recovering from agent behavior within operational and compliance boundaries.<a href="#section-6-4.1.1" class="pilcrow">¶</a></p>
+detecting, evaluating, interrupting, correcting, and recovering from agent behavior within operational and compliance boundaries;<a href="#section-6-4.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-6-4.2">
-          <p id="section-6-4.2.1">Agent Observability Data Model: Enabling network behavioral assessment through analysis of observed operational network data
-(logs, metrics, traces, etc.)<a href="#section-6-4.2.1" class="pilcrow">¶</a></p>
+          <p id="section-6-4.2.1">Agent Observability Data Model and Verification Metrics: Enabling network behavioral assessment through structured operational telemetry
+(trajectories, logs, metrics, traces) paired with measurable verification criteria and benchmarking methodologies (in coordination with BMWG)
+ to validate capture completeness, drift detection accuracy, and bounded intervention latency;<a href="#section-6-4.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-6-4.3">
-          <p id="section-6-4.3.1">Human and Agent Interaction protocol for Human Escalation/Intervention, Agent Intervention and Control<a href="#section-6-4.3.1" class="pilcrow">¶</a></p>
+          <p id="section-6-4.3.1">Human and Agent Interaction protocol for Human Escalation/Intervention, Agent Intervention and Control.<a href="#section-6-4.3.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 <div id="relationship-and-scoping-with-other-ietf-efforts">
