@@ -290,6 +290,14 @@ or sub-task agents. This delegation creates an optimization barrier:
    scripts, and APIs are encapsulated within proprietary agent execution loops,
    preventing real-time validation of parameter bindings and performance evaluation.
 
+* **Disconnect Between Tool Execution Success and Service Outcomes:** Tool invocation
+   traces only report whether a local script, CLI command, or API call returned a
+   successful status code - not whether the operation actually achieved its intended
+   network or service objective. Without correlating agent execution identifiers with
+   existing network telemetry and assurance streams (such as YANG-Push, BMP, or IPFIX),
+   supervisors cannot distinguish a successful API call from actual SLA/KPI recovery or
+   unintended service degradation.
+
 ### Ambiguity of Runtime Attribution and Operational Accountability
 
 While human operators and their organizations retain legal and operational accountability
@@ -680,10 +688,10 @@ mechanisms:
 While OpenTelemetry (OTel) is the industry standard for collecting traces, metrics, and logs, it has critical limitations when
 applied to Autonomous Agent observability.
 
-- Continuous Monitoring and Proactive Evaluation: The fundamental limitation is that OpenTelemetry functions as a passive data
-  plane for system performance, not a proactive evaluation or guardrail engine for AI behavior. It can track how an application
-  runs, but it struggles to evaluate what an agent decides based on network topology, network element and network resource
-  context information, therefore it is hard to track network configuration enforcement confirmation and change impact assessment.
+- Continuous Monitoring and Outcome Correlation: OpenTelemetry operates as a passive application-tracing plane rather than a
+  network-aware evaluation engine. It records that an agent invoked a tool and received a successful response, but lacks native
+  correlation with underlying network state and service-level telemetry (such as YANG-Push, BMP, or IPFIX) to verify whether the
+  action restored service health or degraded SLAs/KPIs.
 
 - Lack Evaluation Metrics: Furthermore, OpenTelemetry only captures the execution process, not objectives, constraints to drive
   the agent to perform a task. It lacks native support for observing metrics such as internal confidence levels associated with
