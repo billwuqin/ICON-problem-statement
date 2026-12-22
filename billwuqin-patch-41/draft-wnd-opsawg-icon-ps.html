@@ -2180,8 +2180,9 @@ does not. It lacks mechanisms that are flexible and applied across spectrum of s
 checkpoint, task suspension, rollback, hard termination<a href="#section-5.5-2.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-5.5-2.3">
-            <p id="section-5.5-2.3.1">When current intervention mechanisms stop an agent , whether through process termination, task cancellation, or API revocation,
-they do not systematically preserve the agent's execution state in a form that enables recovery.<a href="#section-5.5-2.3.1" class="pilcrow">¶</a></p>
+            <p id="section-5.5-2.3.1">State Preservation and Downstream Operation Separation: Current intervention tools stop an agent without preserving its execution
+state for recovery or distinguishing the agent's halted state from in-flight network changes - offering no standard way to trigger
+compensating workflows when direct rollback is unsafe or impossible.<a href="#section-5.5-2.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-5.5-2.4">
             <p id="section-5.5-2.4.1">Current intervention mechanism requires either a human decision or a pre-coded condition to trigger it. There is no mechanism
