@@ -415,6 +415,15 @@ integration layers is exceptionally complex as agents may routinely validate int
 invoke actions or retrieve data through pathways, e.g. {{MCP}} and {{A2A}},
 that were never designed with network management automation we used today.
 
+Absence of Federated Multi-Domain and Hierarchical Supervision: Network operators
+frequently run autonomous agents inside independently administered domain controllers
+(such as transport, core, and cloud/data-center domains) or across stacked supervisory
+hierarchies. Existing management tools assume either isolated per-domain silos or a
+single centralized controller—lacking standardized interfaces to coordinate cross-domain
+supervision and policy precedence while allowing local domain controllers to retain
+authoritative network context and deterministic fallback behavior during supervisory
+disconnects.
+
 ### Multi-Vendor Dependency Risks
 
 As network operators begin sourcing agentic control capabilities from diverse third-party
@@ -835,8 +844,12 @@ Recent self-managed harness designs such as Freehand {{Freehand}} further sharpe
 
 This section outlines key areas where standardization is required to support the design, implementation, and operation of Network
 Management Agent Observability, Intervention and Control in Agent Fabric networks. In the Agent Fabric Network,
+
 - Two or multiple scenario specific Autonomous Agents such as network management agents can work together to support multi-scenario autonomy or close loop management.
-- Two or multiple scenario specific Autonomous Agents such as network management agents can work together to support cross domain collaboration.
+
+- Two or more domain-specific autonomous agents operating within independently administered domain controllers can coordinate under federated, multi-level supervision
+  - preserving local domain authority and network context without requiring a single centralized supervisory platform.
+
 - Two or multiple scenario specific Autonomous Agents such as network management agents can work together to support collaboration between service layer and network layer.
 the agent gateway can be used to collect metric, log, audit information from each Autonomous Agent.
 
