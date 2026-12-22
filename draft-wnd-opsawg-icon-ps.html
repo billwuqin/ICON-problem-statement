@@ -1192,7 +1192,7 @@ architectural and protocol work and associated documents.<a href="#section-abstr
                     <p id="section-toc.1-1.3.2.1.2.1.1" class="keepWithNext"><a href="#section-3.1.1" class="auto internal xref">3.1.1</a>.  <a href="#name-limited-transparency-in-pla" class="internal xref">Limited Transparency in Planning, Reasoning, and Tools Execution</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1.2.2">
-                    <p id="section-toc.1-1.3.2.1.2.2.1"><a href="#section-3.1.2" class="auto internal xref">3.1.2</a>.  <a href="#name-ambiguity-of-accountability" class="internal xref">Ambiguity of Accountability or Responsibility Determination</a></p>
+                    <p id="section-toc.1-1.3.2.1.2.2.1"><a href="#section-3.1.2" class="auto internal xref">3.1.2</a>.  <a href="#name-ambiguity-of-runtime-attrib" class="internal xref">Ambiguity of Runtime Attribution and Operational Accountability</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1.2.3">
                     <p id="section-toc.1-1.3.2.1.2.3.1"><a href="#section-3.1.3" class="auto internal xref">3.1.3</a>.  <a href="#name-high-velocity-telemetry-dat" class="internal xref">High-Velocity Telemetry Data Ingestion Inefficiency for Evaluation and Intervening</a></p>
@@ -1472,8 +1472,16 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
                    loop.<a href="#section-2-2.12.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-2-2.13">
-          <p id="section-2-2.13.1">OpenTelemetry: also known as OTel, is a vendor-neutral open source Observability framework for instrumenting, generating, collecting,
-and exporting telemetry data such as traces, metrics, and logs ({OpenTelemetry}).<a href="#section-2-2.13.1" class="pilcrow">¶</a></p>
+          <p id="section-2-2.13.1">Accountability: The legal, operational, and regulatory responsibility retained by human operators and their organizations for managed
+        infrastructure and the outcomes of autonomous agent actions.<a href="#section-2-2.13.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-2-2.14">
+          <p id="section-2-2.14.1">Attribution: The verifiable binding of specific runtime decisions, tool invocations, and infrastructure changes to the responsible
+        autonomous agent instance, its delegated authority scope, and the triggering workflow step.<a href="#section-2-2.14.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-2-2.15">
+          <p id="section-2-2.15.1">OpenTelemetry: also known as OTel, is a vendor-neutral open source Observability framework for instrumenting, generating, collecting,
+and exporting telemetry data such as traces, metrics, and logs ({OpenTelemetry}).<a href="#section-2-2.15.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
@@ -1525,20 +1533,20 @@ or sub-task agents. This delegation creates an optimization barrier:<a href="#se
           </ul>
 </section>
 </div>
-<div id="ambiguity-of-accountability-or-responsibility-determination">
+<div id="ambiguity-of-runtime-attribution-and-operational-accountability">
 <section id="section-3.1.2">
-          <h4 id="name-ambiguity-of-accountability">
-<a href="#section-3.1.2" class="section-number selfRef">3.1.2. </a><a href="#name-ambiguity-of-accountability" class="section-name selfRef">Ambiguity of Accountability or Responsibility Determination</a>
+          <h4 id="name-ambiguity-of-runtime-attrib">
+<a href="#section-3.1.2" class="section-number selfRef">3.1.2. </a><a href="#name-ambiguity-of-runtime-attrib" class="section-name selfRef">Ambiguity of Runtime Attribution and Operational Accountability</a>
           </h4>
-<p id="section-3.1.2-1">In distributed agent interaction (e.g., agent to tools, human to agent, agent
-to agent) topologies, operational responsibility for an ultimate network
-outcome is scattered across an extended chain of coordinating agents,
-foundational models, and abstraction layers. When system failures, performance
-degradations, or unintended consequences occur, attributing accountability to
-a specific agent entity, localized model decision, or human-in-the-loop anchor
-becomes highly ambiguous. This lack of clear log, trace and performance metrics characterizing
-agent operational health such as action execution latency, error rates, creates severe
-complications for post-incident root-cause analysis and regulatory compliance reporting.<a href="#section-3.1.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.1.2-1">While human operators and their organizations retain legal and operational accountability
+for managed infrastructure, complex agent-to-agent, human-to-agent, and agent-to-tool
+interactions scatter execution across coordinating sub-agents, foundational models, and
+abstraction layers. Without standardized attribution records — alongside clear logs, traces,
+and operational health metrics such as action execution latency and error rates — operators
+cannot reliably trace a network failure, performance degradation, or policy violation back
+to the specific agent instance, delegated authority scope, localized model decision, or
+human approval step that triggered it. This ambiguity creates severe complications for
+real-time containment, post-incident root-cause analysis, and regulatory compliance reporting.<a href="#section-3.1.2-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="high-velocity-telemetry-data-ingestion-inefficiency-for-evaluation-and-intervening">
@@ -2040,9 +2048,8 @@ within a trace that a specific step constitutes a high-risk action, has been sus
 human approval.<a href="#section-5.1-2.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-5.1-2.4">
-            <p id="section-5.1-2.4.1">Accountability Support: Without trajectory record information such as Who executed the network commands, when, based on
-what prompts/reasoning, and when, it is difficult to trace responsibility in the event of a network incident, e.g., whether
-it is the responsibility of Autonomous Agent or responsibility of Human operators.<a href="#section-5.1-2.4.1" class="pilcrow">¶</a></p>
+            <p id="section-5.1-2.4.1">Attribution and Accountability Support: Without structured trajectory and delegation records, operators cannot trace
+whether a change was triggered by a specific autonomous agent instance under delegated authority or directly by a human operator.<a href="#section-5.1-2.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
