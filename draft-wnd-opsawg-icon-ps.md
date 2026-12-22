@@ -459,6 +459,15 @@ interoperability:
    state preservation, and allow no selective pausing or soft
    redirection.
 
+* **Agent Execution vs In-Flight Network Operation Mismatch:** Halting
+   or pausing an agent's reasoning loop does not automatically terminate
+   asynchronous or already-dispatched network changes, nor does it
+   distinguish whether underlying infrastructure operations remain in
+   progress, partially completed, or require recovery. Furthermore, when
+   direct configuration rollback is unsafe or impossible for non-reversible
+   operations, existing mechanisms lack standardized support for triggering
+   compensating workflows and verifying resulting network state.
+
 Without human oversight capabilities, the existing network operation
 can not ensure any disruptions or degradations are promptly addressed
 which lead to harmful outcome for high risk network configuration
@@ -769,8 +778,9 @@ As highlighted above intervention mechanisms exist in primitive and framework-sp
   does not. It lacks mechanisms that are flexible and applied across spectrum of scenarios - soft redirect, scope restriction,
   checkpoint, task suspension, rollback, hard termination
 
-- When current intervention mechanisms stop an agent , whether through process termination, task cancellation, or API revocation,
-  they do not systematically preserve the agent's execution state in a form that enables recovery.
+- State Preservation and Downstream Operation Separation: Current intervention tools stop an agent without preserving its execution
+  state for recovery or distinguishing the agent's halted state from in-flight network changes - offering no standard way to trigger
+  compensating workflows when direct rollback is unsafe or impossible.
 
 - Current intervention mechanism requires either a human decision or a pre-coded condition to trigger it. There is no mechanism
   that continuously monitors agent behavior against control policies and automatically triggers a proportionate intervention
