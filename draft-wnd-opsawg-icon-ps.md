@@ -247,7 +247,7 @@ autonomous agents in managed environments.
           autonomous agent instance, its delegated authority scope, and the triggering workflow step.
 
 - OpenTelemetry: also known as OTel, is a vendor-neutral open source Observability framework for instrumenting, generating, collecting,
-  and exporting telemetry data such as traces, metrics, and logs ({OpenTelemetry}).
+  and exporting telemetry data such as traces, metrics, and logs ({{OpenTelemetry}}).
 
 # Problem Space
 
@@ -414,7 +414,7 @@ integration layers is exceptionally complex as agents may routinely validate int
 invoke actions or retrieve data through pathways, e.g. {{MCP}} and {{A2A}},
 that were never designed with network management automation we used today.
 
-Absence of Federated Multi-Domain and Hierarchical Supervision: Network operators
+**Absence of Federated Multi-Domain and Hierarchical Supervision:** Network operators
 frequently run autonomous agents inside independently administered domain controllers
 (such as transport, core, and cloud/data-center domains) or across stacked supervisory
 hierarchies. Existing management tools assume either isolated per-domain silos or a
@@ -562,7 +562,7 @@ The authors of this document would also like to thank Benoit Claise, Daniele Cec
 Modern agents orchestrate complex workflows: reasoning chains, tool execution, knowledge
 retrieval, multi-agent collaboration. When things go wrong, or right, you need to understand
 exactly what happened. Traditional network monitoring such as gRPC, SNMP, YANG Push, IPFIX
-can't capture reasoning processes or decision context. OpenTelemetry {OpenTelemetry} addresses
+can't capture reasoning processes or decision context. OpenTelemetry {{OpenTelemetry}} addresses
 this by utilizing unified GenAI and Agent Semantic Conventions to standardize how metrics, logs,
 and distributed traces are captured across multi-agent system.
 
