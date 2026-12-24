@@ -1275,9 +1275,6 @@ architectural and protocol work and associated documents.<a href="#section-abstr
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.5">
                 <p id="section-toc.1-1.10.2.5.1"><a href="#appendix-A.5" class="auto internal xref">A.5</a>.  <a href="#name-existing-identity-access-ma" class="internal xref">Existing Identity &amp; Access Management Approaches</a></p>
 </li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.6">
-                <p id="section-toc.1-1.10.2.6.1"><a href="#appendix-A.6" class="auto internal xref">A.6</a>.  <a href="#name-an-audit-architecture-for-c" class="internal xref">An AUDIT Architecture for Cross-Domain Interaction Traceability and Verification</a></p>
-</li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
@@ -1302,10 +1299,7 @@ architectural and protocol work and associated documents.<a href="#section-abstr
                 <p id="section-toc.1-1.11.2.6.1"><a href="#appendix-B.6" class="auto internal xref">B.6</a>.  <a href="#name-gap-in-the-existing-identit" class="internal xref">Gap in the existing Identity and Access Management Approaches</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.7">
-                <p id="section-toc.1-1.11.2.7.1"><a href="#appendix-B.7" class="auto internal xref">B.7</a>.  <a href="#name-gap-in-the-audit-architectu" class="internal xref">Gap in the AUDIT Architecture Approach</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.8">
-                <p id="section-toc.1-1.11.2.8.1"><a href="#appendix-B.8" class="auto internal xref">B.8</a>.  <a href="#name-gap-in-open-source-tooling-" class="internal xref">Gap in Open-Source Tooling, Control Semantics, and Self-Managed Harnesses</a></p>
+                <p id="section-toc.1-1.11.2.7.1"><a href="#appendix-B.7" class="auto internal xref">B.7</a>.  <a href="#name-gap-in-open-source-tooling-" class="internal xref">Gap in Open-Source Tooling, Control Semantics, and Self-Managed Harnesses</a></p>
 </li>
             </ul>
 </li>
@@ -2200,48 +2194,6 @@ the proposed action and its supporting context to an authorized human operator, 
 checks and the subsequent human decision so that any resulting network change can be traced back to its exact approval chain.<a href="#appendix-A.5-4" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="an-audit-architecture-for-cross-domain-interaction-traceability-and-verification">
-<section id="appendix-A.6">
-        <h3 id="name-an-audit-architecture-for-c">
-<a href="#appendix-A.6" class="section-number selfRef">A.6. </a><a href="#name-an-audit-architecture-for-c" class="section-name selfRef">An AUDIT Architecture for Cross-Domain Interaction Traceability and Verification</a>
-        </h3>
-<p id="appendix-A.6-1">Modern agents orchestrate complex, long-running workflows that frequently span multiple administrative
-boundaries and invoke independent subagents or external tools without active human oversight at each step.
-When anomalies or compliance violations occur, local agent logs are insufficient because no single
-administrative party possesses full visibility over a multi-domain interaction chain. Traditional
-auditing and logging techniques lack the cryptographic primitives required to produce verifiable proof
-of execution to external, untrusted entities. The emerging approach in <span>[<a href="#I-D.kuehlewind-audit-architecture" class="cite xref">I-D.kuehlewind-audit-architecture</a>]</span>
-addresses these limitations by introducing standard data models and protocol-layer extensions to securely record,
-correlate, and verify the multi-domain provenance of agent interactions while enforcing strict user privacy boundaries.<a href="#appendix-A.6-1" class="pilcrow">¶</a></p>
-<p id="appendix-A.6-2">Implementing <span>[<a href="#I-D.kuehlewind-audit-architecture" class="cite xref">I-D.kuehlewind-audit-architecture</a>]</span> focuses heavily on cross-domain correlation, dynamic authorization
-tracking, and independent audit verifiability to track the entire action chain through the following
-mechanisms:<a href="#appendix-A.6-2" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-A.6-3.1">
-            <p id="appendix-A.6-3.1.1">Cross-Domain Correlation and Common Identifiers: Rather than relying on isolated execution traces, the
-AUDIT framework adapts protocol-layer extensions (such as HTTP headers or context propagation tokens)
-to inject a common identifier across administrative boundaries. This allows an independent auditor to
-stitch together separate interaction records—spanning user intent, agent-to-agent delegation, and
-downstream tool invocations—into a singular, chronologically ordered action chain.<a href="#appendix-A.6-3.1.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-A.6-3.2">
-            <p id="appendix-A.6-3.2.1">Time-Evolving Authorization and Identity Attestation: Unlike traditional static software processes,
-an agent's permissions shift non-deterministically based on runtime execution context and delegated
-trust boundaries. The framework leverages standardized data representations to capture authorization transitions
-as a continuous, time-evolving state, while cleanly differentiating between user, agent instance, and
-target service identities across the transaction history.<a href="#appendix-A.6-3.2.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-A.6-3.3">
-            <p id="appendix-A.6-3.3.1">Independent Verifiability and Privacy-Preserving Logging: To transform standard operational telemetry
-into a tamper-evident AUDIT record, the architecture composes verifiable building blocks like
-attestation (RATS) and transparency logging (SCITT). AUDIT records are designed to be fully verifiable
-by a third party that trusts neither the agent nor its operator, utilizing strict selective disclosure
-mechanisms to omit sensitive prompt content or personal data while maintaining total cryptographic
-integrity.<a href="#appendix-A.6-3.3.1" class="pilcrow">¶</a></p>
-</li>
-        </ul>
-</section>
-</div>
 </section>
 </div>
 <div id="gap-analysis-of-the-current-approaches">
@@ -2411,44 +2363,13 @@ autonomous agent execution lifecycles. Specifically, existing mechanisms do not 
         </ul>
 </section>
 </div>
-<div id="gap-in-the-audit-architecture-approach">
-<section id="appendix-B.7">
-        <h3 id="name-gap-in-the-audit-architectu">
-<a href="#appendix-B.7" class="section-number selfRef">B.7. </a><a href="#name-gap-in-the-audit-architectu" class="section-name selfRef">Gap in the AUDIT Architecture Approach</a>
-        </h3>
-<p id="appendix-B.7-1">There are several areas where the AUDIT framework, introduced in <span>[<a href="#I-D.kuehlewind-audit-architecture" class="cite xref">I-D.kuehlewind-audit-architecture</a>]</span>, cannot provide comprehensive
-operational control or real-time risk mitigation within autonomous network environments, based on its defined charter and design constraints:<a href="#appendix-B.7-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-B.7-2.1">
-            <p id="appendix-B.7-2.1.1">Post-mortem Rather than Pre-Event Interceptive Control: The AUDIT framework is fundamentally optimized for
-cryptographic evidence collection and post-event verification across trust domains. It completely lacks protocol-layer
-primitives to enforce inline runtime policies or execute real-time task instructions such as risk control,access control
-policy precedence control, etc. This means a misbehaving agent generating high-velocity loop mutations cannot be actively
-intercepted or suspended before the configuration changes damage the network infrastructure.<a href="#appendix-B.7-2.1.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-B.7-2.2">
-            <p id="appendix-B.7-2.2.1">Absence of In-Event Active State Recovery &amp; Rollback: While AUDIT focuses heavily on recording time-evolving authorization
-transitions and chain-of-custody data across distributed workflows, it lacks execution awareness. The framework specifies no
-mechanism to checkpoint active agent states, preserve runtime memory contexts, or trigger granular rollbacks (such as reverting
-a partial network configuration to a last known safe state) interrupt execution, human escalation,failure correction when a
-cross-domain policy violation occurs.<a href="#appendix-B.7-2.2.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-B.7-2.3">
-            <p id="appendix-B.7-2.3.1">Exclusion of Internal Reasoning Evaluation: The primary limitation of the AUDIT approach is its strict focus on external, observable
-behaviors and boundary interaction states. It explicitly excludes the evaluation of underlying Large Language Models (LLMs) and internal
-reasoning process. Consequently, structural reasoning loops related to planning, self-optimization, chain of thoughts,memory retrieval
-remain completely invisible within the logged trajectory record.<a href="#appendix-B.7-2.3.1" class="pilcrow">¶</a></p>
-</li>
-        </ul>
-</section>
-</div>
 <div id="gap-in-open-source-tooling-control-semantics-and-self-managed-harnesses">
-<section id="appendix-B.8">
+<section id="appendix-B.7">
         <h3 id="name-gap-in-open-source-tooling-">
-<a href="#appendix-B.8" class="section-number selfRef">B.8. </a><a href="#name-gap-in-open-source-tooling-" class="section-name selfRef">Gap in Open-Source Tooling, Control Semantics, and Self-Managed Harnesses</a>
+<a href="#appendix-B.7" class="section-number selfRef">B.7. </a><a href="#name-gap-in-open-source-tooling-" class="section-name selfRef">Gap in Open-Source Tooling, Control Semantics, and Self-Managed Harnesses</a>
         </h3>
-<p id="appendix-B.8-1">Open-source projects and adjacent protocols each cover one slice of agent operation, but none provide an interoperable, cross-vendor supervisory control interface spanning observation, enforcement, and outcome confirmation. In-band guardrail servers such as Agent Control <span>[<a href="#AgentControl" class="cite xref">AgentControl</a>]</span> wrap model or tool calls through an SDK decorator to evaluate inputs and outputs against pluggable rules (for example, prompt injection or PII checks), leaving out-of-band preemption of unresponsive agents and standardized intervention receipts outside their contract. Likewise, the Agent-to-Human (A2H) protocol <span>[<a href="#A2H" class="cite xref">A2H</a>]</span> standardizes multi-channel approval messaging (such as AUTHORIZE and ESCALATE intents) for reaching a human reviewer, rather than supervisor-initiated pause, constraint, or termination semantics on an independent enforcement plane. Cooperative transport protocols (<span>[<a href="#MCP" class="cite xref">MCP</a>]</span>, <span>[<a href="#A2A" class="cite xref">A2A</a>]</span>, and agentproto) carry agent-to-tool and agent-to-agent tasks rather than preemptive external supervision, while identity and policy engines (WIMSE, OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>, NACM <span>[<a href="#RFC8341" class="cite xref">RFC8341</a>]</span>, OPA, and Cedar) supply credentials or allow/deny verdicts that ICON consumes rather than replacing.<a href="#appendix-B.8-1" class="pilcrow">¶</a></p>
-<p id="appendix-B.8-2">Recent self-managed harness designs such as Freehand <span>[<a href="#Freehand" class="cite xref">Freehand</a>]</span> further sharpen the record-integrity gap by allowing capable agents to manage their own shell, memory, and transcript. When the supervised agent can edit its own transcript, working memory and operational record collapse into the same artifact, preventing an external reviewer from distinguishing routine context compaction from altered evidence. Similarly, across heterogeneous domains (data center, mobile, or operational technology), bare command labels such as "pause" or "stop" lack shared meaning unless domain-agnostic supervisory state transitions (request accepted versus applied, plus partial, failed, or unknown outcomes) are separated from domain-specific actuation payloads. The table below summarizes these gaps across the four capabilities motivating ICON:<a href="#appendix-B.8-2" class="pilcrow">¶</a></p>
+<p id="appendix-B.7-1">Open-source projects and adjacent protocols each cover one slice of agent operation, but none provide an interoperable, cross-vendor supervisory control interface spanning observation, enforcement, and outcome confirmation. In-band guardrail servers such as Agent Control <span>[<a href="#AgentControl" class="cite xref">AgentControl</a>]</span> wrap model or tool calls through an SDK decorator to evaluate inputs and outputs against pluggable rules (for example, prompt injection or PII checks), leaving out-of-band preemption of unresponsive agents and standardized intervention receipts outside their contract. Likewise, the Agent-to-Human (A2H) protocol <span>[<a href="#A2H" class="cite xref">A2H</a>]</span> standardizes multi-channel approval messaging (such as AUTHORIZE and ESCALATE intents) for reaching a human reviewer, rather than supervisor-initiated pause, constraint, or termination semantics on an independent enforcement plane. Cooperative transport protocols (<span>[<a href="#MCP" class="cite xref">MCP</a>]</span>, <span>[<a href="#A2A" class="cite xref">A2A</a>]</span>, and agentproto) carry agent-to-tool and agent-to-agent tasks rather than preemptive external supervision, while identity and policy engines (WIMSE, OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>, NACM <span>[<a href="#RFC8341" class="cite xref">RFC8341</a>]</span>, OPA, and Cedar) supply credentials or allow/deny verdicts that ICON consumes rather than replacing.<a href="#appendix-B.7-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.7-2">Recent self-managed harness designs such as Freehand <span>[<a href="#Freehand" class="cite xref">Freehand</a>]</span> further sharpen the record-integrity gap by allowing capable agents to manage their own shell, memory, and transcript. When the supervised agent can edit its own transcript, working memory and operational record collapse into the same artifact, preventing an external reviewer from distinguishing routine context compaction from altered evidence. Similarly, across heterogeneous domains (data center, mobile, or operational technology), bare command labels such as "pause" or "stop" lack shared meaning unless domain-agnostic supervisory state transitions (request accepted versus applied, plus partial, failed, or unknown outcomes) are separated from domain-specific actuation payloads. The table below summarizes these gaps across the four capabilities motivating ICON:<a href="#appendix-B.7-2" class="pilcrow">¶</a></p>
 <span id="name-summary-of-gaps-across-exis"></span><div id="tab-oss-gap">
 <table class="center" id="table-1">
           <caption>
