@@ -738,40 +738,6 @@ the proposed action and its supporting context to an authorized human operator, 
 checks and the subsequent human decision so that any resulting network change can be traced back to its exact approval chain.
 
 
-## An AUDIT Architecture for Cross-Domain Interaction Traceability and Verification
-
-Modern agents orchestrate complex, long-running workflows that frequently span multiple administrative
-boundaries and invoke independent subagents or external tools without active human oversight at each step.
-When anomalies or compliance violations occur, local agent logs are insufficient because no single
-administrative party possesses full visibility over a multi-domain interaction chain. Traditional
-auditing and logging techniques lack the cryptographic primitives required to produce verifiable proof
-of execution to external, untrusted entities. The emerging approach in {{?I-D.kuehlewind-audit-architecture}}
-addresses these limitations by introducing standard data models and protocol-layer extensions to securely record,
-correlate, and verify the multi-domain provenance of agent interactions while enforcing strict user privacy boundaries.
-
-Implementing {{?I-D.kuehlewind-audit-architecture}} focuses heavily on cross-domain correlation, dynamic authorization
-tracking, and independent audit verifiability to track the entire action chain through the following
-mechanisms:
-
-- Cross-Domain Correlation and Common Identifiers: Rather than relying on isolated execution traces, the
-  AUDIT framework adapts protocol-layer extensions (such as HTTP headers or context propagation tokens)
-  to inject a common identifier across administrative boundaries. This allows an independent auditor to
-  stitch together separate interaction records—spanning user intent, agent-to-agent delegation, and
-  downstream tool invocations—into a singular, chronologically ordered action chain.
-
-- Time-Evolving Authorization and Identity Attestation: Unlike traditional static software processes,
-  an agent's permissions shift non-deterministically based on runtime execution context and delegated
-  trust boundaries. The framework leverages standardized data representations to capture authorization transitions
-  as a continuous, time-evolving state, while cleanly differentiating between user, agent instance, and
-  target service identities across the transaction history.
-
-- Independent Verifiability and Privacy-Preserving Logging: To transform standard operational telemetry
-  into a tamper-evident AUDIT record, the architecture composes verifiable building blocks like
-  attestation (RATS) and transparency logging (SCITT). AUDIT records are designed to be fully verifiable
-  by a third party that trusts neither the agent nor its operator, utilizing strict selective disclosure
-  mechanisms to omit sensitive prompt content or personal data while maintaining total cryptographic
-  integrity.
-
 # Gap Analysis of the Current Approaches
 
 ## Gap in OpenTelemetry for Agent Observability
@@ -884,27 +850,6 @@ autonomous agent execution lifecycles. Specifically, existing mechanisms do not 
 
 - How granular authorization check results, policy references, and human approval outcomes are bound to the agent's execution record to support deterministic reverse tracing from a network change to its authorizing entities.
 
-##  Gap in the AUDIT Architecture Approach
-
-There are several areas where the AUDIT framework, introduced in {{?I-D.kuehlewind-audit-architecture}}, cannot provide comprehensive
-operational control or real-time risk mitigation within autonomous network environments, based on its defined charter and design constraints:
-
-- Post-mortem Rather than Pre-Event Interceptive Control: The AUDIT framework is fundamentally optimized for
-  cryptographic evidence collection and post-event verification across trust domains. It completely lacks protocol-layer
-  primitives to enforce inline runtime policies or execute real-time task instructions such as risk control,access control
-  policy precedence control, etc. This means a misbehaving agent generating high-velocity loop mutations cannot be actively
-  intercepted or suspended before the configuration changes damage the network infrastructure.
-
-- Absence of In-Event Active State Recovery & Rollback: While AUDIT focuses heavily on recording time-evolving authorization
-  transitions and chain-of-custody data across distributed workflows, it lacks execution awareness. The framework specifies no
-  mechanism to checkpoint active agent states, preserve runtime memory contexts, or trigger granular rollbacks (such as reverting
-  a partial network configuration to a last known safe state) interrupt execution, human escalation,failure correction when a
-  cross-domain policy violation occurs.
-
-- Exclusion of Internal Reasoning Evaluation: The primary limitation of the AUDIT approach is its strict focus on external, observable
-  behaviors and boundary interaction states. It explicitly excludes the evaluation of underlying Large Language Models (LLMs) and internal
-  reasoning process. Consequently, structural reasoning loops related to planning, self-optimization, chain of thoughts,memory retrieval
-  remain completely invisible within the logged trajectory record.
 
 ## Gap in Open-Source Tooling, Control Semantics, and Self-Managed Harnesses
 
