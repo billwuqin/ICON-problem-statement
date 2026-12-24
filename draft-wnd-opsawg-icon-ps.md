@@ -304,6 +304,11 @@ to the specific agent instance, delegated authority scope, localized model decis
 human approval step that triggered it. This ambiguity creates severe complications for
 real-time containment, post-incident root-cause analysis, and regulatory compliance reporting.
 
+Furthermore, when supervising third-party or unmanaged agents across trust boundaries, operators
+cannot rely solely on an agent's mutable runtime memory or self-reported telemetry, requiring
+independent capture of attribution and enforcement records at mediating gateways and
+infrastructure boundaries.
+
 ### High-Velocity Telemetry Data Ingestion Inefficiency for Evaluation and Intervening
 
 Agents are explicitly designed to operate with high degrees of autonomy, speed, and
