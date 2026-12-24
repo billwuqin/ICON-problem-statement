@@ -309,7 +309,7 @@ Table of Contents
    *  OpenTelemetry: also known as OTel, is a vendor-neutral open source
       Observability framework for instrumenting, generating, collecting,
       and exporting telemetry data such as traces, metrics, and logs
-      ({OpenTelemetry}).
+      ([OpenTelemetry]).
 
 3.  Problem Space
 
@@ -522,7 +522,7 @@ Table of Contents
    retrieve data through pathways, e.g. [MCP] and [A2A], that were never
    designed with network management automation we used today.
 
-   Absence of Federated Multi-Domain and Hierarchical Supervision:
+   *Absence of Federated Multi-Domain and Hierarchical Supervision:*
    Network operators frequently run autonomous agents inside
    independently administered domain controllers (such as transport,
    core, and cloud/data-center domains) or across stacked supervisory
@@ -788,7 +788,7 @@ A.1.  OpenTelemetry for Agent Observability and Drift Tracking
    things go wrong, or right, you need to understand exactly what
    happened.  Traditional network monitoring such as gRPC, SNMP, YANG
    Push, IPFIX can't capture reasoning processes or decision context.
-   OpenTelemetry {OpenTelemetry} addresses this by utilizing unified
+   OpenTelemetry [OpenTelemetry] addresses this by utilizing unified
    GenAI and Agent Semantic Conventions to standardize how metrics,
    logs, and distributed traces are captured across multi-agent system.
 
