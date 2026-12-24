@@ -125,78 +125,72 @@ architectural and protocol work and associated documents.
 
 # Introduction
 
-Network operations are increasingly autonomous with the growth of AI Agent
-applications at both network level and service level {{IG1507}}, {{IG1251G}}.
-The Agent lifecycle management comprise the following phases:
+Network operations are increasingly autonomous with the growth of AI Agent applications at both
+the network level and service level {{IG1507}} {{IG1251G}}. Agent lifecycle management comprises
+the following phases:
 
-- Agent Discovery: Discover capabilities and skills and onboard agent
+- Agent Discovery: Discover capabilities and skills and onboard the agent.
 
-- Agent Deployment: move agent from pilot project to production environments
+- Agent Deployment: Move the agent from pilot projects to production environments.
 
-- Agent Upgrade: Large language model, tools, prompts, memory related software update
+- Agent Upgrade: Update large language models, tools, prompts, and memory-related software.
 
-To help network operators manage Autonomous Agents with more consistency,
-visibility and control, the observability component, intervention and control components
-need to work in a collaborate manner and are critical to provide guardrail protection for
-the Agent lifecycle management.
+To help network operators manage Autonomous Agents with greater consistency, visibility, and control,
+observability, control, and intervention components need to work in a collaborative manner to protect
+operations across the agent lifecycle.
 
-Since AI native operations may be non-deterministic, when Autonomous Agents such as network management agents
-misbehave or deviate from what Agents are expected to do, current AI control
-technologies (often referred to as "AI guardrails") are introduced to constrain
-the behavior of Autonomous Agents within operational and compliance boundaries, prevent
-AI from producing harmful results or taking wrong actions, e.g., escalate a decision
-to a human for a high-risk network operation, defend against malicious attacks,
-e.g., prompt injection. These AI guardrails enable you to do checks and validations of user
-input and agent output and typically break down into input guardrail, action guardrail,
-output guardrail and operate at the input/output/pre-action filter level with static boundary
-parameters. For example, imagine you have an Autonomous Agent that uses network active
-and reactive assurance component to identify and resolve network issues, ensuring that any
-disruption or degradations are promptly addressed. You wouldn't expect operational anomalies
-or performance drifts of agent behavior produce harmful results, leading to high risk network
-operation failure. If the guardrail detects such operational anomalies, it can immediately
-raise an error and prevent harmful results of high risk network operators.
+Because AI-driven operations are non-deterministic, autonomous agents can deviate from expected
+operational and compliance boundaries. Current AI control mechanisms—often referred to as "AI
+guardrails" - attempt to constrain agent behavior through input, output, and pre-action filters
+with static boundary parameters (for example, blocking prompt injections or escalating predefined
+high-risk commands).
 
-However, as Agentic AI systems are increasingly integrated into autonomous workflows and
-critical infrastructure, these static measures are proving insufficient for the
-full operational lifecycle, e.g.,
+However, as agentic AI systems construct multi-step workflows that modify live networks and
+infrastructure, static pre-execution guardrails are insufficient. When an autonomous agent gradually
+drifts from its intended goal, exceeds its delegated authority, or triggers cascading changes across
+external tools and sub-agents at machine speed, operators currently lack vendor-neutral standards to
+observe execution behavior and intervene safely before operational damage occurs.
 
-- Unable to detect, interrupt, and rollover from unanticipated behaviors;
+Specifically, this document addresses four intertwined operational gaps:
 
-- Network operators usually lack an equivalent infrastructure or platform for human oversight;
+- Lack of Runtime Behavioral Visibility and Attribution: General-purpose telemetry (such as OpenTelemetry
+  {{OpenTelemetry}}) records raw execution traces, but lacks standardized semantics to link specific
+  infrastructure changes back to an agent's declared operational objective, delegated authority scope,
+  authorization decision records, and post-change service health.
 
-- Unable to provide continuous monitoring of an AI system's internal logic or its long-running
-  execution paths that match the speed and scale of the Autonomous Agent applications,
-  e.g., network failure or security risk is hard to detect and control, occurring at machine speed.
+- No Dynamic Runtime Guardrails: Existing identity and authorization frameworks (such as WIMSE and OAuth 2.0
+  {{?RFC6749}}) establish workload identity and issue baseline scopes, but operators lack standardized mechanisms
+  to dynamically tighten resource limits, narrow permitted operational scope, or hold high-risk actions for human
+  approval mid-workflow when runtime risk increases.
 
-- When a violation related to input/output filter is suspected, there are currently no standardized
-  interoperable protocols for network operation and task intervention (e.g., immediate task suspension)
-  and recovery (e.g., reverting to a last known safe state or undoing a series of autonomous actions
-  that introduce substantial operational risk) mechanisms.
+- Incompatible, Asynchronous Intervention Semantics: When an agent loops, drifts, or delegates tasks across
+  separate orchestrators, sandboxes, and sub-agents, halting the agent process does not guarantee that
+  already-dispatched infrastructure operations stop. Supervisors lack interoperable protocols to pause, constrain,
+  redirect, terminate, or roll back workflows — and to distinguish command receipt from confirmed execution effects
+  and enforcement guarantees.
 
-- In non-deterministic environments, the lack of human oversight and human-AI semantic intent exchange
-  hinder timely risk mitigation and state recovery during boundary violations by agents.
+- Untrusted Self-Reporting Across Trust Boundaries: When supervising third-party or unmanaged agents across
+  heterogeneous vendor stacks, operators cannot rely solely on an agent's own mutable runtime memory; supervision
+  requires independent observation and policy enforcement at mediating gateways and infrastructure boundaries.
 
-This document provides a problem statement for protocol on continuous agent behavior observability, intervention and control.
-We list the properties the protocol should have, then explain why those properties are necessary. We explain why
-a new protocol can offer the optimal solution for the more general problem of identifying and characterizing trajectory records
-related to agent behavior or workflow operation, continuous monitoring and evaluation, enable human oversight, provide
-human and agent interaction for agent intervention and control at the service level and network level.
+This document defines the problem statement for continuous agent behavioral observability, dynamic policy control,
+and runtime intervention at both the service level and network level. It outlines the operational gaps and required
+system properties to characterize agent trajectory records, enable continuous monitoring and evaluation, and support
+human-in-the-loop and human-on-the-loop oversight. Where possible, any solution work will be built in a modular way
+using existing IETF protocols. No protocol solution choices are made in this document; instead, functional requirements
+must first be agreed upon, followed by a gap analysis of existing protocols.
 
-Where possible, any solutions work will be built in a modular way using existing IETF protocols.
-However, no protocol solution choices will be made until the functional requirements have been
-agreed, and then this will require an analysis of the capabilities of existing protocols and
-identify gaps that need to be filled.
+To avoid duplication of effort across the IETF, ICON adopts a modular, layered scoping model. Specifically, ICON consumes
+foundational capabilities defined by other IETF Working Groups and emerging initiatives—namely workload and agent identity
+from WIMSE, authorization delegation via OAuth 2.0 {{?RFC6749}}, fine-grained authorization and access-control decisions
+from external Policy Decision Points (PDPs) or established frameworks, tamper-evident cross-domain audit evidence from
+AUDIT, agent-to-agent communication semantics from agentproto, and agent discovery from DAWN.
 
-To avoid duplication of effort across the IETF, ICON adopts a modular, layered scoping model. Specifically, ICON consumes foundational
-capabilities defined by other IETF Working Groups and emerging initiatives—namely workload and agent identity from WIMSE, authorization
-delegation via OAuth 2.0 {{?RFC6749}}, fine-grained authorization and access-control decisions from external Policy Decision Points (PDPs)
-or established frameworks, tamper-evident cross-domain audit evidence from AUDIT, agent-to-agent communication semantics from agentproto,
-and agent discovery from DAWN.
-
-ICON MUST NOT define new authentication or authorization protocols, extend existing authorization protocols, or re-specify these underlying
-mechanisms; instead, its standardization scope is strictly limited to the missing runtime observability, supervision-plane control interface
-(consuming external authorization decisions, holding actions pending human approval, and recording granular decision outcomes), and
-out-of-band intervention layers required to safely operate and govern autonomous agents in the managed environments.
+ICON will not define new authentication or authorization protocols, extend existing authorization protocols, or re-specify
+these underlying mechanisms; instead, its standardization scope is strictly limited to the missing runtime observability,
+supervision-plane control interface (consuming external authorization decisions, holding actions pending human approval,
+and recording granular decision outcomes), and out-of-band intervention layers required to safely operate and govern
+autonomous agents in managed environments.
 
 # Conventions and Definitions
 
