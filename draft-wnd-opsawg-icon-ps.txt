@@ -92,36 +92,33 @@ Table of Contents
      3.3.  The Intervention Aspect
        3.3.1.  Lack of Human Oversight Capabilities such as Rollback
                and Recover
-   4.  Solution Space for Autonomous Agent Observability, Intervention
-           and Control
-     4.1.  OpenTelemetry for Agent Observability and Drift Tracking
-     4.2.  Context-Aware AI Guardrails and Validation
-     4.3.  Agent Drift Detection
-     4.4.  Quality Gates for Human Oversight & Stage Transitions
-       4.4.1.  Existing Intervention Approaches for Human and Agent
-               Interaction
-     4.5.  Existing Identity & Access Management Approaches
-     4.6.  An AUDIT Architecture for Cross-Domain Interaction
-           Traceability and Verification
-   5.  Gap Analysis of the Current Approaches
-     5.1.  Gap in OpenTelemetry for Agent Observability
-     5.2.  Gap in AI Guardrails
-     5.3.  Gap in Agent Drift Analysis
-     5.4.  Gap in Quality gates
-     5.5.  Gap in the existing Intervention Approaches
-     5.6.  Gap in the existing Identity and Access Management
-           Approaches
-     5.7.  Gap in the AUDIT Architecture Approach
-     5.8.  Gap in Open-Source Tooling, Control Semantics, and
-           Self-Managed Harnesses
-   6.  Standardization Area
-     6.1.  Relationship and Scoping with Other IETF Efforts
-   7.  Security Considerations
-   8.  IANA Considerations
-   9.  References
-     9.1.  Normative References
-     9.2.  Informative References
+   4.  Standardization Area
+   5.  Relationship and Scoping with Other IETF Efforts
+   6.  Security Considerations
+   7.  IANA Considerations
    Acknowledgments
+   References
+     Normative References
+     Informative References
+   Appendix A.  Solution Space for Autonomous Agent Observability,
+           Intervention and Control
+     A.1.  OpenTelemetry for Agent Observability and Drift Tracking
+     A.2.  Context-Aware AI Guardrails and Validation
+     A.3.  Agent Drift Detection
+     A.4.  Quality Gates for Human Oversight & Stage Transitions
+       A.4.1.  Existing Intervention Approaches for Human and Agent
+               Interaction
+     A.5.  Existing Identity & Access Management Approaches
+   Appendix B.  Gap Analysis of the Current Approaches
+     B.1.  Gap in OpenTelemetry for Agent Observability
+     B.2.  Gap in AI Guardrails
+     B.3.  Gap in Agent Drift Analysis
+     B.4.  Gap in Quality gates
+     B.5.  Gap in the existing Intervention Approaches
+     B.6.  Gap in the existing Identity and Access Management
+           Approaches
+     B.7.  Gap in Open-Source Tooling, Control Semantics, and
+           Self-Managed Harnesses
    Contributors
    Authors' Addresses
 
@@ -597,10 +594,194 @@ Table of Contents
    which lead to harmful outcome for high risk network configuration
    changes.
 
-4.  Solution Space for Autonomous Agent Observability, Intervention and
-    Control
+4.  Standardization Area
 
-4.1.  OpenTelemetry for Agent Observability and Drift Tracking
+   This section outlines key areas where standardization is required to
+   support the design, implementation, and operation of Network
+   Management Agent Observability, Intervention and Control in Agent
+   Fabric networks.  In the Agent Fabric Network,
+
+   *  Two or multiple scenario specific Autonomous Agents such as
+      network management agents can work together to support multi-
+      scenario autonomy or close loop management.
+
+   *  Two or more domain-specific autonomous agents operating within
+      independently administered domain controllers can coordinate under
+      federated, multi-level supervision
+
+      -  preserving local domain authority and network context without
+         requiring a single centralized supervisory platform.
+
+   *  Two or multiple scenario specific Autonomous Agents such as
+      network management agents can work together to support
+      collaboration between service layer and network layer. the agent
+      gateway can be used to collect metric, log, audit information from
+      each Autonomous Agent.
+
+   The intent is to identify foundational areas that require align with
+   network management technologies developed in IETF OPS Area and drive
+   network automation moving toward AI Driven Network Operation.
+
+   *  Agent Observability, Intervention and Control Network Management
+      Architecture: Developing or selecting a framework for enforcing
+      boundaries, detecting, evaluating, interrupting, correcting, and
+      recovering from agent behavior within operational and compliance
+      boundaries;
+
+   *  Agent Observability Data Model and Verification Metrics: Enabling
+      network behavioral assessment through structured operational
+      telemetry (trajectories, logs, metrics, traces) paired with
+      measurable verification criteria and benchmarking methodologies
+      (in coordination with BMWG) to validate capture completeness,
+      drift detection accuracy, and bounded intervention latency;
+
+   *  Human and Agent Interaction protocol for Human Escalation/
+      Intervention, Agent Intervention and Control.
+
+5.  Relationship and Scoping with Other IETF Efforts
+
+   Autonomous agent ecosystems span multiple functional layers, several
+   of which are already being addressed by dedicated IETF Working Groups
+   and proposed efforts.  Rather than developing a monolithic stack,
+   ICON strictly scopes its standardization work to the missing runtime
+   governance layers while consuming external capabilities as
+   foundational building blocks:
+
+   *  Identity, Authentication, and Authorization (WIMSE, OAuth): ICON
+      relies on existing identity and authorization mechanisms—such as
+      the Workload Identity in Multi-System Environments (WIMSE) working
+      group, OAuth 2.0 [RFC6749] and MUST NOT define new authentication
+      or authorization protocols or extend existing ones.  Cryptographic
+      agent identities and tokens are established via WIMSE and OAuth,
+      while fine-grained access-control decisions originate from
+      external Policy Decision Points (PDPs) or established management-
+      plane access-control frameworks.  ICON's scope is limited to
+      consuming those external authorization decisions, enforcing
+      runtime execution states (including holding actions pending human
+      approval), and recording granular check outcomes for
+      accountability.
+
+   *  Audit Evidence and Provenance (AUDIT): ICON leverages the AUDIT
+      architecture [I-D.kuehlewind-audit-architecture] for cryptographic
+      evidence collection, cross-domain correlation identifiers, and
+      post-mortem verification of delegation chains.  While AUDIT
+      focuses on tamper-evident historical accountability, ICON
+      standardizes the agent operational observability semantics and
+      real-time evaluation hooks needed to detect drift and trigger
+      proactive intervention before damage occurs.
+
+   *  Communication Semantics (agentproto): ICON assumes underlying
+      agent-to-agent and agent-to-tool message framing, transport, and
+      interaction semantics are provided by protocols developed in
+      agentproto (or existing transport frameworks such as MCP and A2A).
+      ICON standardizes only the supervisory control plane—such as out-
+      of-band pause, redirect, checkpoint, rollback, and human-
+      escalation signaling—that operates alongside or preempts those
+      communication channels.
+
+   *  Agent Discovery (DAWN): ICON consumes capability advertisement,
+      endpoint resolution, and metadata discovery mechanisms from
+      Discovery of Autonomous Workload/Agent Networks (DAWN).  ICON uses
+      discovered capability profiles as baseline inputs for pre-
+      execution control boundaries and does not define new discovery
+      protocols.
+
+   By delegating identity, discovery, baseline messaging, and
+   cryptographic audit logging to these respective groups, ICON narrows
+   its standardization scope exclusively to: (1) continuous behavioral
+   observability and drift evaluation models, (2) dynamic runtime
+   control boundaries and risk-gating mechanisms, and (3) standardized,
+   state-aware intervention and recovery protocols.
+
+6.  Security Considerations
+
+   The security considerations applicable to Network Digital Twin and
+   Agentic AI based Architecture for AI driven Network Operations
+   [I-D.wmz-nmrg-agent-ndt-arch] are also applicable to this document.
+
+7.  IANA Considerations
+
+   This document has no IANA actions.
+
+Acknowledgments
+
+   The authors of this document would also like to thank Benoit Claise,
+   Daniele Ceccarelli for review and comments.
+
+References
+
+Normative References
+
+   [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
+              Requirement Levels", BCP 14, RFC 2119,
+              DOI 10.17487/RFC2119, March 1997,
+              <https://www.rfc-editor.org/rfc/rfc2119>.
+
+   [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
+              2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
+              May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
+
+Informative References
+
+   [A2A]      "Agent2Agent (A2A) protocol", April 2025, <https://google-
+              a2a.github.io/A2A/#/documentation?id=agent2agent-protocol-
+              a2a>.
+
+   [A2H]      "Agent-to-Human (A2H) Protocol Specification", n.d.,
+              <https://github.com/twilio-labs/Agent2Human>.
+
+   [AgentControl]
+              "Agent Control (Open-Source Runtime Guardrail Layer)",
+              n.d., <https://github.com/agentcontrol/agent-control>.
+
+   [Freehand] "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+              December 2026, <https://arxiv.org/abs/2612.02442>.
+
+   [I-D.kuehlewind-audit-architecture]
+              Kühlewind, M. and H. Birkholz, "An Architecture for
+              Auditing Agent Delegation and Interactions", Work in
+              Progress, Internet-Draft, draft-kuehlewind-audit-
+              architecture-01, 7 September 2026,
+              <https://datatracker.ietf.org/doc/html/draft-kuehlewind-
+              audit-architecture-01>.
+
+   [I-D.wmz-nmrg-agent-ndt-arch]
+              Wu, Q., Zhou, C., Contreras, L. M., Han, S., and Y. Hong,
+              "Network Digital Twin and Agentic AI based Architecture
+              for AI-driven Network Operations", Work in Progress,
+              Internet-Draft, draft-wmz-nmrg-agent-ndt-arch-06, 28
+              August 2026, <https://datatracker.ietf.org/doc/html/draft-
+              wmz-nmrg-agent-ndt-arch-06>.
+
+   [IG1251G]  "TM Forum, IG1251G IP Network AN Level 4 Agentic
+              Architecture for Multi-Scenario Autonomy", May 2026,
+              <https://projects.tmforum.org/wiki/pages/
+              viewpage.action?pageId=401824956>.
+
+   [IG1507]   "TM Forum, IG1507 Intervention and Control for Agentic
+              Operation V1.0.0 DRAFT", May 2026,
+              <https://projects.tmforum.org/wiki/pages/
+              viewpage.action?pageId=411641744>.
+
+   [MCP]      "Model Context Protocol", November 2024,
+              <https://modelcontextprotocol.io/>.
+
+   [OpenTelemetry]
+              "OpenTelemetry (OTel)", n.d., <https://opentelemetry.io/>.
+
+   [RFC6749]  Hardt, D., Ed., "The OAuth 2.0 Authorization Framework",
+              RFC 6749, DOI 10.17487/RFC6749, October 2012,
+              <https://www.rfc-editor.org/rfc/rfc6749>.
+
+   [RFC8341]  Bierman, A. and M. Bjorklund, "Network Configuration
+              Access Control Model", STD 91, RFC 8341,
+              DOI 10.17487/RFC8341, March 2018,
+              <https://www.rfc-editor.org/rfc/rfc8341>.
+
+Appendix A.  Solution Space for Autonomous Agent Observability,
+             Intervention and Control
+
+A.1.  OpenTelemetry for Agent Observability and Drift Tracking
 
    Modern agents orchestrate complex workflows: reasoning chains, tool
    execution, knowledge retrieval, multi-agent collaboration.  When
@@ -635,7 +816,7 @@ Table of Contents
       caused an agent to exhibit non-deterministic behavior or get stuck
       in an infinite loop.
 
-4.2.  Context-Aware AI Guardrails and Validation
+A.2.  Context-Aware AI Guardrails and Validation
 
    These are most mature, and most operationally familiar AI control
    mechanism in production today.  AI Guardrail approaches currently
@@ -679,7 +860,7 @@ Table of Contents
    filters, LLM safety classifiers, and frameworks like NeMo Guardrails
    to evaluate multi-agent alignment across pipelines.
 
-4.3.  Agent Drift Detection
+A.3.  Agent Drift Detection
 
    Agent drift refers to the gradual degradation in an agent's
    performance and alignment with intended behavior over time in
@@ -720,7 +901,7 @@ Table of Contents
       success rates across agent interactions and mitigated by fixing
       the issues with tool/API/agent interactions.
 
-4.4.  Quality Gates for Human Oversight & Stage Transitions
+A.4.  Quality Gates for Human Oversight & Stage Transitions
 
    Quality gates are checkpoints that evaluate whether an operation
    should proceed or not, or should be conditionally allowed.
@@ -761,7 +942,7 @@ Table of Contents
    logic.  So most of the techniques that exist today are agent
    framework specific.
 
-4.4.1.  Existing Intervention Approaches for Human and Agent Interaction
+A.4.1.  Existing Intervention Approaches for Human and Agent Interaction
 
    Modern network agents orchestrate complex workflows that occasionally
    run into infinite reasoning loops, reasoning drifts, or operational
@@ -808,7 +989,7 @@ Table of Contents
       interoperability when managing heterogeneous multi-vendor agent
       topologies across a production network.
 
-4.5.  Existing Identity & Access Management Approaches
+A.5.  Existing Identity & Access Management Approaches
 
    Modern network agents operate with high degrees of dynamic autonomy,
    executing complex cross-domain workflows that alter live network
@@ -860,58 +1041,9 @@ Table of Contents
    human decision so that any resulting network change can be traced
    back to its exact approval chain.
 
-4.6.  An AUDIT Architecture for Cross-Domain Interaction Traceability
-      and Verification
+Appendix B.  Gap Analysis of the Current Approaches
 
-   Modern agents orchestrate complex, long-running workflows that
-   frequently span multiple administrative boundaries and invoke
-   independent subagents or external tools without active human
-   oversight at each step.  When anomalies or compliance violations
-   occur, local agent logs are insufficient because no single
-   administrative party possesses full visibility over a multi-domain
-   interaction chain.  Traditional auditing and logging techniques lack
-   the cryptographic primitives required to produce verifiable proof of
-   execution to external, untrusted entities.  The emerging approach in
-   [I-D.kuehlewind-audit-architecture] addresses these limitations by
-   introducing standard data models and protocol-layer extensions to
-   securely record, correlate, and verify the multi-domain provenance of
-   agent interactions while enforcing strict user privacy boundaries.
-
-   Implementing [I-D.kuehlewind-audit-architecture] focuses heavily on
-   cross-domain correlation, dynamic authorization tracking, and
-   independent audit verifiability to track the entire action chain
-   through the following mechanisms:
-
-   *  Cross-Domain Correlation and Common Identifiers: Rather than
-      relying on isolated execution traces, the AUDIT framework adapts
-      protocol-layer extensions (such as HTTP headers or context
-      propagation tokens) to inject a common identifier across
-      administrative boundaries.  This allows an independent auditor to
-      stitch together separate interaction records—spanning user intent,
-      agent-to-agent delegation, and downstream tool invocations—into a
-      singular, chronologically ordered action chain.
-
-   *  Time-Evolving Authorization and Identity Attestation: Unlike
-      traditional static software processes, an agent's permissions
-      shift non-deterministically based on runtime execution context and
-      delegated trust boundaries.  The framework leverages standardized
-      data representations to capture authorization transitions as a
-      continuous, time-evolving state, while cleanly differentiating
-      between user, agent instance, and target service identities across
-      the transaction history.
-
-   *  Independent Verifiability and Privacy-Preserving Logging: To
-      transform standard operational telemetry into a tamper-evident
-      AUDIT record, the architecture composes verifiable building blocks
-      like attestation (RATS) and transparency logging (SCITT).  AUDIT
-      records are designed to be fully verifiable by a third party that
-      trusts neither the agent nor its operator, utilizing strict
-      selective disclosure mechanisms to omit sensitive prompt content
-      or personal data while maintaining total cryptographic integrity.
-
-5.  Gap Analysis of the Current Approaches
-
-5.1.  Gap in OpenTelemetry for Agent Observability
+B.1.  Gap in OpenTelemetry for Agent Observability
 
    While OpenTelemetry (OTel) is the industry standard for collecting
    traces, metrics, and logs, it has critical limitations when applied
@@ -943,7 +1075,7 @@ Table of Contents
       a change was triggered by a specific autonomous agent instance
       under delegated authority or directly by a human operator.
 
-5.2.  Gap in AI Guardrails
+B.2.  Gap in AI Guardrails
 
    There are many areas where guardrails cannot provide adequate control
    based on the current capabilities.
@@ -982,7 +1114,7 @@ Table of Contents
       balance required between flexibility of agent execution and
       reasoning, with the boundary of execution which is subjective.
 
-5.3.  Gap in Agent Drift Analysis
+B.3.  Gap in Agent Drift Analysis
 
    Agent drift is hard to detect as it seldom produce a failure event,
    only the effect of the drift can be observed through continuous
@@ -994,7 +1126,7 @@ Table of Contents
    Anomaly management.  So a potential direction is to leverage some of
    the techniques used in Anomaly management applied to Agents.
 
-5.4.  Gap in Quality gates
+B.4.  Gap in Quality gates
 
    Three limitations characterize current implementation of quality
    gate.
@@ -1024,7 +1156,7 @@ Table of Contents
       resolve.  The gate operates in isolation from the broader
       management and control stack.
 
-5.5.  Gap in the existing Intervention Approaches
+B.5.  Gap in the existing Intervention Approaches
 
    As highlighted above intervention mechanisms exist in primitive and
    framework-specific forms.  They have the following limitations.
@@ -1062,7 +1194,7 @@ Table of Contents
       determine whether the intended intervention has been fully or
       partially enforced across heterogeneous implementations.
 
-5.6.  Gap in the existing Identity and Access Management Approaches
+B.6.  Gap in the existing Identity and Access Management Approaches
 
    Existing IETF protocols provide mature foundations for workload
    authentication (WIMSE), authorization delegation (OAuth 2.0
@@ -1083,44 +1215,7 @@ Table of Contents
       to support deterministic reverse tracing from a network change to
       its authorizing entities.
 
-5.7.  Gap in the AUDIT Architecture Approach
-
-   There are several areas where the AUDIT framework, introduced in
-   [I-D.kuehlewind-audit-architecture], cannot provide comprehensive
-   operational control or real-time risk mitigation within autonomous
-   network environments, based on its defined charter and design
-   constraints:
-
-   *  Post-mortem Rather than Pre-Event Interceptive Control: The AUDIT
-      framework is fundamentally optimized for cryptographic evidence
-      collection and post-event verification across trust domains.  It
-      completely lacks protocol-layer primitives to enforce inline
-      runtime policies or execute real-time task instructions such as
-      risk control,access control policy precedence control, etc.  This
-      means a misbehaving agent generating high-velocity loop mutations
-      cannot be actively intercepted or suspended before the
-      configuration changes damage the network infrastructure.
-
-   *  Absence of In-Event Active State Recovery & Rollback: While AUDIT
-      focuses heavily on recording time-evolving authorization
-      transitions and chain-of-custody data across distributed
-      workflows, it lacks execution awareness.  The framework specifies
-      no mechanism to checkpoint active agent states, preserve runtime
-      memory contexts, or trigger granular rollbacks (such as reverting
-      a partial network configuration to a last known safe state)
-      interrupt execution, human escalation,failure correction when a
-      cross-domain policy violation occurs.
-
-   *  Exclusion of Internal Reasoning Evaluation: The primary limitation
-      of the AUDIT approach is its strict focus on external, observable
-      behaviors and boundary interaction states.  It explicitly excludes
-      the evaluation of underlying Large Language Models (LLMs) and
-      internal reasoning process.  Consequently, structural reasoning
-      loops related to planning, self-optimization, chain of
-      thoughts,memory retrieval remain completely invisible within the
-      logged trajectory record.
-
-5.8.  Gap in Open-Source Tooling, Control Semantics, and Self-Managed
+B.7.  Gap in Open-Source Tooling, Control Semantics, and Self-Managed
       Harnesses
 
    Open-source projects and adjacent protocols each cover one slice of
@@ -1197,190 +1292,6 @@ Table of Contents
    +---------------+-----------+-----------+------------+-------------+-----------+
 
     Table 1: Summary of Gaps Across Existing Ecosystems Relative to ICON
-
-6.  Standardization Area
-
-   This section outlines key areas where standardization is required to
-   support the design, implementation, and operation of Network
-   Management Agent Observability, Intervention and Control in Agent
-   Fabric networks.  In the Agent Fabric Network,
-
-   *  Two or multiple scenario specific Autonomous Agents such as
-      network management agents can work together to support multi-
-      scenario autonomy or close loop management.
-
-   *  Two or more domain-specific autonomous agents operating within
-      independently administered domain controllers can coordinate under
-      federated, multi-level supervision
-
-      -  preserving local domain authority and network context without
-         requiring a single centralized supervisory platform.
-
-   *  Two or multiple scenario specific Autonomous Agents such as
-      network management agents can work together to support
-      collaboration between service layer and network layer. the agent
-      gateway can be used to collect metric, log, audit information from
-      each Autonomous Agent.
-
-   The intent is to identify foundational areas that require align with
-   network management technologies developed in IETF OPS Area and drive
-   network automation moving toward AI Driven Network Operation.
-
-   *  Agent Observability, Intervention and Control Network Management
-      Architecture: Developing or selecting a framework for enforcing
-      boundaries, detecting, evaluating, interrupting, correcting, and
-      recovering from agent behavior within operational and compliance
-      boundaries;
-
-   *  Agent Observability Data Model and Verification Metrics: Enabling
-      network behavioral assessment through structured operational
-      telemetry (trajectories, logs, metrics, traces) paired with
-      measurable verification criteria and benchmarking methodologies
-      (in coordination with BMWG) to validate capture completeness,
-      drift detection accuracy, and bounded intervention latency;
-
-   *  Human and Agent Interaction protocol for Human Escalation/
-      Intervention, Agent Intervention and Control.
-
-6.1.  Relationship and Scoping with Other IETF Efforts
-
-   Autonomous agent ecosystems span multiple functional layers, several
-   of which are already being addressed by dedicated IETF Working Groups
-   and proposed efforts.  Rather than developing a monolithic stack,
-   ICON strictly scopes its standardization work to the missing runtime
-   governance layers while consuming external capabilities as
-   foundational building blocks:
-
-   *  Identity, Authentication, and Authorization (WIMSE, OAuth): ICON
-      relies on existing identity and authorization mechanisms—such as
-      the Workload Identity in Multi-System Environments (WIMSE) working
-      group, OAuth 2.0 [RFC6749] and MUST NOT define new authentication
-      or authorization protocols or extend existing ones.  Cryptographic
-      agent identities and tokens are established via WIMSE and OAuth,
-      while fine-grained access-control decisions originate from
-      external Policy Decision Points (PDPs) or established management-
-      plane access-control frameworks.  ICON's scope is limited to
-      consuming those external authorization decisions, enforcing
-      runtime execution states (including holding actions pending human
-      approval), and recording granular check outcomes for
-      accountability.
-
-   *  Audit Evidence and Provenance (AUDIT): ICON leverages the AUDIT
-      architecture [I-D.kuehlewind-audit-architecture] for cryptographic
-      evidence collection, cross-domain correlation identifiers, and
-      post-mortem verification of delegation chains.  While AUDIT
-      focuses on tamper-evident historical accountability, ICON
-      standardizes the agent operational observability semantics and
-      real-time evaluation hooks needed to detect drift and trigger
-      proactive intervention before damage occurs.
-
-   *  Communication Semantics (agentproto): ICON assumes underlying
-      agent-to-agent and agent-to-tool message framing, transport, and
-      interaction semantics are provided by protocols developed in
-      agentproto (or existing transport frameworks such as MCP and A2A).
-      ICON standardizes only the supervisory control plane—such as out-
-      of-band pause, redirect, checkpoint, rollback, and human-
-      escalation signaling—that operates alongside or preempts those
-      communication channels.
-
-   *  Agent Discovery (DAWN): ICON consumes capability advertisement,
-      endpoint resolution, and metadata discovery mechanisms from
-      Discovery of Autonomous Workload/Agent Networks (DAWN).  ICON uses
-      discovered capability profiles as baseline inputs for pre-
-      execution control boundaries and does not define new discovery
-      protocols.
-
-   By delegating identity, discovery, baseline messaging, and
-   cryptographic audit logging to these respective groups, ICON narrows
-   its standardization scope exclusively to: (1) continuous behavioral
-   observability and drift evaluation models, (2) dynamic runtime
-   control boundaries and risk-gating mechanisms, and (3) standardized,
-   state-aware intervention and recovery protocols.
-
-7.  Security Considerations
-
-   The security considerations applicable to Network Digital Twin and
-   Agentic AI based Architecture for AI driven Network Operations
-   [I-D.wmz-nmrg-agent-ndt-arch] are also applicable to this document.
-
-8.  IANA Considerations
-
-   This document has no IANA actions.
-
-9.  References
-
-9.1.  Normative References
-
-   [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
-              Requirement Levels", BCP 14, RFC 2119,
-              DOI 10.17487/RFC2119, March 1997,
-              <https://www.rfc-editor.org/rfc/rfc2119>.
-
-   [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
-              2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
-              May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
-
-9.2.  Informative References
-
-   [A2A]      "Agent2Agent (A2A) protocol", April 2025, <https://google-
-              a2a.github.io/A2A/#/documentation?id=agent2agent-protocol-
-              a2a>.
-
-   [A2H]      "Agent-to-Human (A2H) Protocol Specification", n.d.,
-              <https://github.com/twilio-labs/Agent2Human>.
-
-   [AgentControl]
-              "Agent Control (Open-Source Runtime Guardrail Layer)",
-              n.d., <https://github.com/agentcontrol/agent-control>.
-
-   [Freehand] "Freehand: The Bitter Lesson Comes to Agent Harnesses",
-              December 2026, <https://arxiv.org/abs/2612.02442>.
-
-   [I-D.kuehlewind-audit-architecture]
-              Kühlewind, M. and H. Birkholz, "An Architecture for
-              Auditing Agent Delegation and Interactions", Work in
-              Progress, Internet-Draft, draft-kuehlewind-audit-
-              architecture-01, 7 September 2026,
-              <https://datatracker.ietf.org/doc/html/draft-kuehlewind-
-              audit-architecture-01>.
-
-   [I-D.wmz-nmrg-agent-ndt-arch]
-              Wu, Q., Zhou, C., Contreras, L. M., Han, S., and Y. Hong,
-              "Network Digital Twin and Agentic AI based Architecture
-              for AI-driven Network Operations", Work in Progress,
-              Internet-Draft, draft-wmz-nmrg-agent-ndt-arch-06, 28
-              August 2026, <https://datatracker.ietf.org/doc/html/draft-
-              wmz-nmrg-agent-ndt-arch-06>.
-
-   [IG1251G]  "TM Forum, IG1251G IP Network AN Level 4 Agentic
-              Architecture for Multi-Scenario Autonomy", May 2026,
-              <https://projects.tmforum.org/wiki/pages/
-              viewpage.action?pageId=401824956>.
-
-   [IG1507]   "TM Forum, IG1507 Intervention and Control for Agentic
-              Operation V1.0.0 DRAFT", May 2026,
-              <https://projects.tmforum.org/wiki/pages/
-              viewpage.action?pageId=411641744>.
-
-   [MCP]      "Model Context Protocol", November 2024,
-              <https://modelcontextprotocol.io/>.
-
-   [OpenTelemetry]
-              "OpenTelemetry (OTel)", n.d., <https://opentelemetry.io/>.
-
-   [RFC6749]  Hardt, D., Ed., "The OAuth 2.0 Authorization Framework",
-              RFC 6749, DOI 10.17487/RFC6749, October 2012,
-              <https://www.rfc-editor.org/rfc/rfc6749>.
-
-   [RFC8341]  Bierman, A. and M. Bjorklund, "Network Configuration
-              Access Control Model", STD 91, RFC 8341,
-              DOI 10.17487/RFC8341, March 2018,
-              <https://www.rfc-editor.org/rfc/rfc8341>.
-
-Acknowledgments
-
-   The authors of this document would also like to thank Benoit Claise,
-   Daniele Ceccarelli for review and comments.
 
 Contributors
 
