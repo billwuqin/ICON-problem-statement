@@ -258,36 +258,26 @@ Table of Contents
    protocols.
 
    To avoid duplication of effort across the IETF, ICON adopts a
-   modular, layered scoping model.  Specifically, ICON consumes
-   foundational capabilities defined by other IETF Working Groups and
-   emerging initiatives—namely workload and agent identity from WIMSE,
-   authorization delegation via OAuth 2.0 [RFC6749], fine-grained
-   authorization and access-control decisions from external Policy
-   Decision Points (PDPs) or established frameworks, tamper-evident
-   cross-domain audit evidence from AUDIT, agent-to-agent communication
-   semantics from agentproto, and agent discovery from DAWN.
+   modular, layered scoping model.  ICON consumes foundational
+   capabilities from existing IETF Working Groups and emerging
+   initiatives - namely workload and agent identity from WIMSE,
+   authorization delegation via OAuth 2.0 [RFC6749], access-control
+   decisions from external Policy Decision Points (PDPs), tamper-evident
+   audit evidence from AUDIT, agent-to-agent communication semantics
+   from agentproto, and agent discovery from DAWN.
 
-   ICON will not define new authentication or authorization protocols,
-   extend existing authorization protocols, or re-specify these
-   underlying mechanisms; instead, its standardization scope is strictly
-   limited to the missing runtime observability, supervision-plane
-   control interface (consuming external authorization decisions,
-   holding actions pending human approval, and recording granular
-   decision outcomes), and out-of-band intervention layers required to
-   safely operate and govern autonomous agents in managed environments.
-
-   Note that ICON defines general, domain-agnostic observability,
-   control, and intervention mechanisms for autonomous agents acting on
-   infrastructure or service state for which an operator is accountable,
-   with network and cloud/AI infrastructure operations serving as the
-   primary motivating and validating domains.
-
-   ICON is strictly scoped to supervising the operational behavior,
-   delegated authority, and infrastructure-impacting actions of
-   autonomous software agents.  It is not designed for, and must not be
-   used as, a mechanism for pervasive monitoring, behavioral profiling,
-   or workplace surveillance of the human operators or end users
-   interacting with those agents.
+   ICON will not define or extend authentication, authorization,
+   discovery, or agent-messaging protocols.  Instead, its scope is
+   strictly limited to domain-agnostic runtime behavioral observability,
+   dynamic supervision-plane policy control, and out-of-band
+   intervention mechanisms for autonomous agents acting on
+   infrastructure or service state for which an operator is accountable
+   - with network and cloud/AI infrastructure serving as primary
+   motivating domains.  Finally, ICON is scoped solely to supervising
+   the operational behavior, delegated authority, and infrastructure-
+   impacting actions of autonomous software agents; it must not be used
+   for pervasive monitoring, behavioral profiling, or workplace
+   surveillance of human operators or end users.
 
 2.  Conventions and Definitions
 
