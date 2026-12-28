@@ -663,6 +663,14 @@ Table of Contents
       existing mechanisms lack standardized support for triggering
       compensating workflows and verifying resulting network state.
 
+   *  *Unmitigated Monitoring Evasion and Telemetry Severing:* A
+      compromised or misbehaving agent may attempt to disable in-process
+      instrumentation, suppress telemetry streams, or alter its own
+      execution transcript to evade guardrails.  Legacy supervision
+      architectures fail to distinguish self-reported agent telemetry
+      from independent boundary capture and lack deterministic fail-
+      closed isolation when supervisory telemetry channels are severed.
+
    Without human oversight capabilities, the existing network operation
    can not ensure any disruptions or degradations are promptly addressed
    which lead to harmful outcome for high risk network configuration
@@ -813,6 +821,34 @@ Table of Contents
       and tamper-evident audit records (in coordination with AUDIT
       [I-D.kuehlewind-audit-architecture]) so that supervised agents
       cannot alter or forge their own execution history.
+
+   *  Resilience Against Non-Cooperative or Compromised Agents (Evasion
+      and Monitoring Tampering): Compromised or rogue agents (e.g., via
+      prompt injection or supply-chain tampering) may actively attempt
+      to forge reasoning traces, alter local transcripts, or suppress
+      in-process telemetry.  Accordingly, internal agent self-reporting
+      MUST NOT be treated as authoritative for compliance or safety
+      enforcement.  Critical safety boundaries, tool-call mediation,
+      token/capability revocation, and audit record capture MUST be
+      enforced externally at mediating gateways and independent
+      enforcement planes.  Furthermore, severing or tampering with
+      supervisory telemetry channels MUST trigger deterministic fail-
+      closed isolation (such as suspending tool access or revoking
+      credentials) rather than allowing unmonitored execution to
+      continue.
+
+   *  Hardening the Supervisory Control Channel (Hijacking, Preemption,
+      and Availability): Because intervention interfaces can pause,
+      redirect, or terminate active operational workflows, the
+      supervisory channel itself is a high-value target for attackers
+      seeking to hijack agent execution or cause Denial of Service (DoS)
+      during critical operations.  All supervisory channels MUST enforce
+      mutual authentication, transport confidentiality and integrity,
+      and strict least-privilege authorization scoping (using underlying
+      mechanisms such as WIMSE and OAuth 2.0 [RFC6749])—explicitly
+      separating read-only observability access from high-privilege
+      preemption or termination authority—alongside rate limiting and
+      availability protections against control-plane DoS.
 
 7.  IANA Considerations
 
