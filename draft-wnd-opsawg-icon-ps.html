@@ -1390,26 +1390,45 @@ and delegated authorization exist between those domains.<a href="#section-1-9.1.
 administrative entity is explicitly out of scope. All cross-domain supervisory requests rely on underlying workload
 authentication and authorization mechanisms (such as WIMSE and OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>) to verify the supervisor's
 identity and delegated scope before local enforcement occurs.<a href="#section-1-10" class="pilcrow">¶</a></p>
-<p id="section-1-11">This document defines the problem statement for continuous agent behavioral observability, dynamic policy control,
+<p id="section-1-11">ICON does not assume that supervised autonomous agents are well-behaved, cooperative, or immune to compromise. Through
+prompt injection, poisoned retrieval context, supply-chain tampering, or severe reasoning drift, an agent runtime may
+become adversarial or non-cooperative—actively attempting to suppress telemetry, alter its local execution transcript,
+or bypass inline SDK guardrails.<a href="#section-1-11" class="pilcrow">¶</a></p>
+<p id="section-1-12">Accordingly, ICON separates guarantees that depend on agent runtime cooperation from hard operational guarantees
+enforced independently of the agent:<a href="#section-1-12" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-1-13.1">
+          <p id="section-1-13.1.1">Degraded Internal Visibility: If an agent disables in-process instrumentation or manipulates its mutable runtime
+memory, internal Chain-of-Thought traces and self-reported status can no longer be trusted.<a href="#section-1-13.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-1-13.2">
+          <p id="section-1-13.2.1">Enforced Boundary Guarantees: Even when an agent runtime is completely non-cooperative, ICON preserves deterministic
+governance at mediating gateways, policy enforcement points, and managed infrastructure boundaries - specifically
+independent capture of tool and API invocations, external policy gating, credential revocation, concurrency rate
+limiting, out-of-band termination, and fail-closed isolation when mandatory supervisory telemetry or heartbeat
+channels are severed.<a href="#section-1-13.2.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="section-1-14">This document defines the problem statement for continuous agent behavioral observability, dynamic policy control,
 and runtime intervention across managed operational environments, using network and cloud infrastructure operations
 as primary motivating domains. It outlines the operational gaps and required system properties to characterize agent
 trajectory records, enable continuous monitoring and evaluation, and support human-in-the-loop and human-on-the-loop
 oversight. Where possible, any solution work will be built in a modular way using existing IETF protocols. No protocol
 solution choices are made in this document; instead, functional requirements must first be agreed upon, followed by a
-gap analysis of existing protocols.<a href="#section-1-11" class="pilcrow">¶</a></p>
-<p id="section-1-12">To avoid duplication of effort across the IETF, ICON adopts a modular, layered scoping model. Specifically, ICON consumes
+gap analysis of existing protocols.<a href="#section-1-14" class="pilcrow">¶</a></p>
+<p id="section-1-15">To avoid duplication of effort across the IETF, ICON adopts a modular, layered scoping model. Specifically, ICON consumes
 foundational capabilities defined by other IETF Working Groups and emerging initiatives—namely workload and agent identity
 from WIMSE, authorization delegation via OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>, fine-grained authorization and access-control decisions
 from external Policy Decision Points (PDPs) or established frameworks, tamper-evident cross-domain audit evidence from
-AUDIT, agent-to-agent communication semantics from agentproto, and agent discovery from DAWN.<a href="#section-1-12" class="pilcrow">¶</a></p>
-<p id="section-1-13">ICON will not define new authentication or authorization protocols, extend existing authorization protocols, or re-specify
+AUDIT, agent-to-agent communication semantics from agentproto, and agent discovery from DAWN.<a href="#section-1-15" class="pilcrow">¶</a></p>
+<p id="section-1-16">ICON will not define new authentication or authorization protocols, extend existing authorization protocols, or re-specify
 these underlying mechanisms; instead, its standardization scope is strictly limited to the missing runtime observability,
 supervision-plane control interface (consuming external authorization decisions, holding actions pending human approval,
 and recording granular decision outcomes), and out-of-band intervention layers required to safely operate and govern
-autonomous agents in managed environments.<a href="#section-1-13" class="pilcrow">¶</a></p>
-<p id="section-1-14">Note that ICON defines general, domain-agnostic observability, control, and intervention mechanisms for autonomous agents
+autonomous agents in managed environments.<a href="#section-1-16" class="pilcrow">¶</a></p>
+<p id="section-1-17">Note that ICON defines general, domain-agnostic observability, control, and intervention mechanisms for autonomous agents
 acting on infrastructure or service state for which an operator is accountable, with network and cloud/AI infrastructure
-operations serving as the primary motivating and validating domains.<a href="#section-1-14" class="pilcrow">¶</a></p>
+operations serving as the primary motivating and validating domains.<a href="#section-1-17" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="conventions-and-definitions">
@@ -1570,10 +1589,11 @@ cannot reliably trace a network failure, performance degradation, or policy viol
 to the specific agent instance, delegated authority scope, localized model decision, or
 human approval step that triggered it. This ambiguity creates severe complications for
 real-time containment, post-incident root-cause analysis, and regulatory compliance reporting.<a href="#section-3.1.2-1" class="pilcrow">¶</a></p>
-<p id="section-3.1.2-2">Furthermore, when supervising third-party or unmanaged agents across trust boundaries, operators
-cannot rely solely on an agent's mutable runtime memory or self-reported telemetry, requiring
-independent capture of attribution and enforcement records at mediating gateways and
-infrastructure boundaries.<a href="#section-3.1.2-2" class="pilcrow">¶</a></p>
+<p id="section-3.1.2-2">Furthermore, when supervising third-party, unmanaged, or potentially compromised agents, operators
+cannot rely on an agent's self-reported logs or mutable memory. A malfunctioning or subverted agent
+may suppress local telemetry hooks or rewrite its own execution history, making independent capture
+of action attribution and enforcement records at mediating gateways and infrastructure boundaries
+mandatory.<a href="#section-3.1.2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="high-velocity-telemetry-data-ingestion-inefficiency-for-evaluation-and-intervening">
@@ -1701,10 +1721,11 @@ lack a deterministic way to reconcile conflicting external policy outcomes or en
 or Supervisor Agent explicitly preempts a lower-level autonomous agent.<a href="#section-3.2.2-3.3.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-3.2.2-3.4">
-              <p id="section-3.2.2-3.4.1"><strong>Control Unreachability Vulnerability:</strong> Existing management interfaces do not define a standardized
-"fail-safe" or "fail-hold" state when an agent loses connectivity to its supervision plane or external
-authorization decision point, meaning a disconnected agent may continue altering network state
-unconstrained.<a href="#section-3.2.2-3.4.1" class="pilcrow">¶</a></p>
+              <p id="section-3.2.2-3.4.1"><strong>Control Unreachability and Evasion Vulnerability:</strong> Existing management interfaces do not define a
+standardized fail-closed or fail-hold state when an agent loses connectivity to its supervision plane-
+whether due to network partitioning or an agent actively severing its monitoring channel. Without
+deterministic fail-closed enforcement at mediating gateways and policy enforcement points, an unmonitored
+agent can continue altering infrastructure state unconstrained.<a href="#section-3.2.2-3.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
@@ -1801,6 +1822,14 @@ interoperability:<a href="#section-3.3.1-1" class="pilcrow">¶</a></p>
  direct configuration rollback is unsafe or impossible for non-reversible
  operations, existing mechanisms lack standardized support for triggering
  compensating workflows and verifying resulting network state.<a href="#section-3.3.1-2.5.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-3.3.1-2.6">
+              <p id="section-3.3.1-2.6.1"><strong>Unmitigated Monitoring Evasion and Telemetry Severing:</strong> A compromised
+or misbehaving agent may attempt to disable in-process instrumentation,
+suppress telemetry streams, or alter its own execution transcript to evade
+guardrails. Legacy supervision architectures fail to distinguish self-reported
+agent telemetry from independent boundary capture and lack deterministic
+fail-closed isolation when supervisory telemetry channels are severed.<a href="#section-3.3.1-2.6.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 <p id="section-3.3.1-3">Without human oversight capabilities, the existing network operation
@@ -1930,6 +1959,23 @@ rejecting unilateral or out-of-scope cross-boundary intervention requests.<a hre
 topology, credentials, or personally identifiable information (PII). Implementations <span class="bcp14">MUST</span> support policy-driven redaction at
 collection boundaries while preserving cryptographic provenance and tamper-evident audit records (in coordination with AUDIT
 <span>[<a href="#I-D.kuehlewind-audit-architecture" class="cite xref">I-D.kuehlewind-audit-architecture</a>]</span>) so that supervised agents cannot alter or forge their own execution history.<a href="#section-6-2.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-6-2.5">
+          <p id="section-6-2.5.1">Resilience Against Non-Cooperative or Compromised Agents (Evasion and Monitoring Tampering): Compromised or rogue agents (e.g.,
+via prompt injection or supply-chain tampering) may actively attempt to forge reasoning traces, alter local transcripts, or
+suppress in-process telemetry. Accordingly, internal agent self-reporting <span class="bcp14">MUST NOT</span> be treated as authoritative for compliance
+or safety enforcement. Critical safety boundaries, tool-call mediation, token/capability revocation, and audit record capture
+<span class="bcp14">MUST</span> be enforced externally at mediating gateways and independent enforcement planes. Furthermore, severing or tampering with
+supervisory telemetry channels <span class="bcp14">MUST</span> trigger deterministic fail-closed isolation (such as suspending tool access or revoking
+credentials) rather than allowing unmonitored execution to continue.<a href="#section-6-2.5.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-6-2.6">
+          <p id="section-6-2.6.1">Hardening the Supervisory Control Channel (Hijacking, Preemption, and Availability): Because intervention interfaces can pause,
+redirect, or terminate active operational workflows, the supervisory channel itself is a high-value target for attackers seeking
+to hijack agent execution or cause Denial of Service (DoS) during critical operations. All supervisory channels <span class="bcp14">MUST</span> enforce
+mutual authentication, transport confidentiality and integrity, and strict least-privilege authorization scoping (using underlying
+mechanisms such as WIMSE and OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>)—explicitly separating read-only observability access from high-privilege
+preemption or termination authority—alongside rate limiting and availability protections against control-plane DoS.<a href="#section-6-2.6.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
