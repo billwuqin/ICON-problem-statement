@@ -548,32 +548,43 @@ changes.
 # Standardization Area
 
 This section outlines key areas where standardization is required to support the design,
-implementation, and operation of Agent Observability, Intervention and Control Architecture.
-In the Agent Fabric Network,
+implementation, and operation of Agent Observability, Intervention, and Control across
+managed operational environments. In multi-agent operational deployments, autonomous
+agents collaborate across several topologies:
 
-- Two or multiple scenario specific Autonomous Agents such as network management agents can work together to support multi-scenario autonomy or close loop management.
+- Intra-Domain Collaboration: Two or more scenario-specific autonomous agents (such as
+  specialized network management agents) coordinate within a single domain to execute
+  multi-step workflows and closed-loop operations.
 
-- Two or more domain-specific autonomous agents operating within independently administered domain controllers can coordinate under federated, multi-level supervision
-  - preserving local domain authority and network context without requiring a single centralized supervisory platform.
+- Federated Multi-Domain Supervision: Autonomous agents operating under independently
+  administered domain controllers coordinate through federated, multi-level supervision -
+  preserving local domain authority and network context without requiring a single
+  centralized supervisory platform.
 
-- Two or multiple scenario specific Autonomous Agents such as network management agents can work together to support collaboration between service layer and network layer.
-the agent gateway can be used to collect metric, log, audit information from each Autonomous Agent.
+- Cross-Layer Collaboration: Agents spanning service-layer and infrastructure-layer
+  boundaries interact via mediating gateways, which independently collect metrics, logs,
+  and audit evidence from each agent.
 
-The intent is to identify foundational areas that require align with network management technologies developed in IETF OPS Area as a key validation target and drive network
-automation moving toward AI Driven Network Operation.
+To ensure practical applicability, these standardization areas should align with existing
+network management technologies in the IETF OPS Area as a primary validation target for
+AI-driven network operations:
 
-- Agent Observability, Intervention and Control Network Management Architecture: Developing or selecting a framework for enforcing boundaries,
-  detecting, evaluating, interrupting, correcting, and recovering from agent behavior within operational and compliance boundaries;
+- Agent Observability, Intervention, and Control Architecture: Define a reference architectural
+  framework for enforcing operational boundaries, detecting behavioral drift, evaluating policy
+  compliance, and safely interrupting, correcting, and recovering agent workflows.
 
-- Agent Observability Data Model and Verification Metrics: Enabling operational system behavioral assessment through structured operational telemetry
-  (trajectories, logs, metrics, traces) paired with measurable verification criteria and benchmarking methodologies (in coordination with BMWG)
-  to validate capture completeness, drift detection accuracy, and bounded intervention latency; The data model must enforce data minimization - excluding
-  raw end-user content and non-operational human activity by default - so that observability streams cannot be repurposed for pervasive monitoring of
-  human users.
+- Agent Observability Data Model and Verification Metrics: Specify structured operational
+  telemetry (execution trajectories, logs, metrics, and traces) paired with measurable verification
+  criteria and benchmarking methodologies—in coordination with the Benchmarking Methodology Working
+  Group (BMWG)—to validate capture completeness, drift detection accuracy, and bounded intervention
+  latency. The data model must enforce data minimization by default, excluding raw end-user payloads
+  and non-operational human activity so observability streams cannot be repurposed for pervasive
+  human monitoring.
 
-- Human and Agent Interaction protocol for Human Escalation/Intervention, Agent Intervention and Control. This protocol need to separate
-  domain-agnostic supervisory state transitions (such as request receipt versus confirmed enforcement effect) from domain-specific actuation payloads
-
+- Supervisory Control and Intervention Semantics: Define standardized interaction semantics for
+  human-in-the-loop escalation, dynamic policy enforcement, and runtime agent intervention. These
+  mechanisms must separate domain-agnostic supervisory state transitions (such as command receipt
+  versus confirmed enforcement effect) from domain-specific actuation payloads.
 
 # Relationship and Scoping with Other IETF Efforts
 
