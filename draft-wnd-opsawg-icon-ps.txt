@@ -5,25 +5,25 @@
 Network Working Group                                              Q. Wu
 Internet-Draft                                                    Huawei
 Intended status: Informational                             D. Ceccarelli
-Expires: 27 June 2027                                              Cisco
+Expires: 1 July 2027                                               Cisco
                                                                    Z. Li
                                                                     CMCC
                                                          L. M. Contreras
                                                               Telefonica
                                                                  D. King
                                                     Lancaster University
-                                                        24 December 2026
+                                                        28 December 2026
 
 
  Problem Statement for Autonomous Agent Observability, Intervention and
-            Control (I&C) in Multi-Agent Autonomous Networks
+         Control (I&C) in Multi-Agent Operational Environments
                     draft-wnd-opsawg-icon-ps-latest
 
 Abstract
 
    This document provides an overview of the issues associated with the
    deployment of the observability, intervention, and control of
-   autonomous agent pipelines in large-scale heterogeneous network
+   autonomous agent pipelines in managed operational and infrastructure
    environments.  The term "Observability, Intervention and Control" is
    used to describe a set of automated and human-initiated mechanisms
    that guarantee the capability to observe, evaluate, constrain,
@@ -32,10 +32,10 @@ Abstract
    operates, to ensure resilience, recovery, and operational continuity.
 
    The set of enabled observability, intervention and control reflects
-   operator service offerings to ensure that autonomous network
-   operations can be stopped, or safely redirected when required and is
-   designed in conjunction with agent to agent, agent to tools, agent to
-   human interaction and service and network policy.
+   operator service offerings to ensure that autonomous operations can
+   be stopped, or safely redirected when required and is designed in
+   conjunction with agent to agent, agent to tools, agent to human
+   interaction and service and network policy.
 
    This document also identifies several key areas that the Agent
    Observability, Intervention and Control group will investigate to
@@ -56,7 +56,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 27 June 2027.
+   This Internet-Draft will expire on 1 July 2027.
 
 Copyright Notice
 
@@ -124,10 +124,11 @@ Table of Contents
 
 1.  Introduction
 
-   Network operations are increasingly autonomous with the growth of AI
-   Agent applications at both the network level and service level
-   [IG1507] [IG1251G].  Agent lifecycle management comprises the
-   following phases:
+   Autonomous AI agents are increasingly deployed across managed
+   operational domains - including IP and mobile networks, data centers,
+   cloud platforms, and operational technology (OT) environments - at
+   both the infrastructure and service levels [IG1507] [IG1251G].  Agent
+   lifecycle management comprises the following phases:
 
    *  Agent Discovery: Discover capabilities and skills and onboard the
       agent.
@@ -138,10 +139,11 @@ Table of Contents
    *  Agent Upgrade: Update large language models, tools, prompts, and
       memory-related software.
 
-   To help network operators manage Autonomous Agents with greater
-   consistency, visibility, and control, observability, control, and
-   intervention components need to work in a collaborative manner to
-   protect operations across the agent lifecycle.
+   To help operators govern autonomous agents consistently across
+   heterogeneous environments, observability, control, and intervention
+   mechanisms must work in a collaborative manner to protect operations
+   across the agent lifecycle, separate domain-agnostic supervisory
+   semantics from domain-specific actuation payloads.
 
    Because AI-driven operations are non-deterministic, autonomous agents
    can deviate from expected operational and compliance boundaries.
@@ -194,8 +196,9 @@ Table of Contents
 
    This document defines the problem statement for continuous agent
    behavioral observability, dynamic policy control, and runtime
-   intervention at both the service level and network level.  It
-   outlines the operational gaps and required system properties to
+   intervention across managed operational environments, using network
+   and cloud infrastructure operations as primary motivating domains.
+   It outlines the operational gaps and required system properties to
    characterize agent trajectory records, enable continuous monitoring
    and evaluation, and support human-in-the-loop and human-on-the-loop
    oversight.  Where possible, any solution work will be built in a
@@ -222,6 +225,12 @@ Table of Contents
    holding actions pending human approval, and recording granular
    decision outcomes), and out-of-band intervention layers required to
    safely operate and govern autonomous agents in managed environments.
+
+   Note that ICON defines general, domain-agnostic observability,
+   control, and intervention mechanisms for autonomous agents acting on
+   infrastructure or service state for which an operator is accountable,
+   with network and cloud/AI infrastructure operations serving as the
+   primary motivating and validating domains.
 
 2.  Conventions and Definitions
 
@@ -313,15 +322,13 @@ Table of Contents
 
 3.  Problem Space
 
-   The deployment of autonomous agentic systems within operators'
-   networks introduces fundamental operational, architectural
-   challenges.  Current network management paradigms are static rule
-   driven and therefore are built on deterministic models that assume
-   predictable, rule-based behaviors.  The shift toward non-
-   deterministic (probabilistic), AI-driven network operation
-   architectures creates a structural mismatch between machine-speed
-   execution and human-speed oversight.  This gap appears in the
-   following three distinct aspects.
+   Deploying autonomous agentic systems in managed production
+   environments - such as telecom networks, data centers, and
+   operational technology systems—introduces fundamental operational
+   challenges.  Legacy management paradigms rely on deterministic, rule-
+   driven automation, creating a structural mismatch between machine-
+   speed agent execution and human-speed oversight.  This gap appears in
+   the following three distinct aspects.
 
 3.1.  The Observability Aspect
 
@@ -333,13 +340,12 @@ Table of Contents
    Large Language Models (LLMs) or sub-task agents.  This delegation
    creates an optimization barrier:
 
-   *  *Lack of Trajectory Transparency:* Network operators cannot
-      validate the safety or intent of an agent's planned mutations and
-      trace how an agent’s internal Chain-of-Thought (CoT) reasoning
-      maps directly to mutating network configuration diffs (e.g., CLI
-      changes or Network configuration changes) before or after
-      execution.  This may lead to unexpected consequence on the
-      infrastructure.
+   *  *Lack of Trajectory Transparency:* Operators cannot validate the
+      safety or intent of an agent's planned mutations and trace how an
+      agent’s internal Chain-of-Thought (CoT) reasoning maps directly to
+      mutating network configuration diffs (e.g., CLI changes or Network
+      configuration changes) before or after execution.  This may lead
+      to unexpected consequence on the infrastructure.
 
    *  *Ambiguity of Data Attribution and Memory Mutations:* There is no
       standardized mechanism to observe where context comes from or how
@@ -391,8 +397,8 @@ Table of Contents
         Evaluation and Intervening
 
    Agents are explicitly designed to operate with high degrees of
-   autonomy, speed, and scale.  However, network operators currently
-   lack the corresponding telemetry mechanism and human-on-the-loop
+   autonomy, speed, and scale.  However, Operators currently lack the
+   corresponding telemetry mechanism and human-on-the-loop
    infrastructure required to observe, evaluate, and intercept these
    systems at the same machine-speed pace.  Consequently, effective
    real-time oversight becomes functionally impossible.  Always relying
@@ -402,9 +408,8 @@ Table of Contents
 
    *  *Asynchronous Tracking and Clock Drift:* Distributed environments
       lack an authoritative causal event-ordering model.  This prevents
-      network operators from cleanly aligning internal agent reasoning
-      loops chronologically with external network state telemetry
-      changes.
+      Operators from cleanly aligning internal agent reasoning loops
+      chronologically with external network telemetry changes.
 
    *  *Telemetry Storms:* Intensive CoT reasoning logs and high-
       frequency tool invocation traces can lead to telemetry storms that
@@ -413,11 +418,11 @@ Table of Contents
       mechanisms.
 
    *  *Security vs. accountability Trade-off:* Standard telemetry
-      logging lacks context-aware, dynamic update.  Network Operators
-      are forced to choose between logging complete trajectories
-      (risking the leakage of PII, credentials, or topology details) or
-      omitting data (ruining post-incident accountability and
-      cryptographic audit trails).
+      logging lacks context-aware, dynamic update.  Operators are forced
+      to choose between logging complete trajectories (risking the
+      leakage of PII, credentials, or topology details) or omitting data
+      (ruining post-incident accountability and cryptographic audit
+      trails).
 
    *  *Absence of Measurable Supervision Verification Criteria:*
       Operators lack standardized metrics and pass/fail acceptance
@@ -468,8 +473,8 @@ Table of Contents
 3.2.2.  Static Identity Management and Access Control
 
    Modern network environments rely on established identity and access-
-   control mechanisms—such as OAuth 2.0 [RFC6749], WIMSE, and the
-   NETCONF Access Control Model (NACM) [RFC8341] — to authenticate
+   control mechanisms - such as OAuth 2.0 [RFC6749], WIMSE, and the
+   NETCONF Access Control Model (NACM) [RFC8341] - to authenticate
    entities and evaluate resource permissions.  However, these
    mechanisms were designed around human operators or deterministic
    software processes, and when autonomous AI agents operate across
@@ -529,20 +534,20 @@ Table of Contents
    designed with network management automation we used today.
 
    *Absence of Federated Multi-Domain and Hierarchical Supervision:*
-   Network operators frequently run autonomous agents inside
-   independently administered domain controllers (such as transport,
-   core, and cloud/data-center domains) or across stacked supervisory
-   hierarchies.  Existing management tools assume either isolated per-
-   domain silos or a single centralized controller—lacking standardized
-   interfaces to coordinate cross-domain supervision and policy
-   precedence while allowing local domain controllers to retain
-   authoritative network context and deterministic fallback behavior
-   during supervisory disconnects.
+   Operators frequently run autonomous agents inside independently
+   administered domain controllers (such as transport, core, and cloud/
+   data-center domains) or across stacked supervisory hierarchies.
+   Existing management tools assume either isolated per-domain silos or
+   a single centralized controller - lacking standardized interfaces to
+   coordinate cross-domain supervision and policy precedence while
+   allowing local domain controllers to retain authoritative network
+   context and deterministic fallback behavior during supervisory
+   disconnects.
 
 3.2.4.  Multi-Vendor Dependency Risks
 
-   As network operators begin sourcing agentic control capabilities from
-   diverse third-party vendors, independent software providers, and
+   As Operators begin sourcing agentic control capabilities from diverse
+   third-party vendors, independent software providers, and
    hyperscalers, operational accountability becomes externalized in ways
    that are difficult to technically or contractually enforce.  A
    typical production agent implementation features highly fragmented
@@ -587,13 +592,14 @@ Table of Contents
 
    *  *Agent Execution vs In-Flight Network Operation Mismatch:* Halting
       or pausing an agent's reasoning loop does not automatically
-      terminate asynchronous or already-dispatched network changes, nor
-      does it distinguish whether underlying infrastructure operations
-      remain in progress, partially completed, or require recovery.
-      Furthermore, when direct configuration rollback is unsafe or
-      impossible for non-reversible operations, existing mechanisms lack
-      standardized support for triggering compensating workflows and
-      verifying resulting network state.
+      terminate asynchronous or already-dispatched downstream operations
+      (such as live network configuration commits or infrastructure
+      mutations), nor does it distinguish whether underlying
+      infrastructure operations remain in progress, partially completed,
+      or require recovery.  Furthermore, when direct configuration
+      rollback is unsafe or impossible for non-reversible operations,
+      existing mechanisms lack standardized support for triggering
+      compensating workflows and verifying resulting network state.
 
    Without human oversight capabilities, the existing network operation
    can not ensure any disruptions or degradations are promptly addressed
@@ -603,9 +609,9 @@ Table of Contents
 4.  Standardization Area
 
    This section outlines key areas where standardization is required to
-   support the design, implementation, and operation of Network
-   Management Agent Observability, Intervention and Control in Agent
-   Fabric networks.  In the Agent Fabric Network,
+   support the design, implementation, and operation of Agent
+   Observability, Intervention and Control Architecture.  In the Agent
+   Fabric Network,
 
    *  Two or multiple scenario specific Autonomous Agents such as
       network management agents can work together to support multi-
@@ -625,8 +631,9 @@ Table of Contents
       each Autonomous Agent.
 
    The intent is to identify foundational areas that require align with
-   network management technologies developed in IETF OPS Area and drive
-   network automation moving toward AI Driven Network Operation.
+   network management technologies developed in IETF OPS Area as a key
+   validation target and drive network automation moving toward AI
+   Driven Network Operation.
 
    *  Agent Observability, Intervention and Control Network Management
       Architecture: Developing or selecting a framework for enforcing
@@ -635,14 +642,18 @@ Table of Contents
       boundaries;
 
    *  Agent Observability Data Model and Verification Metrics: Enabling
-      network behavioral assessment through structured operational
-      telemetry (trajectories, logs, metrics, traces) paired with
-      measurable verification criteria and benchmarking methodologies
-      (in coordination with BMWG) to validate capture completeness,
-      drift detection accuracy, and bounded intervention latency;
+      operational system behavioral assessment through structured
+      operational telemetry (trajectories, logs, metrics, traces) paired
+      with measurable verification criteria and benchmarking
+      methodologies (in coordination with BMWG) to validate capture
+      completeness, drift detection accuracy, and bounded intervention
+      latency;
 
    *  Human and Agent Interaction protocol for Human Escalation/
-      Intervention, Agent Intervention and Control.
+      Intervention, Agent Intervention and Control.  This protocol need
+      to separate domain-agnostic supervisory state transitions (such as
+      request receipt versus confirmed enforcement effect) from domain-
+      specific actuation payloads
 
 5.  Relationship and Scoping with Other IETF Efforts
 
