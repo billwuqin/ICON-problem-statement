@@ -190,6 +190,23 @@ administrative entity is explicitly out of scope. All cross-domain supervisory r
 authentication and authorization mechanisms (such as WIMSE and OAuth 2.0 {{?RFC6749}}) to verify the supervisor's
 identity and delegated scope before local enforcement occurs.
 
+ICON does not assume that supervised autonomous agents are well-behaved, cooperative, or immune to compromise. Through
+prompt injection, poisoned retrieval context, supply-chain tampering, or severe reasoning drift, an agent runtime may
+become adversarial or non-cooperative—actively attempting to suppress telemetry, alter its local execution transcript,
+or bypass inline SDK guardrails.
+
+Accordingly, ICON separates guarantees that depend on agent runtime cooperation from hard operational guarantees
+enforced independently of the agent:
+
+- Degraded Internal Visibility: If an agent disables in-process instrumentation or manipulates its mutable runtime
+  memory, internal Chain-of-Thought traces and self-reported status can no longer be trusted.
+
+- Enforced Boundary Guarantees: Even when an agent runtime is completely non-cooperative, ICON preserves deterministic
+  governance at mediating gateways, policy enforcement points, and managed infrastructure boundaries - specifically
+  independent capture of tool and API invocations, external policy gating, credential revocation, concurrency rate
+  limiting, out-of-band termination, and fail-closed isolation when mandatory supervisory telemetry or heartbeat
+  channels are severed.
+
 This document defines the problem statement for continuous agent behavioral observability, dynamic policy control,
 and runtime intervention across managed operational environments, using network and cloud infrastructure operations
 as primary motivating domains. It outlines the operational gaps and required system properties to characterize agent
@@ -330,10 +347,11 @@ to the specific agent instance, delegated authority scope, localized model decis
 human approval step that triggered it. This ambiguity creates severe complications for
 real-time containment, post-incident root-cause analysis, and regulatory compliance reporting.
 
-Furthermore, when supervising third-party or unmanaged agents across trust boundaries, operators
-cannot rely solely on an agent's mutable runtime memory or self-reported telemetry, requiring
-independent capture of attribution and enforcement records at mediating gateways and
-infrastructure boundaries.
+Furthermore, when supervising third-party, unmanaged, or potentially compromised agents, operators
+cannot rely on an agent's self-reported logs or mutable memory. A malfunctioning or subverted agent
+may suppress local telemetry hooks or rewrite its own execution history, making independent capture
+of action attribution and enforcement records at mediating gateways and infrastructure boundaries
+mandatory.
 
 ### High-Velocity Telemetry Data Ingestion Inefficiency for Evaluation and Intervening
 
@@ -430,10 +448,11 @@ outcomes to agent execution steps, deployments face four operational challenges:
   lack a deterministic way to reconcile conflicting external policy outcomes or ensure a Human Operator
   or Supervisor Agent explicitly preempts a lower-level autonomous agent.
 
-- **Control Unreachability Vulnerability:** Existing management interfaces do not define a standardized
-  "fail-safe" or "fail-hold" state when an agent loses connectivity to its supervision plane or external
-  authorization decision point, meaning a disconnected agent may continue altering network state
-  unconstrained.
+- **Control Unreachability and Evasion Vulnerability:** Existing management interfaces do not define a
+  standardized fail-closed or fail-hold state when an agent loses connectivity to its supervision plane-
+  whether due to network partitioning or an agent actively severing its monitoring channel. Without
+  deterministic fail-closed enforcement at mediating gateways and policy enforcement points, an unmonitored
+  agent can continue altering infrastructure state unconstrained.
 
 ### Fragmentation Across Heterogeneous Integration Layers
 
