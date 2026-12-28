@@ -1857,42 +1857,50 @@ changes.<a href="#section-3.3.1-3" class="pilcrow">¶</a></p>
 <a href="#section-4" class="section-number selfRef">4. </a><a href="#name-standardization-area" class="section-name selfRef">Standardization Area</a>
       </h2>
 <p id="section-4-1">This section outlines key areas where standardization is required to support the design,
-implementation, and operation of Agent Observability, Intervention and Control Architecture.
-In the Agent Fabric Network,<a href="#section-4-1" class="pilcrow">¶</a></p>
+implementation, and operation of Agent Observability, Intervention, and Control across
+managed operational environments. In multi-agent operational deployments, autonomous
+agents collaborate across several topologies:<a href="#section-4-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4-2.1">
-          <p id="section-4-2.1.1">Two or multiple scenario specific Autonomous Agents such as network management agents can work together to support multi-scenario autonomy or close loop management.<a href="#section-4-2.1.1" class="pilcrow">¶</a></p>
+          <p id="section-4-2.1.1">Intra-Domain Collaboration: Two or more scenario-specific autonomous agents (such as
+specialized network management agents) coordinate within a single domain to execute
+multi-step workflows and closed-loop operations.<a href="#section-4-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-4-2.2">
-          <p id="section-4-2.2.1">Two or more domain-specific autonomous agents operating within independently administered domain controllers can coordinate under federated, multi-level supervision<a href="#section-4-2.2.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-4-2.2.2.1">
-              <p id="section-4-2.2.2.1.1">preserving local domain authority and network context without requiring a single centralized supervisory platform.<a href="#section-4-2.2.2.1.1" class="pilcrow">¶</a></p>
-</li>
-          </ul>
+          <p id="section-4-2.2.1">Federated Multi-Domain Supervision: Autonomous agents operating under independently
+administered domain controllers coordinate through federated, multi-level supervision -
+preserving local domain authority and network context without requiring a single
+centralized supervisory platform.<a href="#section-4-2.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-4-2.3">
-          <p id="section-4-2.3.1">Two or multiple scenario specific Autonomous Agents such as network management agents can work together to support collaboration between service layer and network layer.
-the agent gateway can be used to collect metric, log, audit information from each Autonomous Agent.<a href="#section-4-2.3.1" class="pilcrow">¶</a></p>
+          <p id="section-4-2.3.1">Cross-Layer Collaboration: Agents spanning service-layer and infrastructure-layer
+boundaries interact via mediating gateways, which independently collect metrics, logs,
+and audit evidence from each agent.<a href="#section-4-2.3.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="section-4-3">The intent is to identify foundational areas that require align with network management technologies developed in IETF OPS Area as a key validation target and drive network
-automation moving toward AI Driven Network Operation.<a href="#section-4-3" class="pilcrow">¶</a></p>
+<p id="section-4-3">To ensure practical applicability, these standardization areas should align with existing
+network management technologies in the IETF OPS Area as a primary validation target for
+AI-driven network operations:<a href="#section-4-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4-4.1">
-          <p id="section-4-4.1.1">Agent Observability, Intervention and Control Network Management Architecture: Developing or selecting a framework for enforcing boundaries,
-detecting, evaluating, interrupting, correcting, and recovering from agent behavior within operational and compliance boundaries;<a href="#section-4-4.1.1" class="pilcrow">¶</a></p>
+          <p id="section-4-4.1.1">Agent Observability, Intervention, and Control Architecture: Define a reference architectural
+framework for enforcing operational boundaries, detecting behavioral drift, evaluating policy
+compliance, and safely interrupting, correcting, and recovering agent workflows.<a href="#section-4-4.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-4-4.2">
-          <p id="section-4-4.2.1">Agent Observability Data Model and Verification Metrics: Enabling operational system behavioral assessment through structured operational telemetry
-(trajectories, logs, metrics, traces) paired with measurable verification criteria and benchmarking methodologies (in coordination with BMWG)
-to validate capture completeness, drift detection accuracy, and bounded intervention latency; The data model must enforce data minimization - excluding
-raw end-user content and non-operational human activity by default - so that observability streams cannot be repurposed for pervasive monitoring of
-human users.<a href="#section-4-4.2.1" class="pilcrow">¶</a></p>
+          <p id="section-4-4.2.1">Agent Observability Data Model and Verification Metrics: Specify structured operational
+telemetry (execution trajectories, logs, metrics, and traces) paired with measurable verification
+criteria and benchmarking methodologies—in coordination with the Benchmarking Methodology Working
+Group (BMWG)—to validate capture completeness, drift detection accuracy, and bounded intervention
+latency. The data model must enforce data minimization by default, excluding raw end-user payloads
+and non-operational human activity so observability streams cannot be repurposed for pervasive
+human monitoring.<a href="#section-4-4.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-4-4.3">
-          <p id="section-4-4.3.1">Human and Agent Interaction protocol for Human Escalation/Intervention, Agent Intervention and Control. This protocol need to separate
-domain-agnostic supervisory state transitions (such as request receipt versus confirmed enforcement effect) from domain-specific actuation payloads<a href="#section-4-4.3.1" class="pilcrow">¶</a></p>
+          <p id="section-4-4.3.1">Supervisory Control and Intervention Semantics: Define standardized interaction semantics for
+human-in-the-loop escalation, dynamic policy enforcement, and runtime agent intervention. These
+mechanisms must separate domain-agnostic supervisory state transitions (such as command receipt
+versus confirmed enforcement effect) from domain-specific actuation payloads.<a href="#section-4-4.3.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
