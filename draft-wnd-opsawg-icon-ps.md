@@ -176,6 +176,7 @@ Specifically, this document addresses four intertwined operational gaps:
   actions across independently administered domains.
 
 Crossing a management or trust boundary in ICON operates under two distinct models:
+
 1. Gateway Mediation for External or Unmanaged Agents: When an external entity runs an autonomous agent that interacts
    with local resources, the resource operator does not intervene in the remote agent's internal execution loop. Instead,
    ICON governs the interaction at local mediating gateways, tool endpoints, and infrastructure boundaries through
@@ -230,6 +231,10 @@ autonomous agents in managed environments.
 Note that ICON defines general, domain-agnostic observability, control, and intervention mechanisms for autonomous agents
 acting on infrastructure or service state for which an operator is accountable, with network and cloud/AI infrastructure
 operations serving as the primary motivating and validating domains.
+
+ICON is strictly scoped to supervising the operational behavior, delegated authority, and infrastructure-impacting actions
+of autonomous software agents. It is not designed for, and must not be used as, a mechanism for pervasive monitoring,
+behavioral profiling, or workplace surveillance of the human operators or end users interacting with those agents.
 
 # Conventions and Definitions
 
@@ -375,6 +380,13 @@ of the data points involved in active agent pipelines:
  update. Operators are forced to choose between logging complete trajectories (risking
  the leakage of PII, credentials, or topology details) or omitting data (ruining post-incident
  accountability and cryptographic audit trails).
+
+* **Data Minimization and Privacy-Preserving Attribution:** Capturing raw conversational prompts or full
+  internal reasoning traces risks exposing end-user personally identifiable information (PII), operator
+  identities, and sensitive network topology. Supervisory telemetry must decouple agent execution
+  attribution (binding an action to a delegated workload identity and policy decision) from bulk
+  surveillance of human interactions, capturing only the minimal operational metadata needed for
+  safety evaluation and accountability.
 
 * **Absence of Measurable Supervision Verification Criteria:** Operators lack standardized metrics and
  pass/fail acceptance criteria to empirically verify that observability, drift-detection, and intervention
@@ -561,7 +573,9 @@ automation moving toward AI Driven Network Operation.
 
 - Agent Observability Data Model and Verification Metrics: Enabling operational system behavioral assessment through structured operational telemetry
   (trajectories, logs, metrics, traces) paired with measurable verification criteria and benchmarking methodologies (in coordination with BMWG)
-   to validate capture completeness, drift detection accuracy, and bounded intervention latency;
+  to validate capture completeness, drift detection accuracy, and bounded intervention latency; The data model must enforce data minimization - excluding
+  raw end-user content and non-operational human activity by default - so that observability streams cannot be repurposed for pervasive monitoring of
+  human users.
 
 - Human and Agent Interaction protocol for Human Escalation/Intervention, Agent Intervention and Control. This protocol need to separate
   domain-agnostic supervisory state transitions (such as request receipt versus confirmed enforcement effect) from domain-specific actuation payloads
@@ -639,6 +653,15 @@ are compromised or improperly scoped:
   mutual authentication, transport confidentiality and integrity, and strict least-privilege authorization scoping (using underlying
   mechanisms such as WIMSE and OAuth 2.0 {{?RFC6749}})—explicitly separating read-only observability access from high-privilege
   preemption or termination authority—alongside rate limiting and availability protections against control-plane DoS.
+
+- Preventing Pervasive Monitoring and Human Surveillance: Continuous observability and gateway mediation introduce the risk of
+  repurposing supervisory interfaces to surveil human operators or end users, which constitutes an attack under {{?RFC7258}}.
+  To mitigate this risk, ICON architectures MUST adhere to data minimization and purpose limitation: (1) supervisory telemetry
+  MUST scope collection to agent execution states, delegated workload identities, and infrastructure-mutating tool invocations
+  rather than continuous capture of human user prompts or personal behavior; (2) human-in-the-loop approval records MUST record
+  only the minimal authorization outcome and role/identity binding required for operational accountability; and (3) observability
+  streams MUST enforce role-based access controls and edge redaction so that operational safety monitoring cannot be expanded
+  into general user surveillance.
 
 # IANA Considerations
 
