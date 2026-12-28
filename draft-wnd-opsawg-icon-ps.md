@@ -138,10 +138,10 @@ comprises the following phases:
 
 To help operators govern autonomous agents consistently across heterogeneous environments, observability, control,
 and intervention mechanisms must work in a collaborative manner to protect operations across the agent lifecycle,
-separate domain-agnostic supervisory semantics from domain-specific actuation payloads.
+and separate domain-agnostic supervisory semantics from domain-specific actuation payloads.
 
 Because AI-driven operations are non-deterministic, autonomous agents can deviate from expected
-operational and compliance boundaries. Current AI control mechanisms—often referred to as "AI
+operational and compliance boundaries. Current AI control mechanisms - often referred to as "AI
 guardrails" - attempt to constrain agent behavior through input, output, and pre-action filters
 with static boundary parameters (for example, blocking prompt injections or escalating predefined
 high-risk commands).
