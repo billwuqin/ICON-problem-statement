@@ -1320,7 +1320,7 @@ architectural and protocol work and associated documents.<a href="#section-abstr
       </h2>
 <p id="section-1-1">Autonomous AI agents are increasingly deployed across managed operational domains - including IP
 and mobile networks, data centers, cloud platforms, and operational technology (OT) environments
-- at both the infrastructure and service levels <span>[<a href="#IG1507" class="cite xref">IG1507</a>]</span> <span>[<a href="#IG1251G" class="cite xref">IG1251G</a>]</span>. Agent lifecycle management
+at both the infrastructure and service levels <span>[<a href="#IG1507" class="cite xref">IG1507</a>]</span> <span>[<a href="#IG1251G" class="cite xref">IG1251G</a>]</span>. Agent lifecycle management
 comprises the following phases:<a href="#section-1-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-1-2.1">
@@ -1368,31 +1368,48 @@ redirect, terminate, or roll back workflows — and to distinguish command recei
 and enforcement guarantees.<a href="#section-1-7.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-1-7.4">
-          <p id="section-1-7.4.1">Untrusted Self-Reporting Across Trust Boundaries: When supervising third-party or unmanaged agents across
-heterogeneous vendor stacks, operators cannot rely solely on an agent's own mutable runtime memory; supervision
-requires independent observation and policy enforcement at mediating gateways and infrastructure boundaries.<a href="#section-1-7.4.1" class="pilcrow">¶</a></p>
+          <p id="section-1-7.4.1">Cross-Boundary Visibility and Enforcement Gaps: When autonomous workflows cross organizational or administrative
+trust boundaries, operators cannot rely on an external agent's self-reported state or directly control its internal
+runtime. At the same time, federated deployments lack standardized interfaces to delegate or constrain supervisory
+actions across independently administered domains.<a href="#section-1-7.4.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="section-1-8">This document defines the problem statement for continuous agent behavioral observability, dynamic policy control,
+<p id="section-1-8">Crossing a management or trust boundary in ICON operates under two distinct models:
+1. Gateway Mediation for External or Unmanaged Agents: When an external entity runs an autonomous agent that interacts
+   with local resources, the resource operator does not intervene in the remote agent's internal execution loop. Instead,
+   ICON governs the interaction at local mediating gateways, tool endpoints, and infrastructure boundaries through
+   independent observation, policy evaluation, rate limiting, and access revocation.<a href="#section-1-8" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-1-9">
+<li id="section-1-9.1">
+          <p id="section-1-9.1.1">Delegated Supervision Across Federated Domains: Direct lifecycle intervention (such as pausing, narrowing scope, or
+terminating a workflow) across separate administrative domains is in scope only when an explicit trust relationship
+and delegated authorization exist between those domains.<a href="#section-1-9.1.1" class="pilcrow">¶</a></p>
+</li>
+      </ol>
+<p id="section-1-10">Unilateral or unauthenticated intervention by an outside supervisor into an agent runtime operated by another
+administrative entity is explicitly out of scope. All cross-domain supervisory requests rely on underlying workload
+authentication and authorization mechanisms (such as WIMSE and OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>) to verify the supervisor's
+identity and delegated scope before local enforcement occurs.<a href="#section-1-10" class="pilcrow">¶</a></p>
+<p id="section-1-11">This document defines the problem statement for continuous agent behavioral observability, dynamic policy control,
 and runtime intervention across managed operational environments, using network and cloud infrastructure operations
 as primary motivating domains. It outlines the operational gaps and required system properties to characterize agent
 trajectory records, enable continuous monitoring and evaluation, and support human-in-the-loop and human-on-the-loop
 oversight. Where possible, any solution work will be built in a modular way using existing IETF protocols. No protocol
 solution choices are made in this document; instead, functional requirements must first be agreed upon, followed by a
-gap analysis of existing protocols.<a href="#section-1-8" class="pilcrow">¶</a></p>
-<p id="section-1-9">To avoid duplication of effort across the IETF, ICON adopts a modular, layered scoping model. Specifically, ICON consumes
+gap analysis of existing protocols.<a href="#section-1-11" class="pilcrow">¶</a></p>
+<p id="section-1-12">To avoid duplication of effort across the IETF, ICON adopts a modular, layered scoping model. Specifically, ICON consumes
 foundational capabilities defined by other IETF Working Groups and emerging initiatives—namely workload and agent identity
 from WIMSE, authorization delegation via OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>, fine-grained authorization and access-control decisions
 from external Policy Decision Points (PDPs) or established frameworks, tamper-evident cross-domain audit evidence from
-AUDIT, agent-to-agent communication semantics from agentproto, and agent discovery from DAWN.<a href="#section-1-9" class="pilcrow">¶</a></p>
-<p id="section-1-10">ICON will not define new authentication or authorization protocols, extend existing authorization protocols, or re-specify
+AUDIT, agent-to-agent communication semantics from agentproto, and agent discovery from DAWN.<a href="#section-1-12" class="pilcrow">¶</a></p>
+<p id="section-1-13">ICON will not define new authentication or authorization protocols, extend existing authorization protocols, or re-specify
 these underlying mechanisms; instead, its standardization scope is strictly limited to the missing runtime observability,
 supervision-plane control interface (consuming external authorization decisions, holding actions pending human approval,
 and recording granular decision outcomes), and out-of-band intervention layers required to safely operate and govern
-autonomous agents in managed environments.<a href="#section-1-10" class="pilcrow">¶</a></p>
-<p id="section-1-11">Note that ICON defines general, domain-agnostic observability, control, and intervention mechanisms for autonomous agents
+autonomous agents in managed environments.<a href="#section-1-13" class="pilcrow">¶</a></p>
+<p id="section-1-14">Note that ICON defines general, domain-agnostic observability, control, and intervention mechanisms for autonomous agents
 acting on infrastructure or service state for which an operator is accountable, with network and cloud/AI infrastructure
-operations serving as the primary motivating and validating domains.<a href="#section-1-11" class="pilcrow">¶</a></p>
+operations serving as the primary motivating and validating domains.<a href="#section-1-14" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="conventions-and-definitions">
@@ -1470,8 +1487,14 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
         autonomous agent instance, its delegated authority scope, and the triggering workflow step.<a href="#section-2-2.14.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-2-2.15">
-          <p id="section-2-2.15.1">OpenTelemetry: also known as OTel, is a vendor-neutral open source Observability framework for instrumenting, generating, collecting,
-and exporting telemetry data such as traces, metrics, and logs (<span>[<a href="#OpenTelemetry" class="cite xref">OpenTelemetry</a>]</span>).<a href="#section-2-2.15.1" class="pilcrow">¶</a></p>
+          <p id="section-2-2.15.1">Management/Trust Boundary: The administrative, policy, and security demarcation separating independently governed agent runtimes,
+        supervisory planes, or infrastructure domains. Across a management/trust boundary, an operator cannot assume implicit visibility
+        or lifecycle control over external agents; supervision occurs either through independent observation and policy enforcement at
+        local mediating gateways or through explicitly authorized, federated supervisory delegation.<a href="#section-2-2.15.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-2-2.16">
+          <p id="section-2-2.16.1">OpenTelemetry: also known as OTel, is a vendor-neutral open source Observability framework for instrumenting, generating, collecting,
+and exporting telemetry data such as traces, metrics, and logs (<span>[<a href="#OpenTelemetry" class="cite xref">OpenTelemetry</a>]</span>).<a href="#section-2-2.16.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
@@ -1881,7 +1904,34 @@ and risk-gating mechanisms, and (3) standardized, state-aware intervention and r
 <a href="#section-6" class="section-number selfRef">6. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
 <p id="section-6-1">The security considerations applicable to Network Digital Twin and Agentic AI based Architecture for AI driven Network Operations
-<span>[<a href="#I-D.wmz-nmrg-agent-ndt-arch" class="cite xref">I-D.wmz-nmrg-agent-ndt-arch</a>]</span> are also applicable to this document.<a href="#section-6-1" class="pilcrow">¶</a></p>
+<span>[<a href="#I-D.wmz-nmrg-agent-ndt-arch" class="cite xref">I-D.wmz-nmrg-agent-ndt-arch</a>]</span> are also applicable to this document. Exposing runtime observability streams and out-of-band
+intervention interfaces across management and trust boundaries introduces significant security risks if supervisory channels
+are compromised or improperly scoped:<a href="#section-6-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-6-2.1">
+          <p id="section-6-2.1.1">Unauthorized Preemption and Denial of Service: Because intervention primitives can pause, constrain, or terminate active
+operational workflows, an unauthenticated or over-privileged caller could abuse the supervisory interface to disrupt critical
+infrastructure operations. All supervisory control channels <span class="bcp14">MUST</span> authenticate callers and verify explicit authorization (using
+underlying mechanisms such as WIMSE and OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>) before accepting or executing intervention commands.<a href="#section-6-2.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-6-2.2">
+          <p id="section-6-2.2.1">Confused-Deputy and Cross-Domain Escalation: In multi-agent and federated deployments, an upstream supervisor or delegating
+agent may attempt to trigger actions beyond its own delegated authority. Local domain enforcement planes <span class="bcp14">MUST</span> validate that the
+requesting supervisor's identity and delegated scope cover both the target agent instance and the specific resource domain,
+rejecting unilateral or out-of-scope cross-boundary intervention requests.<a href="#section-6-2.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-6-2.3">
+          <p id="section-6-2.3.1">Replay and Message Integrity: Supervisory state transitions, human-approval verdicts, and out-of-band kill or rollback commands
+<span class="bcp14">MUST</span> be integrity-protected and bound to unique workflow, step, and freshness identifiers to prevent replay or tampering in
+ transit.<a href="#section-6-2.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-6-2.4">
+          <p id="section-6-2.4.1">Telemetry Confidentiality vs. Audit Integrity: Trajectory records and supervisory logs frequently contain sensitive operational
+topology, credentials, or personally identifiable information (PII). Implementations <span class="bcp14">MUST</span> support policy-driven redaction at
+collection boundaries while preserving cryptographic provenance and tamper-evident audit records (in coordination with AUDIT
+<span>[<a href="#I-D.kuehlewind-audit-architecture" class="cite xref">I-D.kuehlewind-audit-architecture</a>]</span>) so that supervised agents cannot alter or forge their own execution history.<a href="#section-6-2.4.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
 </section>
 </div>
 <div id="iana-considerations">
