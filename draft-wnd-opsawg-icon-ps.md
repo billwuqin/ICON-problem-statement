@@ -127,7 +127,7 @@ architectural and protocol work and associated documents.
 
 Autonomous AI agents are increasingly deployed across managed operational domains - including IP
 and mobile networks, data centers, cloud platforms, and operational technology (OT) environments
-- at both the infrastructure and service levels {{IG1507}} {{IG1251G}}. Agent lifecycle management
+at both the infrastructure and service levels {{IG1507}} {{IG1251G}}. Agent lifecycle management
 comprises the following phases:
 
 - Agent Discovery: Discover capabilities and skills and onboard the agent.
@@ -170,9 +170,25 @@ Specifically, this document addresses four intertwined operational gaps:
   redirect, terminate, or roll back workflows — and to distinguish command receipt from confirmed execution effects
   and enforcement guarantees.
 
-- Untrusted Self-Reporting Across Trust Boundaries: When supervising third-party or unmanaged agents across
-  heterogeneous vendor stacks, operators cannot rely solely on an agent's own mutable runtime memory; supervision
-  requires independent observation and policy enforcement at mediating gateways and infrastructure boundaries.
+- Cross-Boundary Visibility and Enforcement Gaps: When autonomous workflows cross organizational or administrative
+  trust boundaries, operators cannot rely on an external agent's self-reported state or directly control its internal
+  runtime. At the same time, federated deployments lack standardized interfaces to delegate or constrain supervisory
+  actions across independently administered domains.
+
+Crossing a management or trust boundary in ICON operates under two distinct models:
+1. Gateway Mediation for External or Unmanaged Agents: When an external entity runs an autonomous agent that interacts
+   with local resources, the resource operator does not intervene in the remote agent's internal execution loop. Instead,
+   ICON governs the interaction at local mediating gateways, tool endpoints, and infrastructure boundaries through
+   independent observation, policy evaluation, rate limiting, and access revocation.
+
+2. Delegated Supervision Across Federated Domains: Direct lifecycle intervention (such as pausing, narrowing scope, or
+   terminating a workflow) across separate administrative domains is in scope only when an explicit trust relationship
+   and delegated authorization exist between those domains.
+
+Unilateral or unauthenticated intervention by an outside supervisor into an agent runtime operated by another
+administrative entity is explicitly out of scope. All cross-domain supervisory requests rely on underlying workload
+authentication and authorization mechanisms (such as WIMSE and OAuth 2.0 {{?RFC6749}}) to verify the supervisor's
+identity and delegated scope before local enforcement occurs.
 
 This document defines the problem statement for continuous agent behavioral observability, dynamic policy control,
 and runtime intervention across managed operational environments, using network and cloud infrastructure operations
@@ -251,6 +267,11 @@ operations serving as the primary motivating and validating domains.
 
 - Attribution: The verifiable binding of specific runtime decisions, tool invocations, and infrastructure changes to the responsible
           autonomous agent instance, its delegated authority scope, and the triggering workflow step.
+
+- Management/Trust Boundary: The administrative, policy, and security demarcation separating independently governed agent runtimes,
+          supervisory planes, or infrastructure domains. Across a management/trust boundary, an operator cannot assume implicit visibility
+          or lifecycle control over external agents; supervision occurs either through independent observation and policy enforcement at
+          local mediating gateways or through explicitly authorized, federated supervisory delegation.
 
 - OpenTelemetry: also known as OTel, is a vendor-neutral open source Observability framework for instrumenting, generating, collecting,
   and exporting telemetry data such as traces, metrics, and logs ({{OpenTelemetry}}).
@@ -555,7 +576,28 @@ and risk-gating mechanisms, and (3) standardized, state-aware intervention and r
 # Security Considerations
 
 The security considerations applicable to Network Digital Twin and Agentic AI based Architecture for AI driven Network Operations
-{{?I-D.wmz-nmrg-agent-ndt-arch}} are also applicable to this document.
+{{?I-D.wmz-nmrg-agent-ndt-arch}} are also applicable to this document. Exposing runtime observability streams and out-of-band
+intervention interfaces across management and trust boundaries introduces significant security risks if supervisory channels
+are compromised or improperly scoped:
+
+- Unauthorized Preemption and Denial of Service: Because intervention primitives can pause, constrain, or terminate active
+  operational workflows, an unauthenticated or over-privileged caller could abuse the supervisory interface to disrupt critical
+  infrastructure operations. All supervisory control channels MUST authenticate callers and verify explicit authorization (using
+  underlying mechanisms such as WIMSE and OAuth 2.0 {{?RFC6749}}) before accepting or executing intervention commands.
+
+- Confused-Deputy and Cross-Domain Escalation: In multi-agent and federated deployments, an upstream supervisor or delegating
+  agent may attempt to trigger actions beyond its own delegated authority. Local domain enforcement planes MUST validate that the
+  requesting supervisor's identity and delegated scope cover both the target agent instance and the specific resource domain,
+  rejecting unilateral or out-of-scope cross-boundary intervention requests.
+
+- Replay and Message Integrity: Supervisory state transitions, human-approval verdicts, and out-of-band kill or rollback commands
+  MUST be integrity-protected and bound to unique workflow, step, and freshness identifiers to prevent replay or tampering in
+   transit.
+
+- Telemetry Confidentiality vs. Audit Integrity: Trajectory records and supervisory logs frequently contain sensitive operational
+  topology, credentials, or personally identifiable information (PII). Implementations MUST support policy-driven redaction at
+  collection boundaries while preserving cryptographic provenance and tamper-evident audit records (in coordination with AUDIT
+  {{?I-D.kuehlewind-audit-architecture}}) so that supervised agents cannot alter or forge their own execution history.
 
 # IANA Considerations
 
