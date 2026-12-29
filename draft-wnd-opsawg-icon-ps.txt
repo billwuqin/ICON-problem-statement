@@ -5,14 +5,14 @@
 Network Working Group                                              Q. Wu
 Internet-Draft                                                    Huawei
 Intended status: Informational                             D. Ceccarelli
-Expires: 1 July 2027                                               Cisco
+Expires: 2 July 2027                                               Cisco
                                                                    Z. Li
                                                                     CMCC
                                                          L. M. Contreras
                                                               Telefonica
                                                                  D. King
                                                     Lancaster University
-                                                        28 December 2026
+                                                        29 December 2026
 
 
  Problem Statement for Autonomous Agent Observability, Intervention and
@@ -56,7 +56,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 1 July 2027.
+   This Internet-Draft will expire on 2 July 2027.
 
 Copyright Notice
 
@@ -109,16 +109,6 @@ Table of Contents
        A.4.1.  Existing Intervention Approaches for Human and Agent
                Interaction
      A.5.  Existing Identity & Access Management Approaches
-   Appendix B.  Gap Analysis of the Current Approaches
-     B.1.  Gap in OpenTelemetry for Agent Observability
-     B.2.  Gap in AI Guardrails
-     B.3.  Gap in Agent Drift Analysis
-     B.4.  Gap in Quality gates
-     B.5.  Gap in the existing Intervention Approaches
-     B.6.  Gap in the existing Identity and Access Management
-           Approaches
-     B.7.  Gap in Open-Source Tooling, Control Semantics, and
-           Self-Managed Harnesses
    Contributors
    Authors' Addresses
 
@@ -1224,258 +1214,6 @@ A.5.  Existing Identity & Access Management Approaches
    records both the individual authorization checks and the subsequent
    human decision so that any resulting network change can be traced
    back to its exact approval chain.
-
-Appendix B.  Gap Analysis of the Current Approaches
-
-B.1.  Gap in OpenTelemetry for Agent Observability
-
-   While OpenTelemetry (OTel) is the industry standard for collecting
-   traces, metrics, and logs, it has critical limitations when applied
-   to Autonomous Agent observability.
-
-   *  Continuous Monitoring and Outcome Correlation: OpenTelemetry
-      operates as a passive application-tracing plane rather than a
-      network-aware evaluation engine.  It records that an agent invoked
-      a tool and received a successful response, but lacks native
-      correlation with underlying network state and service-level
-      telemetry (such as YANG-Push, BMP, or IPFIX) to verify whether the
-      action restored service health or degraded SLAs/KPIs.
-
-   *  Lack Evaluation Metrics: Furthermore, OpenTelemetry only captures
-      the execution process, not objectives, constraints to drive the
-      agent to perform a task.  It lacks native support for observing
-      metrics such as internal confidence levels associated with an
-      agent's reasoning logic.
-
-   *  Human on the Loop Support: OpenTelemetry originated in cloud-
-      native microservice architectures, its tracing lifecycle cannot
-      represent asynchronous Human-in-the-Loop (HITL) workflows.
-      Consequently, it provides no mechanism to signal within a trace
-      that a specific step constitutes a high-risk action, has been
-      suspended, and is currently awaiting human approval.
-
-   *  Attribution and Accountability Support: Without structured
-      trajectory and delegation records, operators cannot trace whether
-      a change was triggered by a specific autonomous agent instance
-      under delegated authority or directly by a human operator.
-
-B.2.  Gap in AI Guardrails
-
-   There are many areas where guardrails cannot provide adequate control
-   based on the current capabilities.
-
-   *  Action focus: The majority of the guardrails focus on the text
-      boundary whereas in agentic system the critical boundary is the
-      action execution, i.e. the point where a tool call, API
-      invocation, or database write reaches a live system.
-
-   *  Multistep execution: Guardrails are typically applied at single-
-      turn boundaries, i.e. they evaluate one input or one output at a
-      time.  Currently, there is no well-defined mechanism for
-      evaluating the control implications of action sequences, or how a
-      series of individually valid steps may collectively lead to
-      unintended or non-compliant outcomes.  This gap highlights the
-      need for sequence-aware control and intervention mechanisms that
-      can evaluate intent, track execution context across steps, and
-      assess cumulative impact.
-
-   *  Indirect instruction susceptibility: Agents are susceptible to
-      security attacks, particularly those that exploit how context is
-      constructed and consumed during execution.  One prominent class of
-      such attacks is prompt injection, which takes advantage of a key
-      limitation in current guardrail architectures - i.e. the
-      assumption that malicious or unauthorized instructions will appear
-      only at the user input boundary.  In reality, agentic systems
-      ingest information from multiple sources, and instructions can be
-      introduced indirectly through retrieved documents (RAG), tool
-      outputs, system messages, or intermediate reasoning steps.
-      Addressing this limitation requires a shift from boundary-focused
-      guardrails to context-aware intervention and control mechanisms.
-
-   *  Heavy human dependency: Many guardrail implementations rely on
-      human review for edge cases or escalations, which does not scale
-      in high-speed or high-volume environments.  Also, there is a fine
-      balance required between flexibility of agent execution and
-      reasoning, with the boundary of execution which is subjective.
-
-B.3.  Gap in Agent Drift Analysis
-
-   Agent drift is hard to detect as it seldom produce a failure event,
-   only the effect of the drift can be observed through continuous
-   monitoring.  Current drift management techniques are retrospective
-   and does not intercept the degraded agent behavior as it occurs or
-   does not automatically adjust agent policy in response to detected
-   drift, and does not coordinate drift signals with runtime
-   intervention mechanisms.  Agent drift management has similarities to
-   Anomaly management.  So a potential direction is to leverage some of
-   the techniques used in Anomaly management applied to Agents.
-
-B.4.  Gap in Quality gates
-
-   Three limitations characterize current implementation of quality
-   gate.
-
-   *  Implementation dependency on framework primitives.  Quality gate
-      behavior is entirely developer-constructed from framework-specific
-      primitives.  There is no standard quality gate interface, no
-      standard evaluation schema, no standard routing decision
-      vocabulary, and no standard AUDIT record format.  A quality gate
-      implemented in LangGraph is architecturally incompatible with one
-      implemented in CrewAI or AutoGen.  They cannot be governed,
-      observed, or audited through common infrastructure.
-
-   *  Absence of external observability: Quality gate evaluations remain
-      internal to the agent workflow.  No current framework exposes
-      standardized observable events showing which evaluation dimension
-      was assessed (performance drift vs. failure/safety violation),
-      what criteria or score applied, or why a specific routing or hold
-      decision occurred.
-
-   *  No central intervention and control.  Quality gate outcomes
-      particularly human review and/or rejection decisions are not
-      connected to a central control infrastructure.  A gate that routes
-      to human review pauses execution within the agent framework, but
-      that pause is not expressed as a standardized intervention signal
-      that a central control authority can monitor, escalate, or
-      resolve.  The gate operates in isolation from the broader
-      management and control stack.
-
-B.5.  Gap in the existing Intervention Approaches
-
-   As highlighted above intervention mechanisms exist in primitive and
-   framework-specific forms.  They have the following limitations.
-
-   *  Absence of a standardized external interface that allows an
-      authorized authority outside the framework or outside the agent
-      application to signal intervention and receive a guaranteed
-      response
-
-   *  Current practice of intervention (leveraging infrastructure level
-      interventions) is largely binary: either the agent runs or it does
-      not.  It lacks mechanisms that are flexible and applied across
-      spectrum of scenarios - soft redirect, scope restriction,
-      checkpoint, task suspension, rollback, hard termination
-
-   *  State Preservation and Downstream Operation Separation: Current
-      intervention tools stop an agent without preserving its execution
-      state for recovery or distinguishing the agent's halted state from
-      in-flight network changes - offering no standard way to trigger
-      compensating workflows when direct rollback is unsafe or
-      impossible.
-
-   *  Current intervention mechanism requires either a human decision or
-      a pre-coded condition to trigger it.  There is no mechanism that
-      continuously monitors agent behavior against control policies and
-      automatically triggers a proportionate intervention response when
-      a deviation is detected
-
-   *  Existing intervention mechanisms operate on enforcement components
-      with different lifecycles and enforcement capabilities.  An
-      intervention successfully applied to one component may not affect
-      related execution activities managed by other components.  Without
-      consistent semantics for intervention scope and enforcement
-      outcomes, independent supervisory systems cannot reliably
-      determine whether the intended intervention has been fully or
-      partially enforced across heterogeneous implementations.
-
-B.6.  Gap in the existing Identity and Access Management Approaches
-
-   Existing IETF protocols provide mature foundations for workload
-   authentication (WIMSE), authorization delegation (OAuth 2.0
-   [RFC6749]).  Accordingly, the gap addressed by ICON is not the
-   absence of authentication or authorization protocols.  Rather, the
-   gap lies in the lack of a standardized supervision-plane interface
-   that integrates these external authorization systems with autonomous
-   agent execution lifecycles.  Specifically, existing mechanisms do not
-   standardize:
-
-   *  How an agent supervision plane consumes external authorization
-      outcomes—including a distinct state for actions held pending a
-      human decision—and enforces execution pauses or dynamic scope
-      downgrades.
-
-   *  How granular authorization check results, policy references, and
-      human approval outcomes are bound to the agent's execution record
-      to support deterministic reverse tracing from a network change to
-      its authorizing entities.
-
-B.7.  Gap in Open-Source Tooling, Control Semantics, and Self-Managed
-      Harnesses
-
-   Open-source projects and adjacent protocols each cover one slice of
-   agent operation, but none provide an interoperable, cross-vendor
-   supervisory control interface spanning observation, enforcement, and
-   outcome confirmation.  In-band guardrail servers such as Agent
-   Control [AgentControl] wrap model or tool calls through an SDK
-   decorator to evaluate inputs and outputs against pluggable rules (for
-   example, prompt injection or PII checks), leaving out-of-band
-   preemption of unresponsive agents and standardized intervention
-   receipts outside their contract.  Likewise, the Agent-to-Human (A2H)
-   protocol [A2H] standardizes multi-channel approval messaging (such as
-   AUTHORIZE and ESCALATE intents) for reaching a human reviewer, rather
-   than supervisor-initiated pause, constraint, or termination semantics
-   on an independent enforcement plane.  Cooperative transport protocols
-   ([MCP], [A2A], and agentproto) carry agent-to-tool and agent-to-agent
-   tasks rather than preemptive external supervision, while identity and
-   policy engines (WIMSE, OAuth 2.0 [RFC6749], NACM [RFC8341], OPA, and
-   Cedar) supply credentials or allow/deny verdicts that ICON consumes
-   rather than replacing.
-
-   Recent self-managed harness designs such as Freehand [Freehand]
-   further sharpen the record-integrity gap by allowing capable agents
-   to manage their own shell, memory, and transcript.  When the
-   supervised agent can edit its own transcript, working memory and
-   operational record collapse into the same artifact, preventing an
-   external reviewer from distinguishing routine context compaction from
-   altered evidence.  Similarly, across heterogeneous domains (data
-   center, mobile, or operational technology), bare command labels such
-   as "pause" or "stop" lack shared meaning unless domain-agnostic
-   supervisory state transitions (request accepted versus applied, plus
-   partial, failed, or unknown outcomes) are separated from domain-
-   specific actuation payloads.  The table below summarizes these gaps
-   across the four capabilities motivating ICON:
-
-   +===============+===========+===========+============+=============+===========+
-   |Ecosystem /    |Role       |Independent|Receipt-vs- | Cross-Vendor|  Async /  |
-   |Class          |Relative to|(Non-Agent-|   Effect   | Intervention| Non-Real- |
-   |               |ICON       | Editable) |Confirmation|  Semantics  |    Time   |
-   |               |           |   Record  |            |             |Enforcement|
-   +===============+===========+===========+============+=============+===========+
-   |OpenTelemetry  |Reused     |  Partial  |     No     |      No     |    N/A    |
-   |[OpenTelemetry]|telemetry  |(depends on|            |             | (passive) |
-   |/ AAIF         |substrate  |  external |            |             |           |
-   |               |           | collector)|            |             |           |
-   +---------------+-----------+-----------+------------+-------------+-----------+
-   |MCP [MCP] / A2A|Underlying |     No    |  Partial   |      No     |  Partial  |
-   |[A2A] /        |task       |           |(task status|(cooperative)|           |
-   |agentproto     |transport  |           |   only)    |             |           |
-   +---------------+-----------+-----------+------------+-------------+-----------+
-   |Agent Control  |In-band SDK|  Partial  |     No     | No (wrapper/| No (inline|
-   |[AgentControl] |guardrail  |  (server  |            |  rule API)  |call check)|
-   |               |layer      |    logs   |            |             |           |
-   |               |           |  wrapped  |            |             |           |
-   |               |           |   calls)  |            |             |           |
-   +---------------+-----------+-----------+------------+-------------+-----------+
-   |A2H [A2H]      |Human      |  Partial  |  Partial   |    No (no   | Yes (human|
-   |               |approval   | (approval |  (intent   | enforcement |   async)  |
-   |               |channel    | log only) |status only)|    plane)   |           |
-   +---------------+-----------+-----------+------------+-------------+-----------+
-   |WIMSE / OAuth /|Consumed   |  Partial  |     No     |No (point-in-|    N/A    |
-   |NACM / OPA /   |identity & |    (PDP   |            |time verdict)| (decision |
-   |Cedar          |PDP        |  decision |            |             |   only)   |
-   |               |           |   logs)   |            |             |           |
-   +---------------+-----------+-----------+------------+-------------+-----------+
-   |Self-managed   |Supervised | No (agent-|     No     |      No     |     No    |
-   |harnesses      |runtime    |  editable |            |             |           |
-   |[Freehand]     |class      |transcript)|            |             |           |
-   +---------------+-----------+-----------+------------+-------------+-----------+
-   |ICON Target    |Supervisory|  Required |  Required  |   Required  |  Required |
-   |Scope          |&          |  (out-of- |            |   (domain-  |  (bounded |
-   |               |enforcement|   band)   |            |  agnostic)  |   async)  |
-   |               |seam       |           |            |             |           |
-   +---------------+-----------+-----------+------------+-------------+-----------+
-
-    Table 1: Summary of Gaps Across Existing Ecosystems Relative to ICON
 
 Contributors
 
