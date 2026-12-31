@@ -426,27 +426,26 @@ Table of Contents
 
 3.1.2.  Ambiguity of Runtime Attribution and Operational Accountability
 
-   While human operators and their organizations retain legal and
-   operational accountability for managed infrastructure, complex agent-
-   to-agent, human-to-agent, and agent-to-tool interactions scatter
-   execution across coordinating sub-agents, foundational models, and
-   abstraction layers.  Without standardized attribution records -
-   alongside clear logs, traces, and operational health metrics such as
-   action execution latency and error rates - operators cannot reliably
-   trace a network failure, performance degradation, or policy violation
-   back to the specific agent instance, delegated authority scope,
-   localized model decision, or human approval step that triggered it.
-   This ambiguity creates severe complications for real-time
-   containment, post-incident root-cause analysis, and regulatory
-   compliance reporting.
+   While human operators and their organizations retain ultimate legal
+   and operational accountability for managed infrastructure, complex
+   agent-to-agent, human-to-agent, and agent-to-tool interactions
+   distribute execution across coordinating sub-agents, foundational
+   models, and abstraction layers.  Without standardized attribution
+   records - correlated with execution logs, traces, and operational
+   health metrics such as action latency and error rates - a Supervisory
+   System cannot reliably trace a network failure, performance
+   degradation, or policy violation back to the specific agent instance,
+   delegated authority scope, model invocation, or human approval step
+   that initiated it.  This ambiguity impedes real-time containment,
+   post-incident root-cause analysis, and compliance auditing.
 
-   Furthermore, when supervising third-party, unmanaged, or potentially
+   Furthermore, when governing third-party, unmanaged, or potentially
    compromised agents, operators cannot rely on an agent's self-reported
-   logs or mutable memory.  A malfunctioning or subverted agent may
-   suppress local telemetry hooks or rewrite its own execution history,
-   making independent capture of action attribution and enforcement
-   records at mediating gateways and infrastructure boundaries
-   mandatory.
+   logs or mutable internal memory.  A malfunctioning or subverted agent
+   may suppress local instrumentation or alter its own execution
+   transcript, making independent capture of action attribution and
+   policy enforcement records at mediating gateways and infrastructure
+   boundaries mandatory.
 
 3.1.3.  High-Velocity Telemetry Data Ingestion Inefficiency for
         Evaluation and Intervening
