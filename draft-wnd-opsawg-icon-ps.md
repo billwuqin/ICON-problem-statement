@@ -1,5 +1,5 @@
 ---
-title: "Problem Statement for Autonomous Agent Observability, Intervention and Control (I&C) in Multi-Agent Operational Environments"
+title: "Problem Statement for Networked Autonomous Agent Intervention, Control and Observability in Multi-Agent Operational Environments"
 abbrev: "Observability and I&C"
 category: info
 
@@ -523,7 +523,7 @@ interoperability:
    state preservation, and allow no selective pausing or soft
    redirection.
 
-* **Agent Execution vs In-Flight Network Operation Mismatch:** Halting
+* **Agent Execution vs In-Flight Operation Mismatch:** Halting
    or pausing an agent's reasoning loop does not automatically terminate
    asynchronous or already-dispatched downstream operations (such as live
    network configuration commits or infrastructure mutations), nor does it
@@ -540,7 +540,7 @@ interoperability:
   agent telemetry from independent boundary capture and lack deterministic
   fail-closed isolation when supervisory telemetry channels are severed.
 
-Without human oversight capabilities, the existing network operation
+Without human oversight capabilities, the existing operation
 can not ensure any disruptions or degradations are promptly addressed
 which lead to harmful outcome for high risk network configuration
 changes.
@@ -718,7 +718,7 @@ bad input or bad output — without necessarily involving your selected large la
 For example, imagine you have an Autonomous Agent that uses network active
 and reactive assurance component to identify and resolve network issues, ensuring that any
 disruption or degradations are promptly addressed. You wouldn't expect operational anomalies
-or performannce drifts produce harmful results, leading to high risk network operation failure.
+or performannce drifts produce harmful results, leading to high risk operation failure.
 if the guardrail detects such operational anomalies, it can immediately raise an error and
 prevent harmful results of high risk network operators.
 
@@ -736,7 +736,7 @@ AI Guardrail are realized through 4 different mechanisms:
 
 - Prompt engineering constraints: shape model behavior by instruction rather than by interception.
 
-AI Guardrails enforce policy constraints at boundaries to prevent non-deterministic or harmful network operations.
+AI Guardrails enforce policy constraints at boundaries to prevent non-deterministic or harmful operations.
 Take Multi-Step & Hybrid Defense as an example, AI Guardrail Combines rule-based filters, LLM safety classifiers,
 and frameworks like NeMo Guardrails to evaluate multi-agent alignment across pipelines.
 
