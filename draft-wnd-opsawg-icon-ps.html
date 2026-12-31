@@ -1336,7 +1336,7 @@ approval mid-workflow when runtime risk increases.<a href="#section-1-7.2.1" cla
           <p id="section-1-7.3.1">Incompatible, Asynchronous Intervention Semantics: When an agent loops, drifts, or delegates tasks across
 separate orchestrators, sandboxes, and sub-agents, halting the agent process does not guarantee that
 already-dispatched infrastructure operations stop. Supervisors lack interoperable protocols to pause, constrain,
-redirect, terminate, or roll back workflows — and to distinguish command receipt from confirmed execution effects
+redirect, terminate, or roll back workflows and distinguish command receipt from confirmed execution effects
 and enforcement guarantees.<a href="#section-1-7.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-1-7.4">
@@ -1366,7 +1366,7 @@ authentication and authorization mechanisms (such as WIMSE and OAuth 2.0 <span>[
 identity and delegated scope before local enforcement occurs.<a href="#section-1-10" class="pilcrow">¶</a></p>
 <p id="section-1-11">ICON does not assume that supervised autonomous agents are well-behaved, cooperative, or immune to compromise. Through
 prompt injection, poisoned retrieval context, supply-chain tampering, or severe reasoning drift, an agent runtime may
-become adversarial or non-cooperative—actively attempting to suppress telemetry, alter its local execution transcript,
+become adversarial or non-cooperative - actively attempting to suppress telemetry, alter its local execution transcript,
 or bypass inline SDK guardrails.<a href="#section-1-11" class="pilcrow">¶</a></p>
 <p id="section-1-12">Accordingly, ICON separates guarantees that depend on agent runtime cooperation from hard operational guarantees
 enforced independently of the agent:<a href="#section-1-12" class="pilcrow">¶</a></p>
@@ -1497,7 +1497,7 @@ and exporting telemetry data such as traces, metrics, and logs (<span>[<a href="
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-problem-space" class="section-name selfRef">Problem Space</a>
       </h2>
 <p id="section-3-1">Deploying autonomous agentic systems in managed production environments - such as telecom networks, data centers,
-and operational technology systems—introduces fundamental operational challenges. Legacy management paradigms rely
+and operational technology systems-introduces fundamental operational challenges. Legacy management paradigms rely
 on deterministic, rule-driven automation, creating a structural mismatch between machine-speed agent execution and
 human-speed oversight. This gap appears in the following three distinct aspects.<a href="#section-3-1" class="pilcrow">¶</a></p>
 <div id="the-observability-aspect">
@@ -1556,8 +1556,8 @@ memory stores (such as shared vector databases or context repositories).<a href=
 <p id="section-3.1.2-1">While human operators and their organizations retain legal and operational accountability
 for managed infrastructure, complex agent-to-agent, human-to-agent, and agent-to-tool
 interactions scatter execution across coordinating sub-agents, foundational models, and
-abstraction layers. Without standardized attribution records — alongside clear logs, traces,
-and operational health metrics such as action execution latency and error rates — operators
+abstraction layers. Without standardized attribution records - alongside clear logs, traces,
+and operational health metrics such as action execution latency and error rates - operators
 cannot reliably trace a network failure, performance degradation, or policy violation back
 to the specific agent instance, delegated authority scope, localized model decision, or
 human approval step that triggered it. This ambiguity creates severe complications for
@@ -1675,8 +1675,8 @@ around human operators or deterministic software processes, and when autonomous 
 across multi-step workflows, existing operational frameworks lack a standardized way to bind
 runtime agent actions to external authorization decisions.<a href="#section-3.2.2-1" class="pilcrow">¶</a></p>
 <p id="section-3.2.2-2">Specifically, current management interfaces treat access decisions as binary (permit or deny) at
-the point of execution. They do not natively convey intermediate authorization states—such as
-holding an agent's proposed network change for human-in-the-loop approval—nor do they preserve
+the point of execution. They do not natively convey intermediate authorization states - such as
+holding an agent's proposed network change for human-in-the-loop approval - nor do they preserve
 the granular policy-check context across an agent's multi-step reasoning and tool-invocation
 trajectory. Without a consistent supervision interface to consume and bind external authorization
 outcomes to agent execution steps, deployments face four operational challenges:<a href="#section-3.2.2-2" class="pilcrow">¶</a></p>
@@ -1862,11 +1862,11 @@ compliance, and safely interrupting, correcting, and recovering agent workflows.
         <li class="normal" id="section-4-4.2">
           <p id="section-4-4.2.1">Agent Observability Data Model and Verification Metrics: Specify structured operational
 telemetry (execution trajectories, logs, metrics, and traces) paired with measurable verification
-criteria and benchmarking methodologies—in coordination with the Benchmarking Methodology Working
-Group (BMWG)—to validate capture completeness, drift detection accuracy, and bounded intervention
-latency. The data model must enforce data minimization by default, excluding raw end-user payloads
-and non-operational human activity so observability streams cannot be repurposed for pervasive
-human monitoring.<a href="#section-4-4.2.1" class="pilcrow">¶</a></p>
+criteria and benchmarking methodologies - in coordination with the Benchmarking &amp; Performance
+Measurements Working Group (BPM) - to validate capture completeness, drift detection accuracy,
+and bounded intervention latency. The data model must enforce data minimization by default, excluding
+raw end-user payloads and non-operational human activity so observability streams cannot be repurposed
+for pervasive human monitoring.<a href="#section-4-4.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-4-4.3">
           <p id="section-4-4.3.1">Supervisory Control and Intervention Semantics: Define standardized interaction semantics for
@@ -1888,7 +1888,7 @@ governance layers while consuming external capabilities as foundational building
 <ul class="normal">
 <li class="normal" id="section-5-2.1">
           <p id="section-5-2.1.1">Identity, Authentication, and Authorization (WIMSE, OAuth):
-ICON relies on existing identity and authorization mechanisms—such as the Workload Identity in Multi-System Environments (WIMSE)
+ICON relies on existing identity and authorization mechanisms - such as the Workload Identity in Multi-System Environments (WIMSE)
 working group, OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span> and <span class="bcp14">MUST NOT</span> define new authentication or authorization protocols or extend existing ones.
 Cryptographic agent identities and tokens are established via WIMSE and OAuth, while fine-grained access-control decisions originate
 from external Policy Decision Points (PDPs) or established management-plane access-control frameworks. ICON's scope is limited to
@@ -1904,7 +1904,7 @@ detect drift and trigger proactive intervention before damage occurs.<a href="#s
         <li class="normal" id="section-5-2.3">
           <p id="section-5-2.3.1">Communication Semantics (agentproto): ICON assumes underlying agent-to-agent and agent-to-tool message framing, transport, and interaction
 semantics are provided by protocols developed in agentproto (or existing transport frameworks such as MCP and A2A). ICON standardizes only
-the supervisory control plane—such as out-of-band pause, redirect, checkpoint, rollback, and human-escalation signaling—that operates
+the supervisory control plane - such as out-of-band pause, redirect, checkpoint, rollback, and human-escalation signaling - that operates
 alongside or preempts those communication channels.<a href="#section-5-2.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-5-2.4">
@@ -1965,8 +1965,8 @@ credentials) rather than allowing unmonitored execution to continue.<a href="#se
 redirect, or terminate active operational workflows, the supervisory channel itself is a high-value target for attackers seeking
 to hijack agent execution or cause Denial of Service (DoS) during critical operations. All supervisory channels <span class="bcp14">MUST</span> enforce
 mutual authentication, transport confidentiality and integrity, and strict least-privilege authorization scoping (using underlying
-mechanisms such as WIMSE and OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>)—explicitly separating read-only observability access from high-privilege
-preemption or termination authority—alongside rate limiting and availability protections against control-plane DoS.<a href="#section-6-2.6.1" class="pilcrow">¶</a></p>
+mechanisms such as WIMSE and OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>) - explicitly separating read-only observability access from high-privilege
+preemption or termination authority - alongside rate limiting and availability protections against control-plane DoS.<a href="#section-6-2.6.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-6-2.7">
           <p id="section-6-2.7.1">Preventing Pervasive Monitoring and Human Surveillance: Continuous observability and gateway mediation introduce the risk of
@@ -2131,7 +2131,7 @@ loop.<a href="#appendix-A.1-3.3.1" class="pilcrow">¶</a></p>
 approaches currently realized in the industry operate at defined transition points in the agent pipeline, primarily
 prompt filtering at the LLM input boundary, response validation at the LLM output boundary, and access control
 restrictions on tool invocation boundary. Currently, AI Guardrails are checks that run alongside your agents to catch
-bad input or bad output — without necessarily involving your selected large language model(expensive or cheap).
+bad input or bad output - without necessarily involving your selected large language model(expensive or cheap).
 For example, imagine you have an Autonomous Agent that uses network active
 and reactive assurance component to identify and resolve network issues, ensuring that any
 disruption or degradations are promptly addressed. You wouldn't expect operational anomalies
