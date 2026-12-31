@@ -108,8 +108,8 @@ associated with the observability, intervention, and control of autonomous agent
 in managed operational and infrastructure environments. In this document, "Observability,
 Intervention, and Control" refers to a set of automated and human-initiated mechanisms that
 ensure the capability to observe, evaluate, constrain, correct, and terminate autonomous
-agents at any point and for any reason—irrespective of the level of autonomy under which
-an agent operates—in order to maintain resilience, recovery, and operational continuity.
+agents at any point and for any reason, irrespective of the level of autonomy under which
+an agent operates, in order to maintain resilience, recovery, and operational continuity.
 
 The enabled observability, intervention, and control capabilities reflect operator service
 requirements to ensure that autonomous operations can be halted or safely redirected when
