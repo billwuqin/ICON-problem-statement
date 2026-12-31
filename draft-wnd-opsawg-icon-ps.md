@@ -166,7 +166,7 @@ Specifically, this document addresses four intertwined operational gaps:
 - Incompatible, Asynchronous Intervention Semantics: When an agent loops, drifts, or delegates tasks across
   separate orchestrators, sandboxes, and sub-agents, halting the agent process does not guarantee that
   already-dispatched infrastructure operations stop. Supervisors lack interoperable protocols to pause, constrain,
-  redirect, terminate, or roll back workflows — and to distinguish command receipt from confirmed execution effects
+  redirect, terminate, or roll back workflows and distinguish command receipt from confirmed execution effects
   and enforcement guarantees.
 
 - Cross-Boundary Visibility and Enforcement Gaps: When autonomous workflows cross organizational or administrative
@@ -192,7 +192,7 @@ identity and delegated scope before local enforcement occurs.
 
 ICON does not assume that supervised autonomous agents are well-behaved, cooperative, or immune to compromise. Through
 prompt injection, poisoned retrieval context, supply-chain tampering, or severe reasoning drift, an agent runtime may
-become adversarial or non-cooperative—actively attempting to suppress telemetry, alter its local execution transcript,
+become adversarial or non-cooperative - actively attempting to suppress telemetry, alter its local execution transcript,
 or bypass inline SDK guardrails.
 
 Accordingly, ICON separates guarantees that depend on agent runtime cooperation from hard operational guarantees
@@ -294,7 +294,7 @@ operators or end users.
 # Problem Space
 
 Deploying autonomous agentic systems in managed production environments - such as telecom networks, data centers,
-and operational technology systems—introduces fundamental operational challenges. Legacy management paradigms rely
+and operational technology systems-introduces fundamental operational challenges. Legacy management paradigms rely
 on deterministic, rule-driven automation, creating a structural mismatch between machine-speed agent execution and
 human-speed oversight. This gap appears in the following three distinct aspects.
 
@@ -338,8 +338,8 @@ or sub-task agents. This delegation creates an optimization barrier:
 While human operators and their organizations retain legal and operational accountability
 for managed infrastructure, complex agent-to-agent, human-to-agent, and agent-to-tool
 interactions scatter execution across coordinating sub-agents, foundational models, and
-abstraction layers. Without standardized attribution records — alongside clear logs, traces,
-and operational health metrics such as action execution latency and error rates — operators
+abstraction layers. Without standardized attribution records - alongside clear logs, traces,
+and operational health metrics such as action execution latency and error rates - operators
 cannot reliably trace a network failure, performance degradation, or policy violation back
 to the specific agent instance, delegated authority scope, localized model decision, or
 human approval step that triggered it. This ambiguity creates severe complications for
@@ -430,8 +430,8 @@ across multi-step workflows, existing operational frameworks lack a standardized
 runtime agent actions to external authorization decisions.
 
 Specifically, current management interfaces treat access decisions as binary (permit or deny) at
-the point of execution. They do not natively convey intermediate authorization states—such as
-holding an agent's proposed network change for human-in-the-loop approval—nor do they preserve
+the point of execution. They do not natively convey intermediate authorization states - such as
+holding an agent's proposed network change for human-in-the-loop approval - nor do they preserve
 the granular policy-check context across an agent's multi-step reasoning and tool-invocation
 trajectory. Without a consistent supervision interface to consume and bind external authorization
 outcomes to agent execution steps, deployments face four operational challenges:
@@ -574,11 +574,11 @@ AI-driven network operations:
 
 - Agent Observability Data Model and Verification Metrics: Specify structured operational
   telemetry (execution trajectories, logs, metrics, and traces) paired with measurable verification
-  criteria and benchmarking methodologies—in coordination with the Benchmarking Methodology Working
-  Group (BMWG)—to validate capture completeness, drift detection accuracy, and bounded intervention
-  latency. The data model must enforce data minimization by default, excluding raw end-user payloads
-  and non-operational human activity so observability streams cannot be repurposed for pervasive
-  human monitoring.
+  criteria and benchmarking methodologies - in coordination with the Benchmarking & Performance
+  Measurements Working Group (BPM) - to validate capture completeness, drift detection accuracy,
+  and bounded intervention latency. The data model must enforce data minimization by default, excluding
+  raw end-user payloads and non-operational human activity so observability streams cannot be repurposed
+  for pervasive human monitoring.
 
 - Supervisory Control and Intervention Semantics: Define standardized interaction semantics for
   human-in-the-loop escalation, dynamic policy enforcement, and runtime agent intervention. These
@@ -592,7 +592,7 @@ and proposed efforts. Rather than developing a monolithic stack, ICON strictly s
 governance layers while consuming external capabilities as foundational building blocks:
 
 - Identity, Authentication, and Authorization (WIMSE, OAuth):
-  ICON relies on existing identity and authorization mechanisms—such as the Workload Identity in Multi-System Environments (WIMSE)
+  ICON relies on existing identity and authorization mechanisms - such as the Workload Identity in Multi-System Environments (WIMSE)
   working group, OAuth 2.0 {{?RFC6749}} and MUST NOT define new authentication or authorization protocols or extend existing ones.
   Cryptographic agent identities and tokens are established via WIMSE and OAuth, while fine-grained access-control decisions originate
   from external Policy Decision Points (PDPs) or established management-plane access-control frameworks. ICON's scope is limited to
@@ -606,7 +606,7 @@ governance layers while consuming external capabilities as foundational building
 
 - Communication Semantics (agentproto): ICON assumes underlying agent-to-agent and agent-to-tool message framing, transport, and interaction
   semantics are provided by protocols developed in agentproto (or existing transport frameworks such as MCP and A2A). ICON standardizes only
-  the supervisory control plane—such as out-of-band pause, redirect, checkpoint, rollback, and human-escalation signaling—that operates
+  the supervisory control plane - such as out-of-band pause, redirect, checkpoint, rollback, and human-escalation signaling - that operates
   alongside or preempts those communication channels.
 
 - Agent Discovery (DAWN): ICON consumes capability advertisement, endpoint resolution, and metadata discovery mechanisms from Discovery of
@@ -655,8 +655,8 @@ are compromised or improperly scoped:
   redirect, or terminate active operational workflows, the supervisory channel itself is a high-value target for attackers seeking
   to hijack agent execution or cause Denial of Service (DoS) during critical operations. All supervisory channels MUST enforce
   mutual authentication, transport confidentiality and integrity, and strict least-privilege authorization scoping (using underlying
-  mechanisms such as WIMSE and OAuth 2.0 {{?RFC6749}})—explicitly separating read-only observability access from high-privilege
-  preemption or termination authority—alongside rate limiting and availability protections against control-plane DoS.
+  mechanisms such as WIMSE and OAuth 2.0 {{?RFC6749}}) - explicitly separating read-only observability access from high-privilege
+  preemption or termination authority - alongside rate limiting and availability protections against control-plane DoS.
 
 - Preventing Pervasive Monitoring and Human Surveillance: Continuous observability and gateway mediation introduce the risk of
   repurposing supervisory interfaces to surveil human operators or end users, which constitutes an attack under {{?RFC7258}}.
@@ -713,7 +713,7 @@ These are most mature, and most operationally familiar AI control mechanism in p
 approaches currently realized in the industry operate at defined transition points in the agent pipeline, primarily
 prompt filtering at the LLM input boundary, response validation at the LLM output boundary, and access control
 restrictions on tool invocation boundary. Currently, AI Guardrails are checks that run alongside your agents to catch
-bad input or bad output — without necessarily involving your selected large language model(expensive or cheap).
+bad input or bad output - without necessarily involving your selected large language model(expensive or cheap).
 For example, imagine you have an Autonomous Agent that uses network active
 and reactive assurance component to identify and resolve network issues, ensuring that any
 disruption or degradations are promptly addressed. You wouldn't expect operational anomalies
