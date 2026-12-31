@@ -452,13 +452,13 @@ outcomes to agent execution steps, deployments face four operational challenges:
   operations lack distributed resource locking and standardized authority-precedence consumption.
   When an action spans multiple network domains (e.g., routing vs. security), runtime environments
   lack a deterministic way to reconcile conflicting external policy outcomes or ensure a Human Operator
-  or Supervisor Agent explicitly preempts a lower-level autonomous agent.
+  or Supervisor System explicitly preempts a lower-level autonomous agent.
 
 - **Control Unreachability and Evasion Vulnerability:** Existing management interfaces do not define a
   standardized fail-closed or fail-hold state when an agent loses connectivity to its supervision plane-
   whether due to network partitioning or an agent actively severing its monitoring channel. Without
-  deterministic fail-closed enforcement at mediating gateways and policy enforcement points, an unmonitored
-  agent can continue altering infrastructure state unconstrained.
+  deterministic fail-closed enforcement at mediating gateways and policy enforcement points(PEPs), an
+  unmonitored agent can continue altering infrastructure state unconstrained.
 
 ### Fragmentation Across Heterogeneous Integration Layers
 
