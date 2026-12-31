@@ -5,14 +5,14 @@
 Network Working Group                                              Q. Wu
 Internet-Draft                                                    Huawei
 Intended status: Informational                             D. Ceccarelli
-Expires: 2 July 2027                                               Cisco
+Expires: 4 July 2027                                               Cisco
                                                                    Z. Li
                                                                     CMCC
                                                          L. M. Contreras
                                                               Telefonica
                                                                  D. King
                                                     Lancaster University
-                                                        29 December 2026
+                                                        31 December 2026
 
 
  Problem Statement for Autonomous Agent Observability, Intervention and
@@ -56,7 +56,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 2 July 2027.
+   This Internet-Draft will expire on 4 July 2027.
 
 Copyright Notice
 
@@ -876,7 +876,8 @@ Table of Contents
 Acknowledgments
 
    The authors of this document would also like to thank Benoit Claise,
-   Daniele Ceccarelli for review and comments.
+   Daniele Ceccarelli, Dhruv Dhody, Parisa Foroughi and Justin Kintzele
+   for review and comments.
 
 References
 
