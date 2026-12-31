@@ -321,17 +321,19 @@ or sub-task agents. This delegation creates an optimization barrier:
   when an agent writes corrupted or poisoned state into persistent or cross-session
   memory stores (such as shared vector databases or context repositories).
 
-* **Invisible Tool Parameter Bindings:** Input and output states of invoked tools,
-   scripts, and APIs are encapsulated within proprietary agent execution loops,
-   preventing real-time validation of parameter bindings and performance evaluation.
+* **Invisible Tool Parameter Bindings:** Input arguments and return payloads of invoked
+  tools, scripts, and APIs are often encapsulated inside proprietary agent execution
+  loops. Without standardized exposure at enforcement and observability boundaries, a
+  Supervisory System cannot validate parameter scopes or blast radius in real time prior
+  to execution, nor inspect the exact inputs and outputs that were executed.
 
-* **Disconnect Between Tool Execution Success and Service Outcomes:** Tool invocation
-   traces only report whether a local script, CLI command, or API call returned a
-   successful status code - not whether the operation actually achieved its intended
-   network or service objective. Without correlating agent execution identifiers with
-   existing network telemetry and assurance streams (such as YANG-Push, BMP, or IPFIX),
-   supervisors cannot distinguish a successful API call from actual SLA/KPI recovery or
-   unintended service degradation.
+* **Disconnect Between Tool Execution Success and Service Outcomes:** Even when tool
+  invocations are visible, execution traces typically report only whether a local script,
+  CLI command, or API call returned a successful status code—not whether the operation
+  achieved its intended network or service objective. Without correlating agent execution
+  identifiers and parameter context with existing network telemetry and assurance streams
+  (such as YANG-Push, BMP, or IPFIX), supervisors cannot distinguish a successful API call
+  from actual SLA/KPI recovery or unintended service degradation.
 
 ### Ambiguity of Runtime Attribution and Operational Accountability
 
