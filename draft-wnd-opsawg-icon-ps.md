@@ -88,6 +88,10 @@ informative:
     title: OpenTelemetry (OTel)
     target: https://opentelemetry.io/
 
+  OTelGenAI:
+    title: OpenTelemetry Semantic Conventions for Generative AI
+    target: https://github.com/open-telemetry/semantic-conventions-genai
+
   AgentControl:
     title: Agent Control (Open-Source Runtime Guardrail Layer)
     target: https://github.com/agentcontrol/agent-control
@@ -687,26 +691,40 @@ Justin Kintzele for review and comments.
 Modern agents orchestrate complex workflows: reasoning chains, tool execution, knowledge
 retrieval, multi-agent collaboration. When things go wrong, or right, you need to understand
 exactly what happened. Traditional network monitoring such as gRPC, SNMP, YANG Push, IPFIX
-can't capture reasoning processes or decision context. OpenTelemetry {{OpenTelemetry}} addresses
-this by utilizing unified GenAI and Agent Semantic Conventions to standardize how metrics, logs,
-and distributed traces are captured across multi-agent system.
+can't capture reasoning processes or decision context. OpenTelemetry {{OpenTelemetry}} helps
+with this through its GenAI semantic conventions {{OTelGenAI}}, which define common names and
+structure for the spans, metrics, and events that describe model, agent, and tool operations.
+These conventions currently have Development status and can change.
 
-Implementing OpenTelemetry for Autonomous Agents focuses heavily on distributed tracing and Context
-Monitoring to how an agent processes information, arrives at decisions, and executes tasks
-to establish baselines and identify drift early as follows:
+OpenTelemetry describes agent activity mainly through distributed traces, with metrics and events
+alongside them. It supplies the data that baselines and drift detection are built on. The
+conventions do not define the baselines or the drift signals. The main parts are as follows:
 
-- Distributed Tracing (Spans): The agent as a whole run acts as the root span. Every individual
-  reasoning loop, agent delegation, LLM invocation, and tool/API execution is mapped as a child span.
-  This layout instantly reveals where latencies, bottlenecks, or errors occur.
+- Distributed Tracing (Spans): An agent run inside a process is recorded as an invoke_agent span,
+  and a call to a remote agent is recorded as a client span. An agent span can be the root of a
+  trace, or it can sit under another span such as a server request, a workflow, a framework runner,
+  or another agent. The gen_ai.agent.invocation.root attribute marks the outermost invocation within
+  one process. Model calls and tool executions have their own spans, usually below the agent span,
+  and planning has one when the instrumentation can identify it. After a handoff that passes control,
+  the spans of the two agents can be siblings. This layout helps show where latencies, bottlenecks,
+  or errors occur.
 
-- GenAI Semantic Conventions: Standardized metadata tags provide explicit context. Spans automatically
-  record critical variables across four critical domains: System Context, Token Economics, Vector Retrieval,
-  and Agent Reasoning,like gen_ai.request.model, gen_ai.usage.input_tokens, and gen_ai.usage.output_tokens.
+- GenAI Semantic Conventions: The conventions define a registry of attributes, and state for each
+  span, metric, and event which attributes are required, conditionally required, recommended, or
+  opt-in. Instrumentation libraries or the application record them. Examples are
+  gen_ai.request.model, gen_ai.usage.input_tokens, and gen_ai.usage.output_tokens for model calls,
+  gen_ai.agent.name and gen_ai.conversation.id for agents, gen_ai.tool.name and gen_ai.tool.call.id
+  for tools, and gen_ai.data_source.id for retrieval.
 
-- Protocol, Decision and System Events: When opted-in, Opentelemetry logs every agent actions, every decision,
-  every protocol communication between agents or between agent and tools. This visibility allows engineers to
-  review the exact context that caused an agent to exhibit non-deterministic behavior or get stuck in an infinite
-  loop.
+- Content, Protocol Calls, and Events: Prompts, model outputs, system instructions, tool definitions,
+  and tool arguments and results can be large and sensitive, so they are not captured by default. A
+  user opts in with a setting that enables content on spans, on events, or on both. The agent, model,
+  and tool spans do not depend on that setting. Calls between agents over A2A and between agents and
+  tools over MCP are also recorded as spans. Events cover the details of a model call, evaluation
+  results, realtime sessions, and exceptions. The conventions do not currently define an event for an
+  agent decision or an authorization decision. With content capture enabled, engineers can review the
+  inputs and outputs around a failure, and the order of the spans can show an agent that is stuck in
+  a loop.
 
 ## Context-Aware AI Guardrails and Validation
 
